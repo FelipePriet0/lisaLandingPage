@@ -21,9 +21,9 @@ const Navbar = () => {
 
   return (
     <nav className="fixed top-6 left-0 right-0 z-50 flex justify-center px-4">
-      <div className="bg-secondary/95 backdrop-blur-md text-secondary-foreground rounded-full px-6 py-3 flex items-center justify-between shadow-lg w-full max-w-[1200px] border border-white/10">
+      <div className="bg-white/95 backdrop-blur-md text-dark rounded-full px-6 py-3 flex items-center justify-between shadow-lg w-full max-w-[1200px] border border-gray-200">
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center text-secondary font-bold text-lg font-primary">
+          <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white font-bold text-lg font-primary">
             L
           </div>
           <span className="font-bold text-xl tracking-tight hidden sm:block">Lisa</span>
@@ -39,7 +39,7 @@ const Navbar = () => {
             <a 
               key={item.label} 
               href={item.href}
-              className="text-sm font-medium text-secondary-foreground/80 hover:text-secondary-foreground transition-colors"
+              className="text-sm font-medium text-gray-600 hover:text-primary transition-colors"
             >
               {item.label}
             </a>
@@ -47,10 +47,10 @@ const Navbar = () => {
         </div>
 
         <div className="flex items-center gap-4">
-          <Button className="rounded-full bg-white hover:bg-white/90 text-secondary font-bold px-6">
+          <Button className="rounded-full bg-dark text-white hover:bg-primary transition-colors font-bold px-6">
             Cadastrar-se
           </Button>
-          <button className="md:hidden text-secondary-foreground" onClick={() => setIsOpen(!isOpen)}>
+          <button className="md:hidden text-dark" onClick={() => setIsOpen(!isOpen)}>
             {isOpen ? <X /> : <Menu />}
           </button>
         </div>
@@ -58,7 +58,7 @@ const Navbar = () => {
 
       {/* Mobile Menu */}
       {isOpen && (
-        <div className="absolute top-20 left-4 right-4 bg-secondary text-secondary-foreground rounded-3xl p-6 flex flex-col gap-4 md:hidden shadow-2xl border border-white/10 animate-in slide-in-from-top-4">
+        <div className="absolute top-20 left-4 right-4 bg-white text-dark rounded-3xl p-6 flex flex-col gap-4 md:hidden shadow-2xl border border-gray-100 animate-in slide-in-from-top-4">
           {[
             { label: "Funcionalidades", href: "#features" },
             { label: "Como Usar", href: "#how-it-works" },
@@ -67,14 +67,14 @@ const Navbar = () => {
             <a 
               key={item.label} 
               href={item.href}
-              className="text-lg font-medium hover:opacity-80 py-2"
+              className="text-lg font-medium hover:text-primary py-2"
               onClick={() => setIsOpen(false)}
             >
               {item.label}
             </a>
           ))}
-          <div className="h-px bg-black/10 my-2" />
-          <Button className="rounded-full bg-white hover:bg-white/90 text-secondary font-bold w-full">
+          <div className="h-px bg-gray-100 my-2" />
+          <Button className="rounded-full bg-dark text-white hover:bg-primary font-bold w-full">
             Cadastrar-se
           </Button>
         </div>
