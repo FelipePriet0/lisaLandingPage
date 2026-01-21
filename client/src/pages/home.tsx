@@ -199,7 +199,74 @@ const Hero = () => {
           <div className="relative flex flex-col items-center">
             
             {/* BLOCK 1 - Scattered Messages */}
-            <div className="w-full h-[200px] relative mb-4">
+            <div className="w-full h-[200px] relative mb-8">
+              {/* Curved SVG Connector Lines */}
+              <svg className="absolute inset-0 w-full h-full pointer-events-none z-0" viewBox="0 0 400 200" preserveAspectRatio="none">
+                <defs>
+                  <linearGradient id="lineGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stopColor="rgba(216,154,255,0.1)" />
+                    <stop offset="50%" stopColor="rgba(216,154,255,0.6)" />
+                    <stop offset="100%" stopColor="rgba(216,154,255,0.8)" />
+                  </linearGradient>
+                </defs>
+                
+                {/* Path 1: Top Center to Bottom Center */}
+                <motion.path 
+                  d="M200,60 C200,100 200,150 200,200"
+                  fill="none"
+                  stroke="url(#lineGradient)"
+                  strokeWidth="2"
+                  initial={{ pathLength: 0 }}
+                  animate={{ pathLength: 1 }}
+                  transition={{ duration: 1, delay: 0.5 }}
+                />
+                
+                {/* Path 2: Left to Center */}
+                <motion.path 
+                  d="M80,120 C120,120 180,150 200,200"
+                  fill="none"
+                  stroke="url(#lineGradient)"
+                  strokeWidth="2"
+                  initial={{ pathLength: 0 }}
+                  animate={{ pathLength: 1 }}
+                  transition={{ duration: 1, delay: 0.7 }}
+                />
+                
+                {/* Path 3: Right to Center */}
+                <motion.path 
+                  d="M320,120 C280,120 220,150 200,200"
+                  fill="none"
+                  stroke="url(#lineGradient)"
+                  strokeWidth="2"
+                  initial={{ pathLength: 0 }}
+                  animate={{ pathLength: 1 }}
+                  transition={{ duration: 1, delay: 0.9 }}
+                />
+
+                {/* Animated Dots flowing along paths */}
+                <circle r="3" fill="#D89AFF">
+                  <animateMotion 
+                    dur="2s" 
+                    repeatCount="indefinite"
+                    path="M200,60 C200,100 200,150 200,200"
+                  />
+                </circle>
+                <circle r="3" fill="#D89AFF">
+                  <animateMotion 
+                    dur="2.5s" 
+                    repeatCount="indefinite"
+                    path="M80,120 C120,120 180,150 200,200"
+                  />
+                </circle>
+                <circle r="3" fill="#D89AFF">
+                  <animateMotion 
+                    dur="2.2s" 
+                    repeatCount="indefinite"
+                    path="M320,120 C280,120 220,150 200,200"
+                  />
+                </circle>
+              </svg>
+
               {[
                 { 
                   icon: <div className="w-full h-full bg-[#25D366] flex items-center justify-center"><MessageCircle className="w-4 h-4 text-white fill-current" /></div>, 
@@ -229,12 +296,12 @@ const Hero = () => {
                   connectorLabel: "Processando"
                 },
               ].map((msg, i) => (
-                <div key={i} className={`absolute ${msg.pos} z-20 flex flex-col items-center`}>
+                <div key={i} className={`absolute ${msg.pos} z-20 flex flex-col items-center w-[240px]`}>
                   <motion.div
                     initial={{ opacity: 0, y: -20 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.4 + msg.delay }}
-                    className="w-[240px] flex items-center gap-3 p-3 bg-[#18181B] rounded-xl border border-white/10 shadow-xl"
+                    className="w-full flex items-center gap-3 p-3 bg-[#18181B] rounded-xl border border-white/10 shadow-xl"
                   >
                     <div className="w-8 h-8 rounded-full overflow-hidden flex-shrink-0">
                       {msg.icon}
@@ -254,34 +321,17 @@ const Hero = () => {
                     </div>
                   </motion.div>
                   
-                  {/* Individual Connectors */}
-                  <div className="h-[40px] w-[2px] bg-gray-200 relative overflow-hidden mt-[-1px] z-[-1]">
-                     <motion.div 
-                        animate={{ top: ["-100%", "100%"] }}
-                        transition={{ duration: 1.5, repeat: Infinity, ease: "linear", delay: i * 0.5 }}
-                        className="absolute left-0 w-full h-8 bg-primary/50"
-                      />
-                  </div>
-                  
                   <motion.div
                     initial={{ opacity: 0, scale: 0.8 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ delay: 1 + msg.delay }}
-                    className="bg-white/80 backdrop-blur-sm px-2 py-0.5 rounded-full shadow-sm border border-white/20 text-[9px] font-medium text-gray-500 -mt-2 z-10"
+                    className="bg-white/80 backdrop-blur-sm px-2 py-0.5 rounded-full shadow-sm border border-white/20 text-[9px] font-medium text-gray-500 mt-2 z-10"
                   >
                     {msg.connectorLabel}
                   </motion.div>
-                  
-                  {/* Angled Lines to Center (Visual Only) */}
-                   <div className={`absolute top-[100%] left-1/2 w-[1px] h-[30px] bg-gray-200 origin-top ${i===1 ? 'rotate-[-30deg] h-[60px]' : i===2 ? 'rotate-[30deg] h-[60px]' : ''} -z-20`}></div>
                 </div>
               ))}
             </div>
-
-            {/* Central Connector Convergence Point */}
-             <div className="w-full flex justify-center -mt-8 relative z-10">
-               <Connector delay={1.2} />
-             </div>
 
             {/* BLOCK 2 - Lisa Hub */}
             <AnimatePresence>
@@ -290,7 +340,7 @@ const Hero = () => {
                   initial={{ scale: 0.9, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
                   transition={{ type: "spring", damping: 12, stiffness: 100 }}
-                  className="w-full flex flex-col items-center relative py-2"
+                  className="w-full flex flex-col items-center relative py-2 -mt-4 z-20"
                 >
                   <div className="relative">
                     {/* Ambient Glow */}
