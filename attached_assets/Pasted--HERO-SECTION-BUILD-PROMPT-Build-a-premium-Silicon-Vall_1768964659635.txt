@@ -1,0 +1,272 @@
+# HERO SECTION - BUILD PROMPT
+
+Build a premium, Silicon Valley-grade hero section with sophisticated animations and visual storytelling. This is for a SaaS product called "Lisa" - an AI assistant that manages appointments for professionals.
+
+---
+
+## SECTION OVERVIEW
+
+Layout: Two-column split (50/50 on desktop, stacked on mobile)
+Background: Use the gradient from global.css (--gradient-hero) - soft coral/peach radial gradient
+Min-height: 100vh (full viewport)
+Padding: var(--section-padding-y) var(--section-padding-x)
+
+---
+
+## COLUMN 1 - LEFT (Content)
+
+### Headline
+Text: "Você cuida dos clientes. A Lisa cuida da sua agenda."
+Font: var(--font-primary) - vinila-extended-extrabold
+Size: var(--text-6xl) on desktop, var(--text-4xl) on mobile
+Color: var(--color-dark)
+Line-height: var(--leading-tight)
+Letter-spacing: var(--tracking-tight)
+Max-width: 600px
+
+Animation: 
+- Fade in + slide up from 30px below
+- Duration: 800ms
+- Easing: cubic-bezier(0.22, 1, 0.36, 1)
+- Delay: 200ms
+
+---
+
+## COLUMN 2 - RIGHT (Animated Visual Flow)
+
+This column tells a visual story: Customers send messages → Lisa processes → Professional gets organized agenda.
+
+Background: var(--color-dark) with subtle grid pattern overlay (opacity 0.05)
+Border-radius: var(--radius-3xl)
+Padding: var(--space-8)
+Position: relative
+Overflow: hidden
+
+### BLOCK 1 - INCOMING MESSAGES (Top-left area)
+
+Three message cards stacked with slight offset (like a deck of cards).
+Each card represents a different channel.
+
+**Card Structure:**
+- Background: var(--color-dark-secondary) or rgba(255,255,255,0.08)
+- Border: 1px solid rgba(255,255,255,0.1)
+- Border-radius: var(--radius-lg)
+- Padding: var(--space-4)
+- Max-width: 260px
+
+**Card 1 - WhatsApp:**
+- Icon: WhatsApp logo (green #25D366) - use Lucide or custom SVG
+- Badge: Small green dot (online indicator)
+- Message text: "Oi, quero agendar um horário 😊"
+- Text color: var(--color-white)
+- Font: var(--font-secondary), var(--text-sm)
+- Timestamp subtle: "Agora"
+
+**Card 2 - Instagram:**
+- Icon: Instagram logo (gradient pink/purple/orange)
+- Message text: "Oi, quero fazer minha unha 💅"
+- Offset: rotated -3deg, positioned slightly behind card 1
+
+**Card 3 - Facebook Messenger:**
+- Icon: Messenger logo (blue #0084FF)
+- Message text: "Você tem horário essa semana?"
+- Offset: rotated 2deg, positioned behind card 2
+
+**Animation for incoming cards:**
+- Stagger entrance: each card fades in + slides from left
+- Delay between cards: 150ms
+- Subtle floating animation (translateY oscillation, 3px, 3s duration, infinite)
+- Cards should feel "alive" but calm
+
+**Connection Lines:**
+- SVG animated lines connecting each card to the Lisa hub
+- Dashed or dotted style
+- Color: var(--color-primary) at 40% opacity
+- Animation: dash-offset animation to show "flow" toward Lisa
+- Duration: 2s, infinite loop
+
+---
+
+### BLOCK 2 - LISA HUB (Center)
+
+Central element showing Lisa as the convergence point.
+
+**Lisa Card:**
+- Background: linear-gradient(135deg, var(--color-primary), var(--color-secondary))
+- Border-radius: var(--radius-xl)
+- Padding: var(--space-4) var(--space-6)
+- Box-shadow: var(--shadow-xl), 0 0 40px rgba(216, 154, 255, 0.3)
+
+**Content:**
+- Icon: User icon or custom Lisa avatar (circular, white background)
+- Name: "Lisa" in var(--font-semibold), var(--color-white)
+- Subtitle: "Assistente de agenda" in var(--text-xs), rgba(255,255,255,0.7)
+
+**Animation:**
+- Gentle pulse glow effect (box-shadow opacity oscillation)
+- Scale micro-bounce on state change (1.0 → 1.02 → 1.0)
+
+---
+
+### BLOCK 3 - LISA IN ACTION (Right side of Lisa hub)
+
+This is the MOST IMPORTANT block - shows Lisa's intelligence through a conversation simulation.
+
+**Create a state machine with 3 states that loop:**
+
+**State 1 - "Respondendo" (3 seconds)**
+Chat bubble from Lisa:
+- Background: var(--color-white)
+- Text color: var(--color-dark)
+- Border-radius: var(--radius-lg) with tail pointing to Lisa
+- Message: "Claro! Vou verificar um horário 😊"
+- Typing indicator animation before text appears (3 dots bouncing)
+
+Status indicator below Lisa card:
+- Small pill badge
+- Background: rgba(34, 197, 94, 0.2)
+- Text: "Respondendo..." with green dot
+- Color: #22C55E (green)
+
+**State 2 - "Agendando" (5 seconds) - CONVERSATION SIMULATION**
+Show a mini chat interface:
+Lisa: "Temos um horário amanhã às 14:00. Posso agendar para você?"
+Cliente: "Sim, pode agendar 😊"
+Lisa: "Perfeito! Horário confirmado para amanhã às 14h."
+
+- Messages appear sequentially with typing indicators
+- Lisa messages: white bubbles, left-aligned
+- Client messages: var(--color-primary) background, right-aligned
+- Each message fades in with slight slide-up
+- Delay between messages: 800ms
+
+Status indicator:
+- Background: rgba(234, 179, 8, 0.2)
+- Text: "Agendando..."
+- Color: #EAB308 (yellow)
+
+**State 3 - "Organizando" (3 seconds)**
+Show mini calendar visualization:
+- 3x3 or 4x3 grid of time blocks
+- Some blocks filled (var(--color-primary) at 60% opacity)
+- Some blocks empty (rgba(255,255,255,0.1))
+- Smooth fill animation as blocks get "organized"
+
+Status indicator:
+- Background: rgba(59, 130, 246, 0.2)
+- Text: "Agenda organizada ✓"
+- Color: #3B82F6 (blue)
+
+**Transition between states:**
+- Crossfade with 400ms duration
+- Use opacity and transform for smooth transitions
+
+---
+
+### BLOCK 4 - OUTPUT (Bottom-right area)
+
+Final card showing the organized agenda delivered to the professional.
+
+**Card Design:**
+- Background: var(--color-white)
+- Border-radius: var(--radius-xl)
+- Padding: var(--space-5)
+- Box-shadow: var(--shadow-xl)
+- Max-width: 300px
+- Border-left: 4px solid var(--color-primary)
+
+**Header:**
+- Greeting: "Ei! 😊" in var(--font-semibold)
+- Subtitle: "Segue sua agenda de amanhã:" in var(--text-sm), var(--color-gray-500)
+
+**Agenda Items:**
+14:00 – 14:30 → Design de unhas
+Cliente: Mariana S. (****1234)
+14:30 – 15:30 → Horário livre
+15:30 – 16:00 → Design de sobrancelha
+Cliente: Ana C. (****5678)
+
+- Each item in its own row
+- Time in var(--font-semibold), var(--color-dark)
+- Service type in var(--color-gray-500)
+- Client info in var(--text-xs), var(--color-gray-400)
+- "Horário livre" row with dashed border and lighter background
+
+**Notification badge:**
+- Small orange dot (var(--color-secondary)) on top-right corner
+- Number "3" inside or just the dot
+- Subtle bounce animation on appearance
+
+**Animation:**
+- Slides in from right
+- Delay: appears after Block 3 completes first cycle
+- Gentle float animation when idle
+
+---
+
+## AMBIENT ANIMATIONS & POLISH
+
+1. **Grid Background Pattern:**
+   - Subtle dot grid or line grid on the dark column
+   - Opacity: 0.03-0.05
+   - Creates depth without distraction
+
+2. **Floating Particles:**
+   - 5-8 small circles (var(--color-primary) and var(--color-secondary))
+   - Random positions, very slow float (20-30s duration)
+   - Opacity: 0.1-0.2
+   - Adds life without being distracting
+
+3. **Glow Effects:**
+   - Soft glow behind Lisa hub
+   - Soft glow behind the final agenda card
+   - Use box-shadow with large blur radius and brand colors
+
+4. **Hover States:**
+   - Cards slightly lift (translateY: -4px) and increase shadow on hover
+   - Smooth transition: var(--transition-base)
+
+---
+
+## RESPONSIVE BEHAVIOR
+
+**Desktop (1024px+):**
+- Two columns side by side
+- Full animation complexity
+
+**Tablet (768px - 1023px):**
+- Stack columns vertically
+- Headline first, then animated visual below
+- Reduce visual flow to simpler version
+
+**Mobile (< 768px):**
+- Single column
+- Simplified animation (fewer cards, simpler state machine)
+- Reduce padding
+- Headline: var(--text-4xl)
+
+---
+
+## TECHNICAL NOTES
+
+- Use Framer Motion or CSS animations
+- State machine can use React useState with useEffect intervals
+- Ensure animations are performant (use transform and opacity only where possible)
+- Add reduced-motion media query for accessibility
+- All icons should be crisp SVGs (Lucide React recommended)
+- WhatsApp green: #25D366
+- Instagram gradient: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888)
+- Messenger blue: #0084FF
+
+---
+
+## FINAL CHECKLIST
+
+- [ ] Hero feels premium and polished (Silicon Valley quality)
+- [ ] Animation tells a clear story without being overwhelming
+- [ ] Lisa's intelligence is demonstrated, not explained
+- [ ] Smooth 60fps animations
+- [ ] Responsive on all devices
+- [ ] Accessible (reduced motion support)
+- [ ] Brand colors (purple #D89AFF and orange #FF9964) used as accents
+- [ ] Dark/light contrast creates visual interest
