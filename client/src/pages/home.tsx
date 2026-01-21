@@ -198,72 +198,90 @@ const Hero = () => {
           {/* COLUMN 2 - Vertical Workflow */}
           <div className="relative flex flex-col items-center">
             
-            {/* BLOCK 1 - Incoming Messages */}
-            <motion.div 
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.4 }}
-              className="w-full flex flex-col items-center"
-            >
-              <div className="w-[340px] bg-[#18181B] rounded-[20px] p-5 shadow-[0_25px_50px_rgba(0,0,0,0.25)] relative z-10 border border-white/5">
-                <div className="flex items-center gap-2 mb-4">
-                  <div className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
-                  <span className="text-[10px] font-medium text-white/50 tracking-[0.1em] uppercase">
-                    3 novas mensagens
-                  </span>
+            {/* BLOCK 1 - Scattered Messages */}
+            <div className="w-full h-[200px] relative mb-4">
+              {[
+                { 
+                  icon: <div className="w-full h-full bg-[#25D366] flex items-center justify-center"><MessageCircle className="w-4 h-4 text-white fill-current" /></div>, 
+                  text: "Oi, quero agendar um ...", 
+                  time: "Agora",
+                  status: true,
+                  pos: "left-[50%] -translate-x-1/2 top-0",
+                  delay: 0,
+                  connectorLabel: "Recebendo..."
+                },
+                { 
+                  icon: <div className="w-full h-full bg-gradient-to-tr from-[#f09433] to-[#bc1888] flex items-center justify-center"><Instagram className="w-4 h-4 text-white" /></div>, 
+                  text: "Oi, quero fazer minha unha 💅", 
+                  time: "2min",
+                  status: false,
+                  pos: "left-0 top-[60px]",
+                  delay: 0.2,
+                  connectorLabel: "Aguardando"
+                },
+                { 
+                  icon: <div className="w-full h-full bg-[#0084FF] flex items-center justify-center"><MessageCircle className="w-4 h-4 text-white fill-current" /></div>, 
+                  text: "Você tem horário essa semana?", 
+                  time: "5min",
+                  status: false,
+                  pos: "right-0 top-[60px]",
+                  delay: 0.4,
+                  connectorLabel: "Processando"
+                },
+              ].map((msg, i) => (
+                <div key={i} className={`absolute ${msg.pos} z-20 flex flex-col items-center`}>
+                  <motion.div
+                    initial={{ opacity: 0, y: -20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.4 + msg.delay }}
+                    className="w-[240px] flex items-center gap-3 p-3 bg-[#18181B] rounded-xl border border-white/10 shadow-xl"
+                  >
+                    <div className="w-8 h-8 rounded-full overflow-hidden flex-shrink-0">
+                      {msg.icon}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-white/90 text-sm truncate font-secondary leading-snug">{msg.text}</p>
+                    </div>
+                    <div className="flex flex-col items-end gap-1">
+                      <span className="text-[10px] text-white/40">{msg.time}</span>
+                      {msg.status && (
+                        <motion.div 
+                          initial={{ scale: 0 }}
+                          animate={{ scale: 1 }}
+                          className="w-1.5 h-1.5 rounded-full bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.6)]" 
+                        />
+                      )}
+                    </div>
+                  </motion.div>
+                  
+                  {/* Individual Connectors */}
+                  <div className="h-[40px] w-[2px] bg-gray-200 relative overflow-hidden mt-[-1px] z-[-1]">
+                     <motion.div 
+                        animate={{ top: ["-100%", "100%"] }}
+                        transition={{ duration: 1.5, repeat: Infinity, ease: "linear", delay: i * 0.5 }}
+                        className="absolute left-0 w-full h-8 bg-primary/50"
+                      />
+                  </div>
+                  
+                  <motion.div
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ delay: 1 + msg.delay }}
+                    className="bg-white/80 backdrop-blur-sm px-2 py-0.5 rounded-full shadow-sm border border-white/20 text-[9px] font-medium text-gray-500 -mt-2 z-10"
+                  >
+                    {msg.connectorLabel}
+                  </motion.div>
+                  
+                  {/* Angled Lines to Center (Visual Only) */}
+                   <div className={`absolute top-[100%] left-1/2 w-[1px] h-[30px] bg-gray-200 origin-top ${i===1 ? 'rotate-[-30deg] h-[60px]' : i===2 ? 'rotate-[30deg] h-[60px]' : ''} -z-20`}></div>
                 </div>
-                
-                <div className="space-y-2.5">
-                  {[
-                    { 
-                      icon: <div className="w-full h-full bg-[#25D366] flex items-center justify-center"><MessageCircle className="w-4 h-4 text-white fill-current" /></div>, 
-                      text: "Oi, quero agendar um ...", 
-                      time: "Agora",
-                      status: true 
-                    },
-                    { 
-                      icon: <div className="w-full h-full bg-gradient-to-tr from-[#f09433] to-[#bc1888] flex items-center justify-center"><Instagram className="w-4 h-4 text-white" /></div>, 
-                      text: "Oi, quero fazer minha unha 💅", 
-                      time: "2min",
-                      status: false
-                    },
-                    { 
-                      icon: <div className="w-full h-full bg-[#0084FF] flex items-center justify-center"><MessageCircle className="w-4 h-4 text-white fill-current" /></div>, 
-                      text: "Você tem horário essa semana?", 
-                      time: "5min",
-                      status: false
-                    },
-                  ].map((msg, i) => (
-                    <motion.div
-                      key={i}
-                      initial={{ opacity: 0, x: -10 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 0.6 + (i * 0.08) }}
-                      className="flex items-center gap-3 p-3 bg-white/[0.03] rounded-xl border border-white/[0.06] hover:bg-white/[0.06] hover:translate-x-1 transition-all duration-200"
-                    >
-                      <div className="w-8 h-8 rounded-full overflow-hidden flex-shrink-0">
-                        {msg.icon}
-                      </div>
-                      <div className="flex-1 min-w-0">
-                        <p className="text-white/90 text-sm truncate font-secondary leading-snug">{msg.text}</p>
-                      </div>
-                      <div className="flex flex-col items-end gap-1">
-                        <span className="text-[10px] text-white/40">{msg.time}</span>
-                        {msg.status && (
-                          <motion.div 
-                            initial={{ scale: 0 }}
-                            animate={{ scale: 1 }}
-                            className="w-1.5 h-1.5 rounded-full bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.6)]" 
-                          />
-                        )}
-                      </div>
-                    </motion.div>
-                  ))}
-                </div>
-              </div>
-            </motion.div>
+              ))}
+            </div>
 
-            <Connector delay={1} label="Recebendo..." />
+            {/* Central Connector Convergence Point */}
+             <div className="w-full flex justify-center -mt-8 relative z-10">
+               <Connector delay={1.2} />
+             </div>
 
             {/* BLOCK 2 - Lisa Hub */}
             <AnimatePresence>
