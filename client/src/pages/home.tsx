@@ -1,4 +1,3 @@
-import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -18,7 +17,10 @@ import {
   Instagram,
   Facebook,
   User,
-  ChevronDown
+  ChevronDown,
+  Sparkles,
+  TrendingUp,
+  Smartphone
 } from "lucide-react";
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
@@ -28,13 +30,13 @@ const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <nav className="fixed top-6 left-0 right-0 z-50 flex justify-center px-4">
-      <div className="bg-white/95 backdrop-blur-md text-dark rounded-full px-6 py-3 flex items-center justify-between shadow-lg w-full max-w-[1200px] border border-gray-200">
+    <nav className="fixed top-0 left-0 right-0 z-50 flex justify-center pt-6 px-4">
+      <div className="bg-white/80 backdrop-blur-xl border border-white/20 rounded-full px-6 py-3 flex items-center justify-between shadow-sm w-full max-w-[1200px]">
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white font-bold text-lg font-primary">
+          <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white font-bold text-xl font-primary italic">
             L
           </div>
-          <span className="font-bold text-xl tracking-tight hidden sm:block">Lisa</span>
+          <span className="font-primary font-bold text-2xl tracking-tight text-foreground">Lisa</span>
         </div>
 
         {/* Desktop Nav */}
@@ -47,7 +49,7 @@ const Navbar = () => {
             <a 
               key={item.label} 
               href={item.href}
-              className="text-sm font-medium text-gray-600 hover:text-primary transition-colors"
+              className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
             >
               {item.label}
             </a>
@@ -55,10 +57,10 @@ const Navbar = () => {
         </div>
 
         <div className="flex items-center gap-4">
-          <Button className="rounded-full bg-dark text-white hover:bg-primary transition-colors font-bold px-6">
-            Cadastrar-se
+          <Button className="rounded-full bg-foreground text-background hover:bg-foreground/90 font-medium px-6 transition-transform active:scale-95">
+            Começar Agora
           </Button>
-          <button className="md:hidden text-dark" onClick={() => setIsOpen(!isOpen)}>
+          <button className="md:hidden text-foreground" onClick={() => setIsOpen(!isOpen)}>
             {isOpen ? <X /> : <Menu />}
           </button>
         </div>
@@ -66,7 +68,7 @@ const Navbar = () => {
 
       {/* Mobile Menu */}
       {isOpen && (
-        <div className="absolute top-20 left-4 right-4 bg-white text-dark rounded-3xl p-6 flex flex-col gap-4 md:hidden shadow-2xl border border-gray-100 animate-in slide-in-from-top-4">
+        <div className="absolute top-24 left-4 right-4 bg-background border border-border rounded-3xl p-6 flex flex-col gap-4 md:hidden shadow-2xl animate-in slide-in-from-top-4 z-50">
           {[
             { label: "Funcionalidades", href: "#features" },
             { label: "Como Usar", href: "#how-it-works" },
@@ -81,9 +83,9 @@ const Navbar = () => {
               {item.label}
             </a>
           ))}
-          <div className="h-px bg-gray-100 my-2" />
-          <Button className="rounded-full bg-dark text-white hover:bg-primary font-bold w-full">
-            Cadastrar-se
+          <div className="h-px bg-border my-2" />
+          <Button className="rounded-full bg-foreground text-background hover:bg-foreground/90 w-full">
+            Começar Agora
           </Button>
         </div>
       )}
@@ -99,13 +101,12 @@ const Connector = ({ delay = 0, label = "" }: { delay?: number; label?: string }
       initial={{ height: 0 }}
       animate={{ height: 48 }}
       transition={{ delay, duration: 0.8 }}
-      className="w-[2px] relative overflow-hidden bg-gradient-to-b from-[rgba(216,154,255,0.6)] to-[rgba(216,154,255,0.2)] ml-6"
-      style={{ filter: "drop-shadow(0 0 4px rgba(216,154,255,0.4))" }}
+      className="w-[2px] relative overflow-hidden bg-gradient-to-b from-primary/10 to-primary/50 ml-6"
     >
       <motion.div 
         animate={{ top: ["-100%", "100%"] }}
         transition={{ duration: 1.5, repeat: Infinity, ease: "linear" }}
-        className="absolute left-0 w-full h-8 bg-primary"
+        className="absolute left-0 w-full h-12 bg-primary"
       />
     </motion.div>
     
@@ -114,11 +115,11 @@ const Connector = ({ delay = 0, label = "" }: { delay?: number; label?: string }
         initial={{ opacity: 0, x: -10 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ delay: delay + 0.4 }}
-        className="mt-3 bg-white/80 backdrop-blur-sm px-3 py-1 rounded-full shadow-sm border border-white/20 text-[10px] font-medium text-gray-500 flex items-center gap-1.5"
+        className="mt-3 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full shadow-sm border border-border text-[10px] font-semibold tracking-wide text-muted-foreground flex items-center gap-1.5 uppercase"
       >
-        {label === "Recebendo..." && <span className="animate-pulse">...</span>}
-        {label === "⚡ Processando" && <Zap className="w-3 h-3 text-green-500 fill-current" />}
-        {label === "✓ Confirmado" && <CheckCircle className="w-3 h-3 text-primary" />}
+        {label === "Recebendo..." && <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />}
+        {label === "⚡ Processando" && <Zap className="w-3 h-3 text-secondary fill-current" />}
+        {label === "✓ Confirmado" && <CheckCircle className="w-3 h-3 text-green-500" />}
         {label}
       </motion.div>
     )}
@@ -143,134 +144,126 @@ const Hero = () => {
   }, []);
 
   return (
-    <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-32 overflow-hidden bg-[linear-gradient(180deg,#FFF5F0_0%,#FFE8E0_50%,#FFF0EB_100%)] min-h-screen flex items-center">
-      <div className="container mx-auto max-w-[1400px] px-8 lg:px-20">
-        <div className="grid lg:grid-cols-[55%_45%] gap-12 lg:gap-20 items-center">
+    <section className="relative pt-40 pb-20 lg:pt-48 lg:pb-32 overflow-hidden min-h-screen flex items-center bg-background bg-noise">
+      {/* Decorative Gradient Orbs */}
+      <div className="absolute top-[-20%] left-[-10%] w-[600px] h-[600px] bg-primary/10 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-[-10%] right-[-10%] w-[500px] h-[500px] bg-secondary/10 rounded-full blur-[100px] pointer-events-none" />
+
+      <div className="container mx-auto max-w-[1400px] px-6 lg:px-20 relative z-10">
+        <div className="grid lg:grid-cols-[50%_50%] gap-16 lg:gap-24 items-center">
           
-          {/* COLUMN 1 - Left Content */}
-          <div className="relative z-10">
-            <div className="space-y-2 overflow-hidden">
-              {["Você cuida dos clientes.", "A Lisa cuida da sua"].map((line, i) => (
-                <motion.div
-                  key={line}
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.2 + (i * 0.1) }}
-                  className="text-4xl md:text-7xl font-extrabold font-primary text-dark leading-[1.05] tracking-tight"
-                >
-                  {line}
-                </motion.div>
-              ))}
-              <motion.div
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1], delay: 0.5 }}
-                className="text-4xl md:text-7xl font-extrabold font-primary text-primary leading-[1.05] tracking-tight"
-              >
-                agenda.
-              </motion.div>
-            </div>
-            
-            <motion.p 
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.8, delay: 0.6 }}
-              className="text-lg md:text-xl text-gray-500 font-secondary leading-relaxed mt-6 max-w-[480px]"
-            >
-              Automatize seus agendamentos, organize seus horários e nunca mais perca um cliente por demora na resposta.
-            </motion.p>
-            
-            <motion.div 
+          {/* COLUMN 1 - Editorial Content */}
+          <div className="relative">
+            <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.8 }}
-              className="flex flex-wrap items-center gap-4 mt-8"
+              transition={{ duration: 0.8 }}
             >
-              <Button size="lg" className="rounded-full bg-primary hover:bg-primary-hover text-white px-8 h-14 text-base font-semibold shadow-[0_4px_14px_rgba(216,154,255,0.4)] hover:-translate-y-0.5 transition-all duration-300">
-                Começar Grátis
-              </Button>
-              <Button variant="outline" size="lg" className="rounded-full border-2 border-dark text-dark hover:bg-dark hover:text-white px-8 h-14 text-base font-semibold transition-all duration-300">
-                Ver Demonstração
-              </Button>
+              <Badge variant="outline" className="mb-6 px-4 py-1.5 rounded-full border-primary/20 bg-primary/5 text-primary text-sm font-medium tracking-wide">
+                <Sparkles className="w-3.5 h-3.5 mr-2 inline-block" />
+                Inteligência Artificial para Profissionais
+              </Badge>
+              
+              <h1 className="text-6xl md:text-8xl font-primary font-normal leading-[0.95] tracking-tight text-foreground mb-8">
+                Sua agenda,<br />
+                <span className="italic text-primary">automatizada</span><br />
+                com classe.
+              </h1>
+              
+              <p className="text-xl text-muted-foreground font-secondary leading-relaxed max-w-[520px] mb-10 text-balance">
+                A Lisa atende seus clientes no WhatsApp e Instagram 24/7, garantindo que você nunca perca um agendamento.
+              </p>
+              
+              <div className="flex flex-wrap items-center gap-4">
+                <Button size="lg" className="rounded-full bg-primary hover:bg-primary-hover text-white px-10 h-16 text-lg font-medium shadow-lg hover:shadow-primary/25 transition-all hover:-translate-y-1">
+                  Começar Grátis
+                </Button>
+                <Button variant="ghost" size="lg" className="rounded-full text-foreground hover:bg-muted px-8 h-16 text-lg font-medium group">
+                  Ver Demonstração <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                </Button>
+              </div>
+
+              <div className="mt-12 flex items-center gap-4 text-sm text-muted-foreground">
+                <div className="flex -space-x-3">
+                  {[1,2,3,4].map(i => (
+                    <div key={i} className="w-10 h-10 rounded-full border-2 border-background bg-gray-200 overflow-hidden">
+                      <img src={`https://i.pravatar.cc/100?img=${i+10}`} alt="User" />
+                    </div>
+                  ))}
+                </div>
+                <p>Usado por <strong className="text-foreground">2,000+</strong> profissionais.</p>
+              </div>
             </motion.div>
           </div>
 
-          {/* COLUMN 2 - Vertical Workflow */}
+          {/* COLUMN 2 - Interactive Visual */}
           <div className="relative flex flex-col items-center">
             
-            {/* BLOCK 1 - Scattered Messages */}
-            <div className="w-full h-[200px] relative mb-8">
-              {/* Curved SVG Connector Lines */}
-              <svg className="absolute inset-0 w-full h-full pointer-events-none z-0" viewBox="0 0 400 200" preserveAspectRatio="none">
+            {/* Scattered Messages */}
+            <div className="w-full h-[280px] relative mb-2">
+              {/* Dynamic Curved SVG Lines */}
+              <svg className="absolute inset-0 w-full h-full pointer-events-none z-0 overflow-visible" viewBox="0 0 400 280" preserveAspectRatio="none">
                 <defs>
                   <linearGradient id="lineGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stopColor="rgba(216,154,255,0.1)" />
-                    <stop offset="50%" stopColor="rgba(216,154,255,0.6)" />
-                    <stop offset="100%" stopColor="rgba(216,154,255,0.8)" />
+                    <stop offset="0%" stopColor="var(--primary)" stopOpacity="0.1" />
+                    <stop offset="100%" stopColor="var(--primary)" stopOpacity="0.6" />
                   </linearGradient>
                 </defs>
                 
-                {/* Path 1: Top Center to Bottom Center */}
+                {/* Paths with animated stroke dasharray */}
                 <motion.path 
-                  d="M200,60 C200,100 200,150 200,200"
+                  d="M200,60 C200,120 200,180 200,280"
                   fill="none"
                   stroke="url(#lineGradient)"
                   strokeWidth="2"
-                  initial={{ pathLength: 0 }}
-                  animate={{ pathLength: 1 }}
-                  transition={{ duration: 1, delay: 0.5 }}
+                  strokeDasharray="5 5"
+                  initial={{ pathLength: 0, opacity: 0 }}
+                  animate={{ pathLength: 1, opacity: 1 }}
+                  transition={{ duration: 1.5, ease: "easeInOut" }}
                 />
-                
-                {/* Path 2: Left to Center */}
                 <motion.path 
-                  d="M80,120 C120,120 180,150 200,200"
+                  d="M60,120 C100,120 180,180 200,280"
                   fill="none"
                   stroke="url(#lineGradient)"
                   strokeWidth="2"
-                  initial={{ pathLength: 0 }}
-                  animate={{ pathLength: 1 }}
-                  transition={{ duration: 1, delay: 0.7 }}
+                  strokeDasharray="5 5"
+                  initial={{ pathLength: 0, opacity: 0 }}
+                  animate={{ pathLength: 1, opacity: 1 }}
+                  transition={{ duration: 1.5, delay: 0.3, ease: "easeInOut" }}
                 />
-                
-                {/* Path 3: Right to Center */}
                 <motion.path 
-                  d="M320,120 C280,120 220,150 200,200"
+                  d="M340,120 C300,120 220,180 200,280"
                   fill="none"
                   stroke="url(#lineGradient)"
                   strokeWidth="2"
-                  initial={{ pathLength: 0 }}
-                  animate={{ pathLength: 1 }}
-                  transition={{ duration: 1, delay: 0.9 }}
+                  strokeDasharray="5 5"
+                  initial={{ pathLength: 0, opacity: 0 }}
+                  animate={{ pathLength: 1, opacity: 1 }}
+                  transition={{ duration: 1.5, delay: 0.6, ease: "easeInOut" }}
                 />
 
-                {/* Animated Dots flowing along paths */}
-                <circle r="3" fill="#D89AFF">
-                  <animateMotion 
-                    dur="2s" 
-                    repeatCount="indefinite"
-                    path="M200,60 C200,100 200,150 200,200"
-                  />
-                </circle>
-                <circle r="3" fill="#D89AFF">
-                  <animateMotion 
-                    dur="2.5s" 
-                    repeatCount="indefinite"
-                    path="M80,120 C120,120 180,150 200,200"
-                  />
-                </circle>
-                <circle r="3" fill="#D89AFF">
-                  <animateMotion 
-                    dur="2.2s" 
-                    repeatCount="indefinite"
-                    path="M320,120 C280,120 220,150 200,200"
-                  />
-                </circle>
+                {/* Flowing Dots */}
+                {[
+                  { path: "M200,60 C200,120 200,180 200,280", delay: 0, dur: 3 },
+                  { path: "M60,120 C100,120 180,180 200,280", delay: 1, dur: 3.5 },
+                  { path: "M340,120 C300,120 220,180 200,280", delay: 2, dur: 3.2 }
+                ].map((p, i) => (
+                  <circle key={i} r="4" fill="var(--primary)">
+                    <animateMotion 
+                      dur={`${p.dur}s`}
+                      repeatCount="indefinite"
+                      path={p.path}
+                      begin={`${p.delay}s`}
+                    />
+                  </circle>
+                ))}
               </svg>
 
               {[
                 { 
-                  icon: <div className="w-full h-full bg-[#25D366] flex items-center justify-center"><MessageCircle className="w-4 h-4 text-white fill-current" /></div>, 
-                  text: "Oi, quero agendar um ...", 
+                  icon: <MessageCircle className="w-5 h-5 text-white fill-current" />,
+                  bgIcon: "bg-[#25D366]",
+                  text: "Quero agendar...", 
                   time: "Agora",
                   status: true,
                   pos: "left-[50%] -translate-x-1/2 top-0",
@@ -278,54 +271,50 @@ const Hero = () => {
                   connectorLabel: "Recebendo..."
                 },
                 { 
-                  icon: <div className="w-full h-full bg-gradient-to-tr from-[#f09433] to-[#bc1888] flex items-center justify-center"><Instagram className="w-4 h-4 text-white" /></div>, 
-                  text: "Oi, quero fazer minha unha 💅", 
+                  icon: <Instagram className="w-5 h-5 text-white" />,
+                  bgIcon: "bg-gradient-to-tr from-[#f09433] to-[#bc1888]",
+                  text: "Valor da unha? 💅", 
                   time: "2min",
                   status: false,
-                  pos: "left-0 top-[60px]",
+                  pos: "left-0 top-[80px]",
                   delay: 0.2,
                   connectorLabel: "Aguardando"
                 },
                 { 
-                  icon: <div className="w-full h-full bg-[#0084FF] flex items-center justify-center"><MessageCircle className="w-4 h-4 text-white fill-current" /></div>, 
-                  text: "Você tem horário essa semana?", 
+                  icon: <MessageCircle className="w-5 h-5 text-white fill-current" />,
+                  bgIcon: "bg-[#0084FF]",
+                  text: "Tem horário livre?", 
                   time: "5min",
                   status: false,
-                  pos: "right-0 top-[60px]",
+                  pos: "right-0 top-[80px]",
                   delay: 0.4,
                   connectorLabel: "Processando"
                 },
               ].map((msg, i) => (
-                <div key={i} className={`absolute ${msg.pos} z-20 flex flex-col items-center w-[240px]`}>
+                <div key={i} className={`absolute ${msg.pos} z-20 flex flex-col items-center w-[220px]`}>
                   <motion.div
-                    initial={{ opacity: 0, y: -20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.4 + msg.delay }}
-                    className="w-full flex items-center gap-3 p-3 bg-[#18181B] rounded-xl border border-white/10 shadow-xl"
+                    initial={{ opacity: 0, y: 20, scale: 0.9 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    transition={{ delay: 0.2 + msg.delay, type: "spring" }}
+                    whileHover={{ scale: 1.05, y: -5 }}
+                    className="w-full flex items-center gap-3 p-4 bg-[#111111] rounded-2xl border border-white/10 shadow-2xl relative overflow-hidden group cursor-pointer"
                   >
-                    <div className="w-8 h-8 rounded-full overflow-hidden flex-shrink-0">
+                    <div className="absolute inset-0 bg-white/5 opacity-0 group-hover:opacity-100 transition-opacity" />
+                    <div className={`w-10 h-10 rounded-full ${msg.bgIcon} flex items-center justify-center shadow-lg`}>
                       {msg.icon}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="text-white/90 text-sm truncate font-secondary leading-snug">{msg.text}</p>
+                      <p className="text-white text-sm font-medium truncate">{msg.text}</p>
+                      <p className="text-white/40 text-[10px] mt-0.5">{msg.time}</p>
                     </div>
-                    <div className="flex flex-col items-end gap-1">
-                      <span className="text-[10px] text-white/40">{msg.time}</span>
-                      {msg.status && (
-                        <motion.div 
-                          initial={{ scale: 0 }}
-                          animate={{ scale: 1 }}
-                          className="w-1.5 h-1.5 rounded-full bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.6)]" 
-                        />
-                      )}
-                    </div>
+                    {msg.status && <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse shadow-[0_0_10px_rgba(34,197,94,0.5)]" />}
                   </motion.div>
                   
                   <motion.div
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    animate={{ opacity: 1, scale: 1 }}
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
                     transition={{ delay: 1 + msg.delay }}
-                    className="bg-white/80 backdrop-blur-sm px-2 py-0.5 rounded-full shadow-sm border border-white/20 text-[9px] font-medium text-gray-500 mt-2 z-10"
+                    className="mt-2 bg-white/80 backdrop-blur text-[10px] font-bold px-2 py-0.5 rounded border border-gray-200 uppercase tracking-widest text-gray-500"
                   >
                     {msg.connectorLabel}
                   </motion.div>
@@ -333,158 +322,107 @@ const Hero = () => {
               ))}
             </div>
 
-            {/* BLOCK 2 - Lisa Hub */}
+            {/* BLOCK 2 - Lisa Hub (Central Intelligence) */}
             <AnimatePresence>
               {showBlock2 && (
                 <motion.div 
-                  initial={{ scale: 0.9, opacity: 0 }}
+                  initial={{ scale: 0.5, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
-                  transition={{ type: "spring", damping: 12, stiffness: 100 }}
-                  className="w-full flex flex-col items-center relative py-2 -mt-4 z-20"
+                  transition={{ type: "spring", bounce: 0.5 }}
+                  className="relative z-30 mb-8"
                 >
                   <div className="relative">
-                    {/* Ambient Glow */}
-                    <motion.div 
-                      animate={{ scale: [1, 1.1, 1], opacity: [0.5, 0.8, 0.5] }}
-                      transition={{ duration: 3, repeat: Infinity }}
-                      className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[150%] h-[150%] bg-[radial-gradient(circle,rgba(216,154,255,0.25)_0%,transparent_70%)] blur-[40px] -z-10"
-                    />
-                    
-                    <motion.div 
-                      className="bg-gradient-to-br from-[#D89AFF] via-[#F0B8FF] to-[#FFD0E8] rounded-[24px] p-6 px-8 flex items-center gap-4 shadow-[0_20px_40px_rgba(216,154,255,0.3),0_0_0_1px_rgba(255,255,255,0.2)_inset,0_0_80px_rgba(216,154,255,0.15)] relative z-10"
-                    >
-                      <div className="w-14 h-14 bg-white rounded-full flex items-center justify-center shadow-lg border-[3px] border-white/50">
-                        <User className="w-7 h-7 text-primary" />
-                      </div>
-                      <div>
-                        <h3 className="text-white font-primary font-bold text-xl leading-tight drop-shadow-sm">Lisa</h3>
-                        <p className="text-white/85 text-sm">Assistente Virtual</p>
-                      </div>
-                    </motion.div>
-                  </div>
-                  
-                  <div className="mt-3 px-3.5 py-1.5 bg-white rounded-full shadow-sm flex items-center gap-2">
-                    <motion.span 
-                      animate={{ opacity: [1, 0.4, 1] }} 
-                      transition={{ duration: 1.5, repeat: Infinity }} 
-                      className="w-1.5 h-1.5 rounded-full bg-green-500" 
-                    />
-                    <span className="text-[10px] font-semibold text-green-600 uppercase tracking-wider">Processando</span>
+                    <div className="absolute inset-0 bg-primary/30 blur-[60px] animate-pulse" />
+                    <div className="w-20 h-20 bg-gradient-to-br from-primary to-primary-hover rounded-2xl rotate-3 flex items-center justify-center shadow-[0_20px_50px_rgba(157,78,221,0.4)] border border-white/20 relative z-10">
+                      <span className="text-4xl font-primary italic text-white font-bold">L</span>
+                    </div>
+                    <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 whitespace-nowrap bg-black/80 backdrop-blur text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest border border-white/10">
+                      AI Core Active
+                    </div>
                   </div>
                 </motion.div>
               )}
             </AnimatePresence>
 
             <AnimatePresence>
-              {showBlock2 && <Connector delay={1.8} label="⚡ Processando" />}
+              {showBlock2 && (
+                 <div className="h-16 w-[2px] bg-gradient-to-b from-primary/50 to-transparent relative overflow-hidden mb-2">
+                    <motion.div 
+                      className="w-full h-1/2 bg-primary absolute top-0"
+                      animate={{ top: ['-100%', '100%'] }}
+                      transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
+                    />
+                 </div>
+              )}
             </AnimatePresence>
 
-            {/* BLOCK 3 - Chat Simulation */}
+            {/* BLOCK 3 - Chat & Agenda (Combined into a sleek Stack) */}
             <AnimatePresence>
               {showBlock3 && (
                 <motion.div 
-                  initial={{ opacity: 0, y: 10 }}
+                  initial={{ opacity: 0, y: 40 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6 }}
-                  className="w-[320px] bg-white rounded-[20px] p-5 shadow-[0_15px_35px_rgba(0,0,0,0.08),0_0_0_1px_rgba(0,0,0,0.04)] relative z-10"
+                  transition={{ type: "spring", damping: 20 }}
+                  className="w-[380px] bg-white rounded-3xl p-1 shadow-2xl border border-gray-100 relative z-20"
                 >
-                  <div className="flex items-center gap-2 pb-3 mb-4 border-b border-gray-100">
-                    <MessageCircle className="w-3 h-3 text-gray-400" />
-                    <span className="text-[10px] font-medium text-gray-400 uppercase tracking-wider">Conversa em andamento</span>
-                  </div>
-                  
-                  <div className="flex flex-col gap-3">
-                    {/* Message 1 */}
-                    <motion.div 
-                      initial={{ opacity: 0, x: -10 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 2.6 }}
-                      className="bg-[#F4F4F5] p-3 px-4 rounded-2xl rounded-tl-none text-sm text-dark max-w-[85%] leading-relaxed"
-                    >
-                      Temos um horário amanhã às 14:00. Posso agendar para você?
-                    </motion.div>
-                    
-                    {/* Message 2 */}
-                    <motion.div 
-                      initial={{ opacity: 0, x: 10 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 3.2 }}
-                      className="bg-gradient-to-br from-primary to-[#C77EF5] p-3 px-4 rounded-2xl rounded-tr-none text-sm text-white max-w-[85%] self-end shadow-[0_4px_12px_rgba(216,154,255,0.25)]"
-                    >
-                      Sim, pode agendar 😊
-                    </motion.div>
-
-                    {/* Message 3 */}
-                    <motion.div 
-                      initial={{ opacity: 0, x: -10 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: 3.8 }}
-                      className="bg-[#F4F4F5] p-3 px-4 rounded-2xl rounded-tl-none text-sm text-dark max-w-[85%] flex items-center gap-2 group"
-                    >
-                      Perfeito! Horário confirmado para amanhã às 14h.
-                      <motion.div 
-                        initial={{ scale: 0 }}
-                        animate={{ scale: [1, 1.2, 1] }}
-                        transition={{ delay: 4.2 }}
-                        className="bg-green-100 p-0.5 rounded-full"
-                      >
-                        <CheckCircle className="w-3.5 h-3.5 text-green-500" />
-                      </motion.div>
-                    </motion.div>
-                  </div>
-                </motion.div>
-              )}
-            </AnimatePresence>
-
-            <AnimatePresence>
-              {showBlock3 && <Connector delay={4} label="✓ Confirmado" />}
-            </AnimatePresence>
-
-            {/* BLOCK 4 - Agenda Card */}
-            <AnimatePresence>
-              {showBlock4 && (
-                <motion.div 
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ type: "spring", damping: 15, stiffness: 100 }}
-                  className="w-[340px] bg-white rounded-[20px] p-6 shadow-[0_25px_50px_rgba(0,0,0,0.1),0_0_0_1px_rgba(0,0,0,0.03)] border-l-[5px] border-secondary relative z-10 mt-2"
-                >
-                  <motion.div 
-                    initial={{ scale: 0, rotate: -20 }}
-                    animate={{ scale: 1, rotate: 0 }}
-                    transition={{ type: "spring", delay: 4.2 }}
-                    className="absolute -top-2.5 -right-2.5 w-6 h-6 bg-secondary text-white rounded-full flex items-center justify-center text-[10px] font-bold shadow-[0_4px_12px_rgba(255,153,100,0.4)]"
-                  >
-                    3
-                  </motion.div>
-
-                  <h4 className="font-semibold text-dark text-lg flex items-center gap-2 mb-1">
-                    Ei! <span className="text-xl">😊</span>
-                  </h4>
-                  <p className="text-gray-500 text-sm mb-5">Segue sua agenda de amanhã:</p>
-                  
-                  <div className="space-y-2.5">
-                    {[
-                      { time: "14:00", title: "Design de unhas", sub: "Mariana S. (****1234)", active: true },
-                      { time: "14:30", title: "Horário livre", sub: "", active: false },
-                      { time: "15:30", title: "Design de sobrancelha", sub: "Ana C. (****5678)", active: true },
-                    ].map((item, i) => (
-                      <motion.div 
-                        key={i}
-                        initial={{ opacity: 0, x: 10 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: 4.4 + (i * 0.15) }}
-                        className={`flex gap-4 items-center p-3.5 rounded-xl ${!item.active ? "bg-gray-100 border border-dashed border-gray-300" : "bg-[rgba(216,154,255,0.06)] border border-[rgba(216,154,255,0.15)]"}`}
-                      >
-                        <span className={`text-base font-semibold ${item.active ? "text-primary" : "text-gray-400"}`}>
-                          {item.time}
-                        </span>
-                        <div>
-                          <p className={`text-sm ${item.active ? "text-dark font-medium" : "text-gray-400 italic"}`}>{item.title}</p>
-                          {item.sub && <p className="text-[11px] text-gray-400 mt-0.5">{item.sub}</p>}
+                  <div className="bg-muted/50 rounded-[20px] p-6 space-y-6">
+                    {/* Chat Header */}
+                    <div className="flex items-center justify-between border-b border-gray-200 pb-4">
+                      <div className="flex items-center gap-3">
+                        <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center text-primary">
+                          <Sparkles className="w-4 h-4" />
                         </div>
+                        <div>
+                          <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Assistente</p>
+                          <p className="text-sm font-bold text-foreground">Confirmando Horário</p>
+                        </div>
+                      </div>
+                      <Badge variant="secondary" className="bg-green-100 text-green-700 hover:bg-green-100 border-none">Online</Badge>
+                    </div>
+
+                    {/* Chat Bubbles */}
+                    <div className="space-y-4">
+                      <motion.div 
+                        initial={{ opacity: 0, x: -20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: 2.5 }}
+                        className="bg-white p-4 rounded-2xl rounded-tl-sm text-sm shadow-sm border border-gray-100"
+                      >
+                        <p className="text-gray-600">Olá! Vi que você tem interesse. Temos uma vaga amanhã às 14h.</p>
                       </motion.div>
-                    ))}
+
+                      <motion.div 
+                        initial={{ opacity: 0, x: 20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: 3.0 }}
+                        className="bg-foreground text-background p-4 rounded-2xl rounded-tr-sm text-sm self-end ml-auto max-w-[85%]"
+                      >
+                        <p>Perfeito! Pode confirmar por favor.</p>
+                      </motion.div>
+                    </div>
+
+                    {/* Agenda Snippet */}
+                    <AnimatePresence>
+                      {showBlock4 && (
+                        <motion.div
+                          initial={{ height: 0, opacity: 0 }}
+                          animate={{ height: 'auto', opacity: 1 }}
+                          transition={{ delay: 0.5 }}
+                          className="pt-4 border-t border-gray-200 overflow-hidden"
+                        >
+                          <div className="bg-white rounded-xl p-4 border-l-4 border-primary shadow-sm flex items-center justify-between">
+                            <div>
+                              <p className="text-xs text-muted-foreground uppercase font-bold tracking-wider mb-1">Novo Agendamento</p>
+                              <p className="font-bold text-foreground">Design de Unhas</p>
+                              <p className="text-sm text-gray-500">Amanhã, 14:00 • Mariana S.</p>
+                            </div>
+                            <div className="h-10 w-10 bg-green-50 rounded-full flex items-center justify-center">
+                              <CheckCircle className="w-5 h-5 text-green-600" />
+                            </div>
+                          </div>
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
                   </div>
                 </motion.div>
               )}
@@ -493,173 +431,125 @@ const Hero = () => {
           </div>
         </div>
       </div>
-
-      {/* Subtle Background Particles */}
-      {[...Array(6)].map((_, i) => (
-        <motion.div
-          key={i}
-          initial={{ opacity: 0 }}
-          animate={{ 
-            opacity: 0.05,
-            x: [0, 20, 0],
-            y: [0, 40, 0]
-          }}
-          transition={{ 
-            duration: 20 + i * 5, 
-            repeat: Infinity,
-            delay: i * 2 
-          }}
-          className="absolute rounded-full pointer-events-none"
-          style={{
-            width: 10 + i * 5,
-            height: 10 + i * 5,
-            background: i % 2 === 0 ? "var(--color-primary)" : "var(--color-secondary)",
-            left: `${15 + i * 15}%`,
-            top: `${20 + i * 12}%`,
-          }}
-        />
-      ))}
     </section>
   );
 };
 
-// --- Features Section ---
+// --- Features Section (Bento Grid) ---
 const Features = () => {
   return (
-    <section id="features" className="py-32 bg-white">
-      <div className="container mx-auto px-6">
-        <div className="text-center max-w-2xl mx-auto mb-20">
-          <h2 className="text-4xl font-bold font-primary mb-4">Por que escolher a Lisa?</h2>
-          <p className="text-gray-500 text-lg">Oferecemos as ferramentas necessárias para você focar no seu trabalho enquanto cuidamos da burocracia.</p>
+    <section id="features" className="py-32 bg-muted/30">
+      <div className="container mx-auto px-6 max-w-[1200px]">
+        <div className="mb-20">
+          <h2 className="text-5xl md:text-6xl font-primary font-medium mb-6">
+            Tudo que você precisa.<br/>
+            <span className="text-muted-foreground italic">Nada que você não precise.</span>
+          </h2>
         </div>
         
-        <div className="grid md:grid-cols-3 gap-8">
-          {[
-            {
-              icon: <Zap className="w-8 h-8 text-secondary" />,
-              title: "Agilidade Total",
-              desc: "Respostas instantâneas que garantem a satisfação do seu cliente desde o primeiro contato."
-            },
-            {
-              icon: <Shield className="w-8 h-8 text-primary" />,
-              title: "Segurança Garantida",
-              desc: "Seus dados e os de seus clientes protegidos com os mais altos padrões do mercado."
-            },
-            {
-              icon: <Globe className="w-8 h-8 text-accent-blue" />,
-              title: "Multi-canal",
-              desc: "Integração completa com WhatsApp, Instagram e Facebook em um só lugar."
-            }
-          ].map((feature, i) => (
-            <Card key={i} className="border-none shadow-card hover:shadow-card-hover transition-all duration-300 hover:-translate-y-2 group">
-              <CardContent className="p-8 space-y-4">
-                <div className="w-16 h-16 rounded-2xl bg-gray-50 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
-                  {feature.icon}
+        <div className="grid md:grid-cols-3 md:grid-rows-2 gap-6 h-auto md:h-[600px]">
+          
+          {/* Bento Item 1: Large Feature */}
+          <Card className="md:col-span-2 md:row-span-2 border-none shadow-none bg-white overflow-hidden relative group">
+            <CardContent className="p-10 h-full flex flex-col justify-between relative z-10">
+              <div className="space-y-4 max-w-md">
+                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary mb-4">
+                  <Zap className="w-6 h-6" />
                 </div>
-                <h3 className="text-xl font-bold font-primary">{feature.title}</h3>
-                <p className="text-gray-500 leading-relaxed">
-                  {feature.desc}
+                <h3 className="text-3xl font-primary font-bold">Respostas Instantâneas</h3>
+                <p className="text-lg text-muted-foreground leading-relaxed">
+                  Não deixe seu cliente esperando. A Lisa responde em segundos, tira dúvidas e fecha o agendamento enquanto você trabalha.
                 </p>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
-
-// --- Testimonials Section ---
-const Testimonials = () => {
-  return (
-    <section id="testimonials" className="py-32 bg-gray-50">
-      <div className="container mx-auto px-6">
-        <div className="flex items-center justify-between mb-16">
-          <h2 className="text-4xl font-bold font-primary">Amada por Profissionais</h2>
-          <div className="hidden md:flex gap-2">
-            <Button variant="outline" size="icon" className="rounded-full rounded-r-none border-r-0">←</Button>
-            <Button variant="outline" size="icon" className="rounded-full rounded-l-none">→</Button>
-          </div>
-        </div>
-
-        <div className="grid md:grid-cols-3 gap-8">
-          {[1, 2, 3].map((i) => (
-            <Card key={i} className="border-none shadow-sm hover:shadow-md transition-shadow">
-              <CardContent className="p-8 flex flex-col gap-6">
-                <div className="flex gap-1 text-accent-pink">
-                  {[1, 2, 3, 4, 5].map(star => <Star key={star} size={16} fill="currentColor" />)}
-                </div>
-                <p className="text-lg text-gray-600 leading-relaxed italic">
-                  "A Lisa transformou minha rotina. Hoje consigo atender 30% mais clientes sem me estressar com o WhatsApp."
-                </p>
-                <div className="flex items-center gap-4 mt-auto">
-                  <Avatar>
-                    <AvatarImage src={`https://i.pravatar.cc/150?u=${i}`} />
-                    <AvatarFallback>U{i}</AvatarFallback>
-                  </Avatar>
-                  <div>
-                    <p className="font-bold text-dark">Dra. Ana Paula</p>
-                    <p className="text-sm text-gray-500">Dermatologista</p>
+              </div>
+              
+              {/* Abstract UI Mockup */}
+              <div className="absolute right-[-20px] bottom-[-20px] w-[60%] h-[70%] bg-muted rounded-tl-3xl border-t border-l border-gray-100 shadow-2xl p-6 transition-transform group-hover:translate-x-2 group-hover:translate-y-2">
+                <div className="space-y-3">
+                  <div className="flex gap-2">
+                    <div className="w-8 h-8 rounded-full bg-gray-200" />
+                    <div className="flex-1 h-8 rounded-lg bg-white shadow-sm" />
                   </div>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
-
-// --- How It Works Section ---
-const HowItWorks = () => {
-  return (
-    <section id="how-it-works" className="py-32 bg-gradient-blue relative overflow-hidden">
-      <div className="container mx-auto px-6 relative z-10">
-        <div className="text-center max-w-3xl mx-auto mb-20">
-          <Badge className="bg-white/50 backdrop-blur text-primary mb-6 hover:bg-white/60">Fluxo de Trabalho</Badge>
-          <h2 className="text-4xl md:text-5xl font-bold font-primary mb-6 text-dark">
-            Simples e Inteligente
-          </h2>
-          <p className="text-lg text-gray-600">
-            Um fluxo contínuo desenhado para eliminar a fricção entre você e seu cliente.
-          </p>
-        </div>
-
-        <div className="grid md:grid-cols-2 gap-16 items-center">
-          <div className="space-y-12">
-            {[
-              { num: "01", title: "Conecte", text: "Vincule suas redes sociais e WhatsApp à Lisa em poucos segundos." },
-              { num: "02", title: "Configure", text: "Defina seus horários e serviços de forma personalizada." },
-              { num: "03", title: "Relaxe", text: "A Lisa assume as conversas e mantém sua agenda sempre atualizada." }
-            ].map((step, i) => (
-              <div key={i} className="flex gap-6 group">
-                <div className="flex-shrink-0 w-12 h-12 rounded-xl bg-white flex items-center justify-center font-bold text-primary shadow-sm group-hover:scale-110 transition-transform">
-                  {step.num}
-                </div>
-                <div>
-                  <h3 className="text-xl font-bold font-primary mb-2">{step.title}</h3>
-                  <p className="text-gray-600 leading-relaxed">{step.text}</p>
+                  <div className="flex gap-2">
+                     <div className="flex-1 h-16 rounded-lg bg-primary/5 border border-primary/10 ml-10" />
+                  </div>
+                  <div className="flex gap-2">
+                    <div className="w-8 h-8 rounded-full bg-primary/20" />
+                    <div className="flex-1 h-8 rounded-lg bg-primary text-white flex items-center px-3 text-xs font-medium">Agendado com sucesso!</div>
+                  </div>
                 </div>
               </div>
-            ))}
-          </div>
-          
-          <div className="relative">
-            <div className="bg-white rounded-3xl p-2 shadow-2xl rotate-3 hover:rotate-0 transition-transform duration-500">
-              <div className="bg-gray-100 rounded-2xl h-[400px] w-full flex items-center justify-center overflow-hidden relative">
-                <div className="absolute inset-0 bg-gradient-holographic opacity-50" />
-                <div className="relative z-10 text-center space-y-4">
-                  <div className="w-24 h-24 bg-white rounded-full mx-auto shadow-lg flex items-center justify-center">
-                    <span className="text-4xl">🤖</span>
-                  </div>
-                  <div className="bg-white/80 backdrop-blur px-6 py-2 rounded-full shadow-sm text-sm font-medium">
-                    IA em Ação
-                  </div>
+            </CardContent>
+          </Card>
+
+          {/* Bento Item 2: Secondary Feature */}
+          <Card className="bg-[#111] text-white border-none shadow-none md:col-span-1 md:row-span-1 overflow-hidden relative">
+            <CardContent className="p-8 relative z-10">
+              <Shield className="w-8 h-8 text-secondary mb-4" />
+              <h3 className="text-xl font-bold font-primary mb-2">Dados Seguros</h3>
+              <p className="text-white/60 text-sm">Criptografia de ponta a ponta para proteger você e seus clientes.</p>
+            </CardContent>
+            <div className="absolute top-0 right-0 w-32 h-32 bg-secondary/20 rounded-full blur-[40px]" />
+          </Card>
+
+          {/* Bento Item 3: Secondary Feature */}
+          <Card className="bg-secondary text-white border-none shadow-none md:col-span-1 md:row-span-1 relative overflow-hidden group">
+            <CardContent className="p-8">
+              <Globe className="w-8 h-8 text-white mb-4" />
+              <h3 className="text-xl font-bold font-primary mb-2">Omnichannel</h3>
+              <p className="text-white/80 text-sm">WhatsApp, Instagram e Facebook. Uma única central de controle.</p>
+              <ArrowRight className="absolute bottom-8 right-8 w-6 h-6 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// --- Testimonials Section (Masonry-ish) ---
+const Testimonials = () => {
+  return (
+    <section id="testimonials" className="py-32 bg-background">
+      <div className="container mx-auto px-6 max-w-[1200px]">
+        <h2 className="text-4xl md:text-5xl font-primary text-center mb-16">
+          Quem usa, <span className="italic text-primary">não larga.</span>
+        </h2>
+
+        <div className="grid md:grid-cols-3 gap-6">
+          {[
+            {
+              quote: "Eu passava 2 horas por dia respondendo mensagens. Agora a Lisa faz tudo.",
+              author: "Dra. Ana Paula",
+              role: "Dermatologista",
+              bg: "bg-muted"
+            },
+            {
+              quote: "Meus clientes amam a rapidez. A agenda nunca esteve tão cheia.",
+              author: "Carlos M.",
+              role: "Barbearia Vintage",
+              bg: "bg-[#111] text-white"
+            },
+            {
+              quote: "Simplesmente funciona. Configurei em 10 minutos e pronto.",
+              author: "Marina S.",
+              role: "Esteticista",
+              bg: "bg-primary/10"
+            }
+          ].map((t, i) => (
+            <div key={i} className={`p-8 rounded-[2rem] ${t.bg} flex flex-col justify-between min-h-[240px] hover:-translate-y-2 transition-transform duration-300`}>
+              <div className="mb-6">
+                {[1,2,3,4,5].map(s => <Star key={s} className="w-4 h-4 inline-block mr-1 fill-current opacity-60" />)}
+              </div>
+              <p className="text-xl font-medium leading-relaxed font-primary mb-6">"{t.quote}"</p>
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full bg-current opacity-20" />
+                <div>
+                  <p className="font-bold text-sm">{t.author}</p>
+                  <p className="text-xs opacity-60">{t.role}</p>
                 </div>
               </div>
             </div>
-          </div>
+          ))}
         </div>
       </div>
     </section>
@@ -669,47 +559,41 @@ const HowItWorks = () => {
 // --- Footer ---
 const Footer = () => {
   return (
-    <footer className="bg-dark text-white pt-32 pb-12 rounded-t-[3rem] mt-12">
-      <div className="container mx-auto px-6">
-        <div className="grid md:grid-cols-4 gap-12 mb-24">
-          <div className="md:col-span-2 space-y-6">
-            <h2 className="text-7xl font-primary font-bold tracking-tighter text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-500">
-              Lisa.
-            </h2>
-            <p className="text-gray-400 max-w-sm text-lg">
-              Empoderando profissionais a focar no que realmente importa.
+    <footer className="bg-[#0A0A0B] text-white pt-24 pb-12">
+      <div className="container mx-auto px-6 max-w-[1200px]">
+        <div className="flex flex-col md:flex-row justify-between items-start gap-12 mb-20">
+          <div className="max-w-md">
+            <h2 className="text-8xl font-primary font-medium mb-6">Lisa.</h2>
+            <p className="text-gray-400 text-lg">
+              A revolução do agendamento para profissionais independentes e clínicas.
             </p>
           </div>
           
-          <div>
-            <h3 className="font-bold text-lg mb-6">Produto</h3>
-            <ul className="space-y-4 text-gray-400">
-              <li><a href="#" className="hover:text-white transition-colors">Funcionalidades</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Integrações</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Preços</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Novidades</a></li>
-            </ul>
-          </div>
-          
-          <div>
-            <h3 className="font-bold text-lg mb-6">Empresa</h3>
-            <ul className="space-y-4 text-gray-400">
-              <li><a href="#" className="hover:text-white transition-colors">Sobre</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Carreiras</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Blog</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Contato</a></li>
-            </ul>
+          <div className="flex gap-16">
+            <div>
+              <h4 className="font-bold mb-6 text-white">Plataforma</h4>
+              <ul className="space-y-4 text-gray-500">
+                <li className="hover:text-primary cursor-pointer transition-colors">Funcionalidades</li>
+                <li className="hover:text-primary cursor-pointer transition-colors">Integrações</li>
+                <li className="hover:text-primary cursor-pointer transition-colors">Preços</li>
+              </ul>
+            </div>
+            <div>
+              <h4 className="font-bold mb-6 text-white">Empresa</h4>
+              <ul className="space-y-4 text-gray-500">
+                <li className="hover:text-primary cursor-pointer transition-colors">Sobre</li>
+                <li className="hover:text-primary cursor-pointer transition-colors">Blog</li>
+                <li className="hover:text-primary cursor-pointer transition-colors">Contato</li>
+              </ul>
+            </div>
           </div>
         </div>
         
-        <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-6">
-          <p className="text-gray-500 text-sm">© 2024 Lisa AI. Todos os direitos reservados.</p>
-          <div className="flex items-center gap-6">
-            <a href="#" className="text-gray-400 hover:text-white transition-colors text-sm">Privacidade</a>
-            <a href="#" className="text-gray-400 hover:text-white transition-colors text-sm">Termos</a>
-            <div className="px-4 py-1.5 rounded-full border border-white/10 bg-white/5 text-xs font-mono text-gray-300">
-              lisa.ai
-            </div>
+        <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-6">
+          <p className="text-gray-600 text-sm">© 2024 Lisa AI Inc. San Francisco, CA.</p>
+          <div className="flex gap-6 text-gray-600 text-sm">
+            <span className="hover:text-white cursor-pointer transition-colors">Privacy Policy</span>
+            <span className="hover:text-white cursor-pointer transition-colors">Terms of Service</span>
           </div>
         </div>
       </div>
@@ -719,31 +603,26 @@ const Footer = () => {
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-background text-foreground font-secondary selection:bg-primary/20">
+    <div className="min-h-screen bg-background text-foreground font-secondary selection:bg-primary/20 overflow-x-hidden">
       <Navbar />
       <Hero />
       <Features />
       <Testimonials />
-      <HowItWorks />
       
       {/* CTA Section */}
-      <section id="pricing" className="py-32 bg-white">
-        <div className="container mx-auto px-6">
-          <div className="bg-dark rounded-[2.5rem] p-12 md:p-24 text-center relative overflow-hidden">
-            <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-primary/20 via-transparent to-transparent opacity-50 pointer-events-none" />
-            
-            <div className="relative z-10 max-w-3xl mx-auto space-y-8">
-              <h2 className="text-4xl md:text-6xl font-primary font-bold text-white leading-tight">
-                Pronto para transformar sua rotina?
-              </h2>
-              <p className="text-xl text-gray-400">
-                Junte-se a milhares de profissionais que já usam a Lisa.
-              </p>
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
-                <Button size="lg" className="rounded-full bg-white text-dark hover:bg-gray-100 px-8 h-16 text-lg w-full sm:w-auto font-bold">
-                  Começar agora
-                </Button>
-              </div>
+      <section id="pricing" className="py-32 bg-white container mx-auto px-6">
+        <div className="bg-primary rounded-[3rem] p-12 md:p-32 text-center relative overflow-hidden group">
+          <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20" />
+          <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-white/10 rounded-full blur-[100px] group-hover:bg-white/20 transition-colors duration-700" />
+          
+          <div className="relative z-10 max-w-3xl mx-auto space-y-10">
+            <h2 className="text-5xl md:text-7xl font-primary font-medium text-white leading-tight">
+              Comece a usar a Lisa hoje.
+            </h2>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <Button size="lg" className="rounded-full bg-white text-primary hover:bg-white/90 px-10 h-16 text-lg font-bold w-full sm:w-auto shadow-xl hover:scale-105 transition-transform">
+                Criar Conta Grátis
+              </Button>
             </div>
           </div>
         </div>
