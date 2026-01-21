@@ -1,0 +1,378 @@
+# HERO SECTION - BUILD PROMPT (REFINED)
+
+Build a premium, Y Combinator / Sequoia-backed startup quality hero section. The right column features a sophisticated VERTICAL WORKFLOW visualization showing how Lisa processes customer messages.
+
+---
+
+## SECTION OVERVIEW
+
+Layout: Two-column split (55% left / 45% right on desktop, stacked on mobile)
+Background: Soft gradient - linear-gradient(180deg, #FFF5F0 0%, #FFE8E0 50%, #FFF0EB 100%)
+Min-height: 100vh
+Padding: 80px horizontal, centered content
+Max-width container: 1400px
+
+---
+
+## COLUMN 1 - LEFT (Content)
+
+### Headline
+Você cuida dos clientes. A Lisa cuida da sua agenda.
+
+**Styling:**
+- Font: var(--font-primary) - vinila-extended-extrabold
+- Size: clamp(3rem, 5vw, 4.5rem)
+- Color: var(--color-dark) #1A1A1A
+- Line-height: 1.05
+- The word "agenda." should be colored var(--color-primary) #D89AFF
+- Max-width: 550px
+
+**Animation:**
+- Each line fades in + slides up sequentially
+- Stagger: 100ms between lines
+- Duration: 600ms each
+- Easing: cubic-bezier(0.22, 1, 0.36, 1)
+
+### Subheadline
+Automatize seus agendamentos, organize seus horários e nunca mais perca um cliente por demora na resposta.
+
+**Styling:**
+- Font: var(--font-secondary) Inter
+- Size: var(--text-lg) ~18px
+- Color: var(--color-gray-500) #6B6B6B
+- Line-height: 1.6
+- Max-width: 480px
+- Margin-top: 24px
+
+**Animation:**
+- Fade in after headline
+- Delay: 400ms
+
+### CTA Buttons
+Two buttons side by side with 16px gap:
+
+**Primary Button - "Começar Grátis"**
+- Background: var(--color-primary) #D89AFF
+- Text: white, var(--font-semibold), 16px
+- Padding: 16px 32px
+- Border-radius: 50px (full pill)
+- Box-shadow: 0 4px 14px rgba(216, 154, 255, 0.4)
+- Hover: translateY(-2px), shadow increases, background slightly darker
+
+**Secondary Button - "Ver Demonstração"**
+- Background: transparent
+- Border: 2px solid var(--color-dark)
+- Text: var(--color-dark), var(--font-semibold), 16px
+- Padding: 14px 32px
+- Border-radius: 50px
+- Hover: background var(--color-dark), text white
+
+**Animation:**
+- Buttons fade in + slide up together
+- Delay: 600ms
+
+---
+
+## COLUMN 2 - RIGHT (Workflow Visualization)
+
+### Container
+- Position: relative
+- Display: flex
+- Flex-direction: column
+- Align-items: center
+- Gap: 0 (connections handle spacing)
+- Padding: 40px
+
+This is a VERTICAL WORKFLOW with 4 connected blocks showing the journey:
+[BLOCO 1: Mensagens chegam]
+↓
+[BLOCO 2: Lisa - Hub Central]
+↓
+[BLOCO 3: Lisa em ação]
+↓
+[BLOCO 4: Agenda pronta]
+
+---
+
+### WORKFLOW CONNECTOR LINES
+
+Between each block, add a vertical connector:
+- SVG line or div
+- Width: 2px
+- Height: 40px
+- Color: var(--color-gray-300) #D1D1D1
+- Style: Can be solid or with animated dots flowing downward
+- Arrow head at bottom (small chevron or triangle)
+
+**Animation:**
+- Lines draw themselves (stroke-dashoffset animation)
+- Or: small dots/particles flow down the line
+- Duration: 1s per line
+- Sequential timing with block appearances
+
+---
+
+### BLOCK 1 - INCOMING MESSAGES
+
+**Label above block:**
+- Text: "Clientes entram em contato"
+- Font: var(--text-xs), var(--font-medium)
+- Color: var(--color-gray-400)
+- Letter-spacing: 0.05em
+- Uppercase
+- Margin-bottom: 12px
+
+**Card Container:**
+- Background: var(--color-dark) #1A1A1A
+- Border-radius: 16px
+- Padding: 16px
+- Width: 320px
+- Box-shadow: 0 20px 40px rgba(0,0,0,0.15)
+
+**Inside - Stacked message previews (3 messages):**
+
+Each message row:
+- Display: flex
+- Align-items: center
+- Gap: 12px
+- Padding: 10px 12px
+- Background: rgba(255,255,255,0.05)
+- Border-radius: 10px
+- Margin-bottom: 8px (except last)
+
+**Message 1 - WhatsApp:**
+- Icon: Green circle with WhatsApp icon (or just green dot)
+- Text: "Oi, quero agendar um ..." (truncated with ellipsis)
+- Right side: Green status dot (online indicator)
+- Timestamp below: "Agora" in var(--text-xs), var(--color-gray-400)
+
+**Message 2 - Instagram:**
+- Icon: Instagram gradient circle
+- Text: "Oi, quero fazer minha unha 💅"
+- Slightly lower opacity (0.7) to show hierarchy
+
+**Message 3 - Messenger:**
+- Icon: Blue Messenger circle
+- Text: "Você tem horário essa semana?"
+- Slightly lower opacity (0.6)
+
+**Animation:**
+- Card fades in + slides from top
+- Messages stagger in (100ms delay each)
+- Subtle pulse on the green status dot
+
+---
+
+### CONNECTOR 1→2
+- Vertical line with arrow
+- Animated flow (dots moving down or line drawing)
+- Duration: 800ms
+- Delay: starts when Block 1 is fully visible
+
+---
+
+### BLOCK 2 - LISA HUB
+
+**Card:**
+- Background: linear-gradient(135deg, #D89AFF 0%, #FFB8D0 100%)
+- Border-radius: 20px
+- Padding: 20px 32px
+- Width: auto (fits content)
+- Box-shadow: 0 15px 35px rgba(216, 154, 255, 0.35)
+
+**Content (horizontal layout):**
+- Left: Circular avatar container
+  - Background: white
+  - Size: 48px
+  - Border-radius: 50%
+  - Icon inside: User silhouette (var(--color-primary))
+  
+- Right: Text
+  - Name: "Lisa" - var(--font-semibold), var(--text-lg), white
+  - Subtitle: "Assistente Virtual" - var(--text-xs), rgba(255,255,255,0.8)
+
+**Status indicator (below or beside):**
+- Small pill badge
+- Background: rgba(255,255,255,0.25)
+- Text: "● Processando" 
+- Animated dot (pulse)
+
+**Animation:**
+- Scale in from 0.8 with bounce easing
+- Glow pulse effect on the card (shadow intensity oscillation)
+
+---
+
+### CONNECTOR 2→3
+- Same style as Connector 1→2
+- Label beside connector (optional): "⚡ Respondendo" in green
+- Animated flow
+
+---
+
+### BLOCK 3 - LISA IN ACTION (Chat Simulation)
+
+**Card:**
+- Background: white
+- Border-radius: 16px
+- Padding: 16px
+- Width: 300px
+- Box-shadow: 0 10px 30px rgba(0,0,0,0.08)
+- Border: 1px solid var(--color-gray-200)
+
+**Chat bubbles inside:**
+
+**Lisa message (left-aligned):**
+- Background: var(--color-gray-100) #F7F7F7
+- Border-radius: 12px 12px 12px 4px
+- Padding: 10px 14px
+- Text: "Temos um horário amanhã às 14:00."
+- Font: var(--text-sm)
+- Max-width: 85%
+
+**Client message (right-aligned):**
+- Background: var(--color-primary) #D89AFF
+- Border-radius: 12px 12px 4px 12px
+- Padding: 10px 14px
+- Text: "Sim, pode agendar 😊"
+- Color: white
+- Font: var(--text-sm)
+- Align-self: flex-end
+
+**Lisa confirmation (left-aligned):**
+- Same style as first Lisa message
+- Text: "Perfeito! Confirmado ✓"
+- Checkmark in green
+
+**Animation:**
+- Messages appear sequentially with typing indicator
+- Each message: fade in + slide up
+- Delay between messages: 600ms
+- Typing indicator: 3 bouncing dots before each Lisa message
+
+---
+
+### CONNECTOR 3→4
+- Same connector style
+- Label: "✓ Agendado" in var(--color-primary)
+
+---
+
+### BLOCK 4 - FINAL OUTPUT (Agenda Card)
+
+**Card:**
+- Background: white
+- Border-radius: 16px
+- Padding: 20px
+- Width: 320px
+- Box-shadow: 0 20px 50px rgba(0,0,0,0.1)
+- Border-left: 4px solid var(--color-secondary) #FF9964
+
+**Notification dot:**
+- Position: absolute, top-right corner (-8px, -8px)
+- Size: 20px circle
+- Background: var(--color-secondary) #FF9964
+- Optional: small number inside
+
+**Header:**
+- Emoji + Text: "Ei! 😊"
+- Font: var(--font-semibold), var(--text-base)
+- Below: "Segue sua agenda de amanhã:" in var(--text-sm), var(--color-gray-500)
+
+**Agenda list:**
+Each row is a flex container with time | service | client
+
+**Row 1:**
+- Time: "14:00" in var(--color-primary), var(--font-semibold)
+- Service: "Design de unhas"
+- Client: "Mariana S. (****1234)" in var(--text-xs), var(--color-gray-400)
+
+**Row 2 (free slot):**
+- Time: "14:30" in var(--color-gray-400)
+- Service: "Horário livre" in italic, var(--color-gray-400)
+- Background: var(--color-gray-100)
+- Border: 1px dashed var(--color-gray-300)
+- Border-radius: 8px
+- Padding: 8px 12px
+
+**Row 3:**
+- Time: "15:30" in var(--color-primary), var(--font-semibold)
+- Service: "Design de sobrancelha"
+- Client: "Ana C. (****5678)"
+
+**Animation:**
+- Card slides in from bottom with spring easing
+- Rows stagger in after card appears
+- Notification dot bounces once on appearance
+
+---
+
+## OVERALL ANIMATION SEQUENCE
+0ms     - Background gradient visible
+200ms   - Headline line 1 fades in
+300ms   - Headline line 2
+400ms   - Headline line 3
+500ms   - Headline line 4 ("agenda." in purple)
+600ms   - Subheadline fades in
+800ms   - CTA buttons fade in
+400ms   - Block 1 slides in (parallel with left content)
+1200ms  - Connector 1→2 animates
+1400ms  - Block 2 (Lisa) bounces in
+2000ms  - Connector 2→3 animates
+2200ms  - Block 3 appears, chat messages begin
+4000ms  - Connector 3→4 animates
+4200ms  - Block 4 slides in, agenda items stagger
+
+After initial sequence, subtle ambient animations:
+- Lisa hub gentle glow pulse
+- Occasional new message "ping" on Block 1
+- Floating particles in background (very subtle, 0.05 opacity)
+
+---
+
+## RESPONSIVE BEHAVIOR
+
+**Desktop (1200px+):**
+- Side by side, full workflow visible
+- All animations run
+
+**Tablet (768px - 1199px):**
+- Reduce workflow card sizes
+- Stack might begin
+
+**Mobile (< 768px):**
+- Single column, stacked
+- Content first, workflow below
+- Workflow simplified (maybe just Block 2 + Block 4)
+- Headline: clamp(2.5rem, 8vw, 3rem)
+
+---
+
+## POLISH DETAILS (Sequoia/YC Level)
+
+1. **Micro-interactions:**
+   - Hover on any card: subtle lift (translateY: -4px) + shadow increase
+   - Cursor changes to pointer on interactive elements
+
+2. **Typography precision:**
+   - Tight letter-spacing on headlines (-0.02em)
+   - Perfect vertical rhythm
+
+3. **Color consistency:**
+   - Primary purple (#D89AFF) used sparingly for emphasis
+   - Secondary orange (#FF9964) only for notifications/accents
+   - Mostly neutrals for sophistication
+
+4. **Shadows:**
+   - Layered shadows for depth (multiple box-shadows)
+   - Colored shadows under brand-colored elements
+
+5. **Transitions:**
+   - All transitions: 200-300ms
+   - Easing: cubic-bezier(0.22, 1, 0.36, 1) for entrances
+   - No jarring movements
+
+6. **Accessibility:**
+   - Reduced motion media query
+   - Sufficient color contrast
+   - Focusable interactive elements
