@@ -93,39 +93,6 @@ const Navbar = () => {
   );
 };
 
-// --- Workflow Components ---
-
-const Connector = ({ delay = 0, label = "" }: { delay?: number; label?: string }) => (
-  <div className="flex items-start gap-4 py-1 h-[48px]">
-    <motion.div 
-      initial={{ height: 0 }}
-      animate={{ height: 48 }}
-      transition={{ delay, duration: 0.8 }}
-      className="w-[2px] relative overflow-hidden bg-gradient-to-b from-primary/10 to-primary/50 ml-6"
-    >
-      <motion.div 
-        animate={{ top: ["-100%", "100%"] }}
-        transition={{ duration: 1.5, repeat: Infinity, ease: "linear" }}
-        className="absolute left-0 w-full h-12 bg-primary"
-      />
-    </motion.div>
-    
-    {label && (
-      <motion.div
-        initial={{ opacity: 0, x: -10 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ delay: delay + 0.4 }}
-        className="mt-3 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full shadow-sm border border-border text-[10px] font-semibold tracking-wide text-muted-foreground flex items-center gap-1.5 uppercase"
-      >
-        {label === "Recebendo..." && <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />}
-        {label === "⚡ Processando" && <Zap className="w-3 h-3 text-secondary fill-current" />}
-        {label === "✓ Confirmado" && <CheckCircle className="w-3 h-3 text-green-500" />}
-        {label}
-      </motion.div>
-    )}
-  </div>
-);
-
 // --- Hero Section ---
 const Hero = () => {
   const [showBlock2, setShowBlock2] = useState(false);
@@ -435,120 +402,181 @@ const Hero = () => {
   );
 };
 
-// --- Features Section (Bento Grid) ---
-const Features = () => {
+// --- SECTION 1 - "TUDO RESOLVIDO" ---
+const ReassuranceSection = () => {
   return (
-    <section id="features" className="py-32 bg-muted/30">
-      <div className="container mx-auto px-6 max-w-[1200px]">
-        <div className="mb-20">
-          <h2 className="text-5xl md:text-6xl font-primary font-medium mb-6">
-            Tudo que você precisa.<br/>
-            <span className="text-muted-foreground italic">Nada que você não precise.</span>
+    <section className="relative min-h-[80vh] grid md:grid-cols-[40%_60%] overflow-hidden">
+      {/* Left Column - Dark Content */}
+      <div className="bg-[#18181B] text-white p-12 md:p-20 flex flex-col justify-center relative z-10">
+        <motion.div
+          initial={{ opacity: 0, x: -50 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.8 }}
+          viewport={{ once: true }}
+        >
+          <h2 className="text-5xl md:text-6xl font-primary leading-[1.1] mb-8">
+            <span className="block opacity-0 animate-in fade-in slide-in-from-left duration-700 delay-100 fill-mode-forwards">Tudo resolvido.</span>
+            <span className="block opacity-0 animate-in fade-in slide-in-from-left duration-700 delay-300 fill-mode-forwards">Todo mundo agendado.</span>
+            <span className="block opacity-0 animate-in fade-in slide-in-from-left duration-700 delay-500 fill-mode-forwards text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-400">Você mais livre.</span>
           </h2>
-        </div>
+          <p className="text-lg text-white/60 font-secondary max-w-[350px]">
+            A Lisa mantém você informado sem interromper seu trabalho.
+          </p>
+        </motion.div>
+      </div>
+
+      {/* Right Column - Warm Visuals */}
+      <div className="relative bg-[radial-gradient(ellipse_at_center,_#FFF5EE_0%,_#FFE5D9_50%,_#FFDDD0_100%)] h-full min-h-[500px] overflow-hidden">
         
-        <div className="grid md:grid-cols-3 md:grid-rows-2 gap-6 h-auto md:h-[600px]">
-          
-          {/* Bento Item 1: Large Feature */}
-          <Card className="md:col-span-2 md:row-span-2 border-none shadow-none bg-white overflow-hidden relative group">
-            <CardContent className="p-10 h-full flex flex-col justify-between relative z-10">
-              <div className="space-y-4 max-w-md">
-                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary mb-4">
-                  <Zap className="w-6 h-6" />
-                </div>
-                <h3 className="text-3xl font-primary font-bold">Respostas Instantâneas</h3>
-                <p className="text-lg text-muted-foreground leading-relaxed">
-                  Não deixe seu cliente esperando. A Lisa responde em segundos, tira dúvidas e fecha o agendamento enquanto você trabalha.
-                </p>
-              </div>
-              
-              {/* Abstract UI Mockup */}
-              <div className="absolute right-[-20px] bottom-[-20px] w-[60%] h-[70%] bg-muted rounded-tl-3xl border-t border-l border-gray-100 shadow-2xl p-6 transition-transform group-hover:translate-x-2 group-hover:translate-y-2">
-                <div className="space-y-3">
-                  <div className="flex gap-2">
-                    <div className="w-8 h-8 rounded-full bg-gray-200" />
-                    <div className="flex-1 h-8 rounded-lg bg-white shadow-sm" />
-                  </div>
-                  <div className="flex gap-2">
-                     <div className="flex-1 h-16 rounded-lg bg-primary/5 border border-primary/10 ml-10" />
-                  </div>
-                  <div className="flex gap-2">
-                    <div className="w-8 h-8 rounded-full bg-primary/20" />
-                    <div className="flex-1 h-8 rounded-lg bg-primary text-white flex items-center px-3 text-xs font-medium">Agendado com sucesso!</div>
-                  </div>
-                </div>
-              </div>
-            </CardContent>
-          </Card>
+        {/* Decorative Particles */}
+        {[...Array(5)].map((_, i) => (
+          <div key={i} className="absolute rounded-full opacity-10 bg-primary" 
+               style={{ 
+                 width: Math.random() * 50 + 20, 
+                 height: Math.random() * 50 + 20, 
+                 top: `${Math.random() * 100}%`, 
+                 left: `${Math.random() * 100}%` 
+               }} 
+          />
+        ))}
 
-          {/* Bento Item 2: Secondary Feature */}
-          <Card className="bg-[#111] text-white border-none shadow-none md:col-span-1 md:row-span-1 overflow-hidden relative">
-            <CardContent className="p-8 relative z-10">
-              <Shield className="w-8 h-8 text-secondary mb-4" />
-              <h3 className="text-xl font-bold font-primary mb-2">Dados Seguros</h3>
-              <p className="text-white/60 text-sm">Criptografia de ponta a ponta para proteger você e seus clientes.</p>
-            </CardContent>
-            <div className="absolute top-0 right-0 w-32 h-32 bg-secondary/20 rounded-full blur-[40px]" />
-          </Card>
+        {/* Card 1 - Top Right */}
+        <motion.div
+          initial={{ opacity: 0, x: 50, rotate: -2 }}
+          whileInView={{ opacity: 1, x: 0, rotate: -2 }}
+          transition={{ delay: 0.2, duration: 0.8 }}
+          animate={{ y: [0, 5, 0] }}
+          viewport={{ once: true }}
+          className="absolute top-[15%] right-[10%] bg-white rounded-2xl p-4 md:p-5 shadow-[0_20px_40px_rgba(0,0,0,0.08)] max-w-[280px] z-30"
+        >
+          <div className="flex gap-4 items-center">
+            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-[#FFB8D0] flex items-center justify-center flex-shrink-0">
+               <User className="w-5 h-5 text-white" />
+            </div>
+            <div>
+              <p className="text-[10px] uppercase text-gray-400 font-bold mb-1">LISA</p>
+              <p className="text-sm font-medium text-dark leading-tight">Já cuidei disso</p>
+            </div>
+            <div className="ml-auto">
+              <CheckCircle className="w-4 h-4 text-green-500" />
+            </div>
+          </div>
+        </motion.div>
 
-          {/* Bento Item 3: Secondary Feature */}
-          <Card className="bg-secondary text-white border-none shadow-none md:col-span-1 md:row-span-1 relative overflow-hidden group">
-            <CardContent className="p-8">
-              <Globe className="w-8 h-8 text-white mb-4" />
-              <h3 className="text-xl font-bold font-primary mb-2">Omnichannel</h3>
-              <p className="text-white/80 text-sm">WhatsApp, Instagram e Facebook. Uma única central de controle.</p>
-              <ArrowRight className="absolute bottom-8 right-8 w-6 h-6 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
-            </CardContent>
-          </Card>
-        </div>
+        {/* Card 2 - Center */}
+        <motion.div
+          initial={{ opacity: 0, x: 50, rotate: 1 }}
+          whileInView={{ opacity: 1, x: 0, rotate: 1 }}
+          transition={{ delay: 0.4, duration: 0.8 }}
+          animate={{ y: [0, -5, 0] }}
+          // transition={{ repeat: Infinity, duration: 5 }} // Conflict in animate prop, simplifying
+          viewport={{ once: true }}
+          className="absolute top-[40%] right-[25%] bg-white rounded-2xl p-4 md:p-5 shadow-[0_25px_50px_rgba(0,0,0,0.12)] max-w-[280px] z-20"
+        >
+          <div className="flex gap-4 items-center">
+            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-[#FFB8D0] flex items-center justify-center flex-shrink-0">
+               <User className="w-5 h-5 text-white" />
+            </div>
+            <div>
+              <p className="text-[10px] uppercase text-gray-400 font-bold mb-1">LISA</p>
+              <p className="text-sm font-medium text-dark leading-tight">Tá tudo certo 👍</p>
+            </div>
+             <div className="ml-auto">
+              <CheckCircle className="w-4 h-4 text-green-500" />
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Card 3 - Bottom Left */}
+        <motion.div
+          initial={{ opacity: 0, x: 50, rotate: -1 }}
+          whileInView={{ opacity: 1, x: 0, rotate: -1 }}
+          transition={{ delay: 0.6, duration: 0.8 }}
+          animate={{ y: [0, 6, 0] }}
+          viewport={{ once: true }}
+          className="absolute bottom-[20%] left-[10%] bg-white rounded-2xl p-4 md:p-5 shadow-[0_20px_40px_rgba(0,0,0,0.08)] max-w-[320px] z-10"
+        >
+          <div className="flex gap-4 items-center">
+            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-[#FFB8D0] flex items-center justify-center flex-shrink-0">
+               <User className="w-5 h-5 text-white" />
+            </div>
+            <div>
+              <p className="text-[10px] uppercase text-gray-400 font-bold mb-1">LISA</p>
+              <p className="text-sm font-medium text-dark leading-tight">Pode ficar tranquila. Todo mundo respondido 😊</p>
+            </div>
+             <div className="ml-auto">
+              <CheckCircle className="w-4 h-4 text-green-500" />
+            </div>
+          </div>
+        </motion.div>
+
       </div>
     </section>
   );
 };
 
-// --- Testimonials Section (Masonry-ish) ---
+// --- SECTION 2 - "PROVA SOCIAL" ---
 const Testimonials = () => {
   return (
-    <section id="testimonials" className="py-32 bg-background">
+    <section className="py-32 bg-white">
       <div className="container mx-auto px-6 max-w-[1200px]">
-        <h2 className="text-4xl md:text-5xl font-primary text-center mb-16">
-          Quem usa, <span className="italic text-primary">não larga.</span>
-        </h2>
+        <motion.h2 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="text-4xl md:text-5xl font-primary text-center mb-16 max-w-2xl mx-auto"
+        >
+          Você descansa e atende, eu resolvo tudo.
+        </motion.h2>
 
         <div className="grid md:grid-cols-3 gap-6">
           {[
             {
-              quote: "Eu passava 2 horas por dia respondendo mensagens. Agora a Lisa faz tudo.",
-              author: "Dra. Ana Paula",
-              role: "Dermatologista",
-              bg: "bg-muted"
+              stars: 5,
+              quote: "Eu não acreditava que ia funcionar de verdade. Hoje a Lisa agenda mais que eu conseguia responder no dia todo.",
+              author: "Camila R.",
+              role: "Nail Designer"
             },
             {
-              quote: "Meus clientes amam a rapidez. A agenda nunca esteve tão cheia.",
-              author: "Carlos M.",
-              role: "Barbearia Vintage",
-              bg: "bg-[#111] text-white"
+              stars: 5,
+              quote: "Finalmente consigo almoçar em paz sem ficar respondendo mensagem. A Lisa cuida de tudo certinho.",
+              author: "Fernanda M.",
+              role: "Esteticista"
             },
             {
-              quote: "Simplesmente funciona. Configurei em 10 minutos e pronto.",
-              author: "Marina S.",
-              role: "Esteticista",
-              bg: "bg-primary/10"
+              stars: 4,
+              quote: "No começo estranhei, mas em uma semana já não consigo imaginar trabalhar sem. Recomendo demais!",
+              author: "Juliana S.",
+              role: "Designer de Sobrancelhas"
             }
           ].map((t, i) => (
-            <div key={i} className={`p-8 rounded-[2rem] ${t.bg} flex flex-col justify-between min-h-[240px] hover:-translate-y-2 transition-transform duration-300`}>
-              <div className="mb-6">
-                {[1,2,3,4,5].map(s => <Star key={s} className="w-4 h-4 inline-block mr-1 fill-current opacity-60" />)}
+            <motion.div
+              key={i}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ delay: i * 0.1 }}
+              viewport={{ once: true }}
+              whileHover={{ y: -4 }}
+              className="bg-white rounded-[20px] p-8 border border-gray-200 shadow-[0_4px_20px_rgba(0,0,0,0.04)] flex flex-col justify-between"
+            >
+              <div>
+                <div className="flex gap-1 mb-4 text-secondary">
+                  {[...Array(5)].map((_, s) => (
+                     <Star key={s} className={`w-3.5 h-3.5 ${s < t.stars ? "fill-current" : "opacity-30"}`} />
+                  ))}
+                </div>
+                <p className="text-base text-dark leading-relaxed font-secondary mb-6">"{t.quote}"</p>
               </div>
-              <p className="text-xl font-medium leading-relaxed font-primary mb-6">"{t.quote}"</p>
-              <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-current opacity-20" />
+              <div className="flex items-center gap-3 mt-auto">
+                <div className="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center text-gray-500 text-xs font-bold">
+                  {t.author.charAt(0)}
+                </div>
                 <div>
-                  <p className="font-bold text-sm">{t.author}</p>
-                  <p className="text-xs opacity-60">{t.role}</p>
+                  <p className="font-semibold text-sm text-dark">{t.author}</p>
+                  <p className="text-xs text-gray-400">{t.role}</p>
                 </div>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>
@@ -556,44 +584,134 @@ const Testimonials = () => {
   );
 };
 
-// --- Footer ---
+// --- SECTION 3 - "COMO FUNCIONA" ---
+const HowItWorks = () => {
+  return (
+    <section className="py-24 px-6 md:px-12">
+      <div className="bg-gradient-to-b from-[#E8F4FD] via-[#D4E9F7] to-[#E0F0FA] rounded-[40px] py-24 px-6">
+        <div className="max-w-[1000px] mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-primary mb-4 text-dark">Quão fácil é para usar?</h2>
+            <p className="text-lg text-gray-500">Comece em menos de 3 minutos</p>
+          </div>
+
+          <div className="max-w-[450px] mx-auto space-y-4 relative">
+            {/* Connecting Line */}
+            <div className="absolute left-[39px] top-8 bottom-8 w-[2px] bg-gray-300/50 -z-10" />
+
+            {[
+              { num: 1, text: "Cadastre-se" },
+              { num: 2, text: "Selecione seus serviços e valores" },
+              { num: 3, text: "Deixe a Lisa trabalhar por você" }
+            ].map((step, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ delay: i * 0.15 }}
+                viewport={{ once: true }}
+                className="bg-white rounded-2xl p-5 flex items-center gap-6 shadow-[0_4px_15px_rgba(0,0,0,0.05)]"
+              >
+                <span className="text-xl font-primary text-gray-400 w-8 text-center">{step.num}</span>
+                <span className="text-base font-medium text-dark">{step.text}</span>
+              </motion.div>
+            ))}
+
+            {/* Decorative Badge */}
+            <motion.div
+              initial={{ scale: 0, rotate: 0 }}
+              whileInView={{ scale: 1, rotate: 5 }}
+              transition={{ delay: 0.6, type: "spring" }}
+              viewport={{ once: true }}
+              className="absolute -bottom-6 -right-4 bg-white px-4 py-2 rounded-full shadow-lg border border-gray-100 rotate-[5deg] z-10"
+            >
+              <span className="text-sm font-medium bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">Simples assim ✨</span>
+            </motion.div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// --- SECTION 4 - PRICING ---
+const Pricing = () => {
+  return (
+    <section id="pricing" className="py-24 px-6 md:px-12 bg-white">
+      <div className="bg-[#18181B] rounded-[40px] py-32 px-6 text-center text-white overflow-hidden relative">
+        <div className="max-w-[500px] mx-auto relative z-10">
+          <h2 className="text-4xl md:text-5xl font-primary mb-10 leading-[1.1]">Um plano.<br/>Um valor.</h2>
+          
+          <div className="mb-12">
+            <h3 className="text-7xl md:text-8xl font-primary tracking-tight">R$79,90</h3>
+            <span className="text-xl text-white/60 font-secondary">/mês</span>
+            <p className="text-sm text-white/40 mt-2">*Cancele quando quiser</p>
+          </div>
+
+          <Button className="rounded-full bg-white text-dark hover:bg-gray-100 font-semibold px-12 py-8 text-lg shadow-[0_4px_20px_rgba(255,255,255,0.1)] transition-transform hover:-translate-y-1">
+            Começar agora
+          </Button>
+
+          <div className="mt-8 flex justify-center gap-6 text-xs text-white/50">
+            <span className="flex items-center gap-1"><Shield className="w-3 h-3" /> Pagamento seguro</span>
+            <span>•</span>
+            <span>Sem fidelidade</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// --- FOOTER ---
 const Footer = () => {
   return (
-    <footer className="bg-[#0A0A0B] text-white pt-24 pb-12">
-      <div className="container mx-auto px-6 max-w-[1200px]">
-        <div className="flex flex-col md:flex-row justify-between items-start gap-12 mb-20">
-          <div className="max-w-md">
-            <h2 className="text-8xl font-primary font-medium mb-6">Lisa.</h2>
-            <p className="text-gray-400 text-lg">
-              A revolução do agendamento para profissionais independentes e clínicas.
-            </p>
+    <footer className="bg-[#18181B] text-white pt-20 pb-12 -mt-12 relative z-0">
+       <div className="container mx-auto px-6 max-w-[1200px]">
+        <div className="grid md:grid-cols-4 gap-12 mb-20">
+          <div>
+            <h2 className="text-4xl font-primary mb-2">Lisa.</h2>
+            <p className="text-sm text-white/50">Sua assistente de agenda</p>
           </div>
           
-          <div className="flex gap-16">
-            <div>
-              <h4 className="font-bold mb-6 text-white">Plataforma</h4>
-              <ul className="space-y-4 text-gray-500">
-                <li className="hover:text-primary cursor-pointer transition-colors">Funcionalidades</li>
-                <li className="hover:text-primary cursor-pointer transition-colors">Integrações</li>
-                <li className="hover:text-primary cursor-pointer transition-colors">Preços</li>
-              </ul>
-            </div>
-            <div>
-              <h4 className="font-bold mb-6 text-white">Empresa</h4>
-              <ul className="space-y-4 text-gray-500">
-                <li className="hover:text-primary cursor-pointer transition-colors">Sobre</li>
-                <li className="hover:text-primary cursor-pointer transition-colors">Blog</li>
-                <li className="hover:text-primary cursor-pointer transition-colors">Contato</li>
-              </ul>
-            </div>
+          <div>
+            <h4 className="font-semibold text-sm mb-4">Produto</h4>
+            <ul className="space-y-3 text-sm text-white/50">
+              <li className="hover:text-white cursor-pointer transition-colors">Como funciona</li>
+              <li className="hover:text-white cursor-pointer transition-colors">Preços</li>
+              <li className="hover:text-white cursor-pointer transition-colors">FAQ</li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="font-semibold text-sm mb-4">Empresa</h4>
+            <ul className="space-y-3 text-sm text-white/50">
+              <li className="hover:text-white cursor-pointer transition-colors">Sobre nós</li>
+              <li className="hover:text-white cursor-pointer transition-colors">Blog</li>
+              <li className="hover:text-white cursor-pointer transition-colors">Contato</li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 className="font-semibold text-sm mb-4">Legal</h4>
+            <ul className="space-y-3 text-sm text-white/50">
+              <li className="hover:text-white cursor-pointer transition-colors">Termos de uso</li>
+              <li className="hover:text-white cursor-pointer transition-colors">Privacidade</li>
+              <li className="hover:text-white cursor-pointer transition-colors">Política de cookies</li>
+            </ul>
           </div>
         </div>
         
         <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-6">
-          <p className="text-gray-600 text-sm">© 2024 Lisa AI Inc. San Francisco, CA.</p>
-          <div className="flex gap-6 text-gray-600 text-sm">
-            <span className="hover:text-white cursor-pointer transition-colors">Privacy Policy</span>
-            <span className="hover:text-white cursor-pointer transition-colors">Terms of Service</span>
+          <p className="text-white/40 text-sm">© 2024 Lisa AI Inc.</p>
+          <div className="flex gap-4">
+            {/* Social icons placeholder */}
+            <div className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center cursor-pointer transition-colors">
+              <Instagram className="w-4 h-4 text-white/70" />
+            </div>
+            <div className="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center cursor-pointer transition-colors">
+              <Facebook className="w-4 h-4 text-white/70" />
+            </div>
           </div>
         </div>
       </div>
@@ -606,28 +724,10 @@ export default function Home() {
     <div className="min-h-screen bg-background text-foreground font-secondary selection:bg-primary/20 overflow-x-hidden">
       <Navbar />
       <Hero />
-      <Features />
+      <ReassuranceSection />
       <Testimonials />
-      
-      {/* CTA Section */}
-      <section id="pricing" className="py-32 bg-white container mx-auto px-6">
-        <div className="bg-primary rounded-[3rem] p-12 md:p-32 text-center relative overflow-hidden group">
-          <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20" />
-          <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-white/10 rounded-full blur-[100px] group-hover:bg-white/20 transition-colors duration-700" />
-          
-          <div className="relative z-10 max-w-3xl mx-auto space-y-10">
-            <h2 className="text-5xl md:text-7xl font-primary font-medium text-white leading-tight">
-              Comece a usar a Lisa hoje.
-            </h2>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Button size="lg" className="rounded-full bg-white text-primary hover:bg-white/90 px-10 h-16 text-lg font-bold w-full sm:w-auto shadow-xl hover:scale-105 transition-transform">
-                Criar Conta Grátis
-              </Button>
-            </div>
-          </div>
-        </div>
-      </section>
-      
+      <HowItWorks />
+      <Pricing />
       <Footer />
     </div>
   );

@@ -1,0 +1,574 @@
+# SECTION 1 - "TUDO RESOLVIDO" (Lisa's Reassurance Cards)
+
+Build a section showing Lisa proactively sending reassuring messages to the professional. Visual style inspired by Passionfroot - dark/light split with floating UI elements.
+
+---
+
+## SECTION OVERVIEW
+
+Layout: Two-column asymmetric (text left ~40%, visual right ~60%)
+Background: Split design
+- Left side: var(--color-dark) #18181B
+- Right side: Warm gradient similar to hero (peach/coral tones)
+Min-height: 80vh
+Padding: var(--section-padding-y) var(--section-padding-x)
+Overflow: hidden
+
+---
+
+## LEFT COLUMN - Content (Dark Background)
+
+### Headline
+Tudo resolvido.
+Todo mundo agendado.
+Você mais livre.
+
+**Styling:**
+- Font: var(--font-primary) - vinila-extended-extrabold
+- Size: clamp(2.5rem, 4vw, 3.5rem)
+- Color: var(--color-white)
+- Line-height: 1.1
+- Each line on its own row
+- "Você mais livre." could have subtle gradient text (primary to secondary) or stay white
+
+**Animation:**
+- Each line fades in + slides from left
+- Stagger: 150ms between lines
+- Duration: 600ms
+
+### Optional subtext:
+- Text: "A Lisa mantém você informado sem interromper seu trabalho."
+- Font: var(--text-base), var(--font-secondary)
+- Color: rgba(255,255,255,0.6)
+- Max-width: 350px
+- Margin-top: 24px
+
+---
+
+## RIGHT COLUMN - Visual (Warm Gradient Background)
+
+Background: radial-gradient(ellipse at center, #FFF5EE 0%, #FFE5D9 50%, #FFDDD0 100%)
+Position: relative
+
+### Floating Message Cards from Lisa
+
+Three message cards floating at different positions, showing Lisa's reassuring messages to the professional.
+
+**Card Design (all 3 cards follow this pattern):**
+- Background: var(--color-white)
+- Border-radius: 16px
+- Padding: 16px 20px
+- Box-shadow: 
+  - 0 20px 40px rgba(0,0,0,0.08),
+  - 0 0 0 1px rgba(0,0,0,0.03)
+- Max-width: 280px
+- Position: absolute (each at different position)
+
+**Card Structure:**
+[Lisa Avatar] [Message Content] [Status Indicator]
+
+**Lisa Avatar (left side of card):**
+- Size: 40px circle
+- Background: linear-gradient(135deg, var(--color-primary), #FFB8D0)
+- Icon: User silhouette in white
+- Or: Small "L" letter in white
+
+**Message Content:**
+- Label: "Lisa" in var(--text-xs), var(--color-gray-400), uppercase
+- Message text: var(--text-sm), var(--color-dark), var(--font-medium)
+- Line-height: 1.4
+
+**Status Indicator (right side):**
+- Small green dot (6px) 
+- Or: Checkmark icon in green
+- Indicates "delivered/read"
+
+### Card 1 - Top Right Area
+- Position: top: 15%, right: 10%
+- Rotation: rotate(-2deg)
+- Message: "Já cuidei disso ✓"
+- Z-index: 3
+
+### Card 2 - Center
+- Position: top: 40%, right: 25%
+- Rotation: rotate(1deg)
+- Message: "Tá tudo certo 👍"
+- Z-index: 2
+- Slightly larger shadow (more prominent)
+
+### Card 3 - Bottom Left Area
+- Position: bottom: 20%, left: 10%
+- Rotation: rotate(-1deg)
+- Message: "Pode ficar tranquila. Todo mundo respondido 😊"
+- Z-index: 1
+- This card slightly wider (max-width: 320px)
+
+### Connecting Element (Optional):
+- Subtle dotted lines or small particles connecting the cards
+- Shows they're part of the same "stream" of updates
+- Color: var(--color-primary) at 20% opacity
+
+### Ambient Animation:
+- Cards float gently (translateY oscillation, 5px, 4s duration, infinite, staggered)
+- Subtle parallax on scroll
+- Cards entrance: stagger fade in + slide from right, 200ms delay between each
+
+### Background Decoration:
+- A few small circles/dots scattered (var(--color-primary) and var(--color-secondary) at 10% opacity)
+- Creates depth without distraction
+
+---
+
+## RESPONSIVE
+
+**Tablet/Mobile:**
+- Stack vertically (text on top, cards below)
+- Cards arranged in a more compact layout
+- Reduce card sizes slightly
+
+---
+---
+
+# SECTION 2 - PROVA SOCIAL (Testimonials)
+
+Build a testimonial section with clean, minimal cards. Reference: the testimonial grid you showed earlier with star ratings.
+
+---
+
+## SECTION OVERVIEW
+
+Background: var(--color-white) or var(--color-gray-100) very subtle
+Padding: var(--section-padding-y) var(--section-padding-x)
+Max-width container: 1200px, centered
+
+---
+
+## HEADER
+
+### Headline
+Você descansa e atende, eu resolvo tudo.
+
+**Styling:**
+- Font: var(--font-primary)
+- Size: clamp(2rem, 3.5vw, 3rem)
+- Color: var(--color-dark)
+- Text-align: center
+- Max-width: 700px
+- Margin: 0 auto 60px auto
+
+---
+
+## TESTIMONIAL GRID
+
+Layout: 3 columns on desktop, 2 on tablet, 1 on mobile
+Gap: 24px
+
+### Card Design (all 3 cards):
+
+**Container:**
+- Background: var(--color-white)
+- Border-radius: 20px
+- Padding: 28px
+- Box-shadow: 0 4px 20px rgba(0,0,0,0.04)
+- Border: 1px solid var(--color-gray-200)
+- Transition: all 200ms ease
+- Hover: translateY(-4px), shadow increases
+
+**Star Rating (top):**
+- 5 stars in a row
+- Filled stars: var(--color-secondary) #FF9964 or pink/coral color
+- Size: 14px each
+- Gap: 2px
+- Margin-bottom: 16px
+
+**Quote Text:**
+- Font: var(--text-base), var(--font-secondary)
+- Color: var(--color-dark)
+- Line-height: 1.6
+- Font-style: normal (not italic)
+- Add opening quote mark " in large size (var(--text-3xl), var(--color-gray-200)) as decorative element, or skip
+
+**Author (bottom):**
+- Margin-top: 20px
+- Display: flex, align-items: center, gap: 12px
+
+Avatar:
+- Size: 40px circle
+- Background: var(--color-gray-200)
+- Icon: generic user silhouette
+- Or: Initials of the name
+
+Name + Role:
+- Name: var(--font-semibold), var(--text-sm), var(--color-dark)
+- Role/Business: var(--text-xs), var(--color-gray-400)
+
+---
+
+### Card 1 - Testimonial Content (Fake but realistic):
+Stars: ★★★★★
+Quote: "Eu não acreditava que ia funcionar de verdade. Hoje a Lisa agenda mais que eu conseguia responder no dia todo."
+Author: Camila R.
+Role: Nail Designer
+
+### Card 2:
+Stars: ★★★★★
+Quote: "Finalmente consigo almoçar em paz sem ficar respondendo mensagem. A Lisa cuida de tudo certinho."
+Author: Fernanda M.
+Role: Esteticista
+
+### Card 3:
+Stars: ★★★★☆ (4 stars for realism)
+Quote: "No começo estranhei, mas em uma semana já não consigo imaginar trabalhar sem. Recomendo demais!"
+Author: Juliana S.
+Role: Designer de Sobrancelhas
+
+---
+
+## ANIMATION
+
+- Cards fade in + slide up on scroll
+- Stagger: 100ms between cards
+- Stars could have a subtle "fill" animation on entrance
+
+---
+---
+
+# SECTION 3 - "QUÃO FÁCIL É PARA USAR" (How It Works)
+
+Build a 3-step process section. Reference: the Popcorn.space "Get connected in 72 seconds" style - soft blue background, numbered steps in white cards.
+
+---
+
+## SECTION OVERVIEW
+
+Background: Soft gradient
+- linear-gradient(180deg, #E8F4FD 0%, #D4E9F7 50%, #E0F0FA 100%)
+- Or use var(--gradient-blue-section) from global.css
+Padding: var(--section-padding-y) var(--section-padding-x)
+Border-radius: 40px (if contained in a card) or full-width
+Margin: 40px horizontal (to create rounded section effect)
+
+---
+
+## HEADER
+
+### Headline
+Quão fácil é para usar?
+
+**Styling:**
+- Font: var(--font-primary)
+- Size: clamp(2rem, 3.5vw, 3rem)
+- Color: var(--color-dark)
+- Text-align: center
+- Margin-bottom: 48px
+
+### Optional subtitle:
+- Text: "Comece em menos de 3 minutos"
+- Font: var(--text-lg)
+- Color: var(--color-gray-500)
+
+---
+
+## STEPS CONTAINER
+
+Layout: Vertical stack, centered
+Max-width: 450px
+Margin: 0 auto
+Gap: 16px
+
+### Step Card Design:
+
+**Container:**
+- Background: var(--color-white)
+- Border-radius: 16px
+- Padding: 20px 24px
+- Box-shadow: 0 4px 15px rgba(0,0,0,0.05)
+- Display: flex
+- Align-items: center
+- Gap: 16px
+- Width: 100%
+
+**Step Number (left):**
+- Font: var(--font-primary) or var(--font-semibold)
+- Size: var(--text-xl)
+- Color: var(--color-gray-400)
+- Width: 32px (fixed)
+
+**Step Text (right):**
+- Font: var(--font-medium), var(--text-base)
+- Color: var(--color-dark)
+
+---
+
+### Step 1:
+Number: 1
+Text: Cadastre-se
+
+### Step 2:
+Number: 2
+Text: Selecione seus serviços e valores
+
+### Step 3:
+Number: 3
+Text: Deixe a Lisa trabalhar por você
+
+---
+
+### Visual Connector Between Steps:
+- Vertical line connecting the steps
+- Position: left side, aligned with numbers
+- Width: 2px
+- Color: var(--color-gray-200)
+- Or: Skip connector, rely on tight spacing
+
+---
+
+### Decorative Badge (Optional - like "Yes, we timed it"):
+- Position: bottom-right of the steps container
+- Rotated slightly (5deg)
+- Background: linear-gradient holographic effect or white
+- Border-radius: 20px
+- Padding: 8px 16px
+- Text: "Simples assim ✨" or "< 3 minutos"
+- Font: var(--text-sm), var(--font-medium)
+- Box-shadow: 0 4px 12px rgba(0,0,0,0.08)
+
+---
+
+## ANIMATION
+
+- Section fades in on scroll
+- Steps stagger in from left, 150ms delay each
+- Badge bounces in last with playful easing
+
+---
+---
+
+# SECTION 4 - PLANOS (Pricing)
+
+Build a single-plan pricing section. Reference: the Popcorn.space dark card with "One plan, one price" - dark background, large price, simple CTA.
+
+---
+
+## SECTION OVERVIEW
+
+Background: var(--color-dark) #18181B
+Padding: var(--section-padding-y) var(--section-padding-x)
+Border-radius: 40px (if contained) or full-width with rounded top corners
+Text-align: center
+
+---
+
+## CONTENT (Centered)
+
+Max-width: 500px
+Margin: 0 auto
+
+### Headline
+Um plano. Um valor.
+
+**Styling:**
+- Font: var(--font-primary)
+- Size: clamp(2rem, 4vw, 3rem)
+- Color: var(--color-white)
+- Line-height: 1.1
+- Margin-bottom: 32px
+
+---
+
+### Price Display
+
+**Price:**
+R$79,90
+- Font: var(--font-primary) or var(--font-bold)
+- Size: clamp(4rem, 10vw, 6rem) - VERY LARGE
+- Color: var(--color-white)
+- Letter-spacing: -0.03em
+
+**Period:**
+/mês
+- Font: var(--text-xl), var(--font-secondary)
+- Color: rgba(255,255,255,0.6)
+- Display inline with price or below
+
+**Disclaimer:**
+*Cancele quando quiser
+- Font: var(--text-sm)
+- Color: rgba(255,255,255,0.4)
+- Margin-top: 8px
+
+---
+
+### CTA Button
+
+**Button:**
+Começar agora
+- Background: var(--color-white)
+- Color: var(--color-dark)
+- Font: var(--font-semibold), var(--text-base)
+- Padding: 18px 48px
+- Border-radius: 50px (full pill)
+- Margin-top: 40px
+- Box-shadow: 0 4px 20px rgba(255,255,255,0.1)
+- Transition: all 200ms ease
+- Hover: transform translateY(-2px), shadow increases
+
+---
+
+### Optional Trust Elements:
+Below the button, small icons or text:
+- "🔒 Pagamento seguro"
+- "❌ Sem fidelidade"
+- Font: var(--text-xs), rgba(255,255,255,0.5)
+- Displayed in a row with gaps
+
+---
+
+## ANIMATION
+
+- Headline fades in
+- Price "counts up" from 0 to 79,90 (optional, adds polish)
+- Button fades in last with subtle slide up
+
+---
+---
+
+# FOOTER
+
+Build a dark footer with multi-column links and large brand name. Reference: the Popcorn.space footer with categorized links and giant wordmark.
+
+---
+
+## SECTION OVERVIEW
+
+Background: var(--color-dark) #18181B (same as pricing, seamless transition)
+Padding: 80px var(--section-padding-x) 40px
+Position: relative
+
+---
+
+## FOOTER CONTENT
+
+Max-width: 1200px
+Margin: 0 auto
+
+### Top Section - Links Grid
+
+Layout: 4 columns on desktop (Logo + 3 link groups), stacked on mobile
+Gap: 48px
+
+**Column 1 - Logo:**
+- Brand logo or wordmark "Lisa"
+- Size: var(--text-2xl)
+- Color: var(--color-white)
+- Font: var(--font-primary)
+- Optional: small tagline below "Sua assistente de agenda"
+
+**Column 2 - "Produto":**
+- Title: "Produto"
+  - Font: var(--font-semibold), var(--text-sm)
+  - Color: var(--color-white)
+  - Margin-bottom: 16px
+- Links:
+  - Como funciona
+  - Preços
+  - FAQ
+- Link styling:
+  - Font: var(--text-sm)
+  - Color: rgba(255,255,255,0.5)
+  - Line-height: 2.2 (generous spacing)
+  - Hover: color white, translateX(4px)
+
+**Column 3 - "Empresa":**
+- Title: "Empresa"
+- Links:
+  - Sobre nós
+  - Blog
+  - Contato
+
+**Column 4 - "Legal":**
+- Title: "Legal"
+- Links:
+  - Termos de uso
+  - Privacidade
+  - Política de cookies
+
+---
+
+### Middle Section - Social Links (Optional)
+
+Row of social icons:
+- Instagram, TikTok, LinkedIn (if applicable)
+- Icon size: 20px
+- Color: rgba(255,255,255,0.5)
+- Hover: color white, scale(1.1)
+- Gap: 16px
+- Margin: 40px 0
+
+---
+
+### Bottom Section - Giant Wordmark
+
+**Large Brand Name:**
+Lisa
+- Font: var(--font-primary)
+- Size: clamp(6rem, 20vw, 12rem) - MASSIVE
+- Color: rgba(255,255,255,0.03) - very subtle, almost invisible
+- Text-align: center
+- Letter-spacing: -0.02em
+- Position: absolute or relative, spanning full width
+- Creates a watermark effect
+
+**Alternative:** Instead of giant text, use a centered website pill:
+- Background: rgba(255,255,255,0.1)
+- Border-radius: 50px
+- Padding: 12px 24px
+- Text: "lisa.app" or "uselisa.com"
+- Font: var(--text-sm), var(--font-medium)
+- Color: var(--color-white)
+
+---
+
+### Copyright Line
+© 2025 Lisa. Todos os direitos reservados.
+- Font: var(--text-xs)
+- Color: rgba(255,255,255,0.3)
+- Text-align: center
+- Margin-top: 40px
+- Padding-top: 24px
+- Border-top: 1px solid rgba(255,255,255,0.05)
+
+---
+
+## ANIMATION
+
+- Minimal animation - footer is static
+- Links have hover transitions only
+- Giant wordmark could have very slow opacity pulse (0.03 → 0.05 → 0.03)
+
+---
+---
+
+# GLOBAL ANIMATION NOTES FOR ALL SECTIONS
+
+1. **Scroll-triggered entrances:**
+   - Use Intersection Observer or Framer Motion's whileInView
+   - Trigger when element is 20% visible
+   - Once triggered, don't re-animate
+
+2. **Consistent easing:**
+   - Entrances: cubic-bezier(0.22, 1, 0.36, 1)
+   - Hovers: ease or cubic-bezier(0.4, 0, 0.2, 1)
+
+3. **Consistent timing:**
+   - Fast transitions: 150-200ms
+   - Medium transitions: 300ms
+   - Slow/dramatic: 500-600ms
+
+4. **Reduced motion:**
+   - Wrap animations in @media (prefers-reduced-motion: no-preference)
+   - Provide static fallback
+
+5. **Performance:**
+   - Only animate transform and opacity
+   - Avoid animating layout properties (width, height, margin)
