@@ -402,181 +402,87 @@ const Hero = () => {
   );
 };
 
-// --- SECTION 1 - "TUDO RESOLVIDO" ---
-const ReassuranceSection = () => {
+// --- Features Section (Restored Old Version) ---
+const Features = () => {
   return (
-    <section className="relative min-h-[80vh] grid md:grid-cols-[40%_60%] overflow-hidden">
-      {/* Left Column - Dark Content */}
-      <div className="bg-[#18181B] text-white p-12 md:p-20 flex flex-col justify-center relative z-10">
-        <motion.div
-          initial={{ opacity: 0, x: -50 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true }}
-        >
-          <h2 className="text-5xl md:text-6xl font-primary leading-[1.1] mb-8">
-            <span className="block opacity-0 animate-in fade-in slide-in-from-left duration-700 delay-100 fill-mode-forwards">Tudo resolvido.</span>
-            <span className="block opacity-0 animate-in fade-in slide-in-from-left duration-700 delay-300 fill-mode-forwards">Todo mundo agendado.</span>
-            <span className="block opacity-0 animate-in fade-in slide-in-from-left duration-700 delay-500 fill-mode-forwards text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-400">Você mais livre.</span>
-          </h2>
-          <p className="text-lg text-white/60 font-secondary max-w-[350px]">
-            A Lisa mantém você informado sem interromper seu trabalho.
-          </p>
-        </motion.div>
-      </div>
-
-      {/* Right Column - Warm Visuals */}
-      <div className="relative bg-[radial-gradient(ellipse_at_center,_#FFF5EE_0%,_#FFE5D9_50%,_#FFDDD0_100%)] h-full min-h-[500px] overflow-hidden">
+    <section id="features" className="py-32 bg-white">
+      <div className="container mx-auto px-6">
+        <div className="text-center max-w-2xl mx-auto mb-20">
+          <h2 className="text-4xl font-bold font-primary mb-4">Por que escolher a Lisa?</h2>
+          <p className="text-gray-500 text-lg">Oferecemos as ferramentas necessárias para você focar no seu trabalho enquanto cuidamos da burocracia.</p>
+        </div>
         
-        {/* Decorative Particles */}
-        {[...Array(5)].map((_, i) => (
-          <div key={i} className="absolute rounded-full opacity-10 bg-primary" 
-               style={{ 
-                 width: Math.random() * 50 + 20, 
-                 height: Math.random() * 50 + 20, 
-                 top: `${Math.random() * 100}%`, 
-                 left: `${Math.random() * 100}%` 
-               }} 
-          />
-        ))}
-
-        {/* Card 1 - Top Right */}
-        <motion.div
-          initial={{ opacity: 0, x: 50, rotate: -2 }}
-          whileInView={{ opacity: 1, x: 0, rotate: -2 }}
-          transition={{ delay: 0.2, duration: 0.8 }}
-          animate={{ y: [0, 5, 0] }}
-          viewport={{ once: true }}
-          className="absolute top-[15%] right-[10%] bg-white rounded-2xl p-4 md:p-5 shadow-[0_20px_40px_rgba(0,0,0,0.08)] max-w-[280px] z-30"
-        >
-          <div className="flex gap-4 items-center">
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-[#FFB8D0] flex items-center justify-center flex-shrink-0">
-               <User className="w-5 h-5 text-white" />
-            </div>
-            <div>
-              <p className="text-[10px] uppercase text-gray-400 font-bold mb-1">LISA</p>
-              <p className="text-sm font-medium text-dark leading-tight">Já cuidei disso</p>
-            </div>
-            <div className="ml-auto">
-              <CheckCircle className="w-4 h-4 text-green-500" />
-            </div>
-          </div>
-        </motion.div>
-
-        {/* Card 2 - Center */}
-        <motion.div
-          initial={{ opacity: 0, x: 50, rotate: 1 }}
-          whileInView={{ opacity: 1, x: 0, rotate: 1 }}
-          transition={{ delay: 0.4, duration: 0.8 }}
-          animate={{ y: [0, -5, 0] }}
-          // transition={{ repeat: Infinity, duration: 5 }} // Conflict in animate prop, simplifying
-          viewport={{ once: true }}
-          className="absolute top-[40%] right-[25%] bg-white rounded-2xl p-4 md:p-5 shadow-[0_25px_50px_rgba(0,0,0,0.12)] max-w-[280px] z-20"
-        >
-          <div className="flex gap-4 items-center">
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-[#FFB8D0] flex items-center justify-center flex-shrink-0">
-               <User className="w-5 h-5 text-white" />
-            </div>
-            <div>
-              <p className="text-[10px] uppercase text-gray-400 font-bold mb-1">LISA</p>
-              <p className="text-sm font-medium text-dark leading-tight">Tá tudo certo 👍</p>
-            </div>
-             <div className="ml-auto">
-              <CheckCircle className="w-4 h-4 text-green-500" />
-            </div>
-          </div>
-        </motion.div>
-
-        {/* Card 3 - Bottom Left */}
-        <motion.div
-          initial={{ opacity: 0, x: 50, rotate: -1 }}
-          whileInView={{ opacity: 1, x: 0, rotate: -1 }}
-          transition={{ delay: 0.6, duration: 0.8 }}
-          animate={{ y: [0, 6, 0] }}
-          viewport={{ once: true }}
-          className="absolute bottom-[20%] left-[10%] bg-white rounded-2xl p-4 md:p-5 shadow-[0_20px_40px_rgba(0,0,0,0.08)] max-w-[320px] z-10"
-        >
-          <div className="flex gap-4 items-center">
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-primary to-[#FFB8D0] flex items-center justify-center flex-shrink-0">
-               <User className="w-5 h-5 text-white" />
-            </div>
-            <div>
-              <p className="text-[10px] uppercase text-gray-400 font-bold mb-1">LISA</p>
-              <p className="text-sm font-medium text-dark leading-tight">Pode ficar tranquila. Todo mundo respondido 😊</p>
-            </div>
-             <div className="ml-auto">
-              <CheckCircle className="w-4 h-4 text-green-500" />
-            </div>
-          </div>
-        </motion.div>
-
+        <div className="grid md:grid-cols-3 gap-8">
+          {[
+            {
+              icon: <Zap className="w-8 h-8 text-secondary" />,
+              title: "Agilidade Total",
+              desc: "Respostas instantâneas que garantem a satisfação do seu cliente desde o primeiro contato."
+            },
+            {
+              icon: <Shield className="w-8 h-8 text-primary" />,
+              title: "Segurança Garantida",
+              desc: "Seus dados e os de seus clientes protegidos com os mais altos padrões do mercado."
+            },
+            {
+              icon: <Globe className="w-8 h-8 text-accent-blue" />,
+              title: "Multi-canal",
+              desc: "Integração completa com WhatsApp, Instagram e Facebook em um só lugar."
+            }
+          ].map((feature, i) => (
+            <Card key={i} className="border-none shadow-card hover:shadow-card-hover transition-all duration-300 hover:-translate-y-2 group">
+              <CardContent className="p-8 space-y-4">
+                <div className="w-16 h-16 rounded-2xl bg-gray-50 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                  {feature.icon}
+                </div>
+                <h3 className="text-xl font-bold font-primary">{feature.title}</h3>
+                <p className="text-gray-500 leading-relaxed">
+                  {feature.desc}
+                </p>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
       </div>
     </section>
   );
 };
 
-// --- SECTION 2 - "PROVA SOCIAL" ---
+// --- Testimonials Section (Restored Old Version) ---
 const Testimonials = () => {
   return (
-    <section className="py-32 bg-white">
-      <div className="container mx-auto px-6 max-w-[1200px]">
-        <motion.h2 
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-4xl md:text-5xl font-primary text-center mb-16 max-w-2xl mx-auto"
-        >
-          Você descansa e atende, eu resolvo tudo.
-        </motion.h2>
+    <section id="testimonials" className="py-32 bg-gray-50">
+      <div className="container mx-auto px-6">
+        <div className="flex items-center justify-between mb-16">
+          <h2 className="text-4xl font-bold font-primary">Amada por Profissionais</h2>
+          <div className="hidden md:flex gap-2">
+            <Button variant="outline" size="icon" className="rounded-full rounded-r-none border-r-0">←</Button>
+            <Button variant="outline" size="icon" className="rounded-full rounded-l-none">→</Button>
+          </div>
+        </div>
 
-        <div className="grid md:grid-cols-3 gap-6">
-          {[
-            {
-              stars: 5,
-              quote: "Eu não acreditava que ia funcionar de verdade. Hoje a Lisa agenda mais que eu conseguia responder no dia todo.",
-              author: "Camila R.",
-              role: "Nail Designer"
-            },
-            {
-              stars: 5,
-              quote: "Finalmente consigo almoçar em paz sem ficar respondendo mensagem. A Lisa cuida de tudo certinho.",
-              author: "Fernanda M.",
-              role: "Esteticista"
-            },
-            {
-              stars: 4,
-              quote: "No começo estranhei, mas em uma semana já não consigo imaginar trabalhar sem. Recomendo demais!",
-              author: "Juliana S.",
-              role: "Designer de Sobrancelhas"
-            }
-          ].map((t, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.1 }}
-              viewport={{ once: true }}
-              whileHover={{ y: -4 }}
-              className="bg-white rounded-[20px] p-8 border border-gray-200 shadow-[0_4px_20px_rgba(0,0,0,0.04)] flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex gap-1 mb-4 text-secondary">
-                  {[...Array(5)].map((_, s) => (
-                     <Star key={s} className={`w-3.5 h-3.5 ${s < t.stars ? "fill-current" : "opacity-30"}`} />
-                  ))}
+        <div className="grid md:grid-cols-3 gap-8">
+          {[1, 2, 3].map((i) => (
+            <Card key={i} className="border-none shadow-sm hover:shadow-md transition-shadow">
+              <CardContent className="p-8 flex flex-col gap-6">
+                <div className="flex gap-1 text-accent-pink">
+                  {[1, 2, 3, 4, 5].map(star => <Star key={star} size={16} fill="currentColor" />)}
                 </div>
-                <p className="text-base text-dark leading-relaxed font-secondary mb-6">"{t.quote}"</p>
-              </div>
-              <div className="flex items-center gap-3 mt-auto">
-                <div className="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center text-gray-500 text-xs font-bold">
-                  {t.author.charAt(0)}
+                <p className="text-lg text-gray-600 leading-relaxed italic">
+                  "A Lisa transformou minha rotina. Hoje consigo atender 30% mais clientes sem me estressar com o WhatsApp."
+                </p>
+                <div className="flex items-center gap-4 mt-auto">
+                  <Avatar>
+                    <AvatarImage src={`https://i.pravatar.cc/150?u=${i}`} />
+                    <AvatarFallback>U{i}</AvatarFallback>
+                  </Avatar>
+                  <div>
+                    <p className="font-bold text-dark">Dra. Ana Paula</p>
+                    <p className="text-sm text-gray-500">Dermatologista</p>
+                  </div>
                 </div>
-                <div>
-                  <p className="font-semibold text-sm text-dark">{t.author}</p>
-                  <p className="text-xs text-gray-400">{t.role}</p>
-                </div>
-              </div>
-            </motion.div>
+              </CardContent>
+            </Card>
           ))}
         </div>
       </div>
@@ -724,7 +630,7 @@ export default function Home() {
     <div className="min-h-screen bg-background text-foreground font-secondary selection:bg-primary/20 overflow-x-hidden">
       <Navbar />
       <Hero />
-      <ReassuranceSection />
+      <Features />
       <Testimonials />
       <HowItWorks />
       <Pricing />
