@@ -510,6 +510,85 @@ const Features = () => {
   );
 };
 
+// --- How It Works Section (New) ---
+const HowItWorks = () => {
+  return (
+    <section id="how-it-works" className="py-24 bg-gradient-to-b from-white to-[#EBF3FF] overflow-hidden">
+      <div className="container mx-auto px-6 max-w-[600px] text-center">
+        <h2 className="text-4xl md:text-5xl font-primary mb-12 text-foreground leading-tight">
+          Quão fácil é para usar
+        </h2>
+        
+        <div className="bg-white/60 backdrop-blur-xl rounded-[2.5rem] p-4 shadow-xl border border-white/40 mb-16 relative">
+          <div className="space-y-3">
+             {[
+               { num: 1, text: "Cadastre-se" },
+               { num: 2, text: "Selecione seus serviços e valores" },
+               { num: 3, text: "Deixe a Lisa trabalhar por você" },
+             ].map((item, i) => (
+                <motion.div 
+                  key={i}
+                  initial={{ opacity: 0, y: 10 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ delay: i * 0.2 }}
+                  viewport={{ once: true }}
+                  className="bg-white/80 rounded-2xl p-5 flex items-center gap-6 shadow-sm hover:shadow-md transition-shadow"
+                >
+                   <span className="text-xl font-secondary font-medium text-foreground/40 w-8">{item.num}</span>
+                   <span className="text-lg font-secondary font-medium text-foreground text-left">{item.text}</span>
+                </motion.div>
+             ))}
+             
+             <motion.div 
+               initial={{ opacity: 0, scale: 0.9 }}
+               whileInView={{ opacity: 1, scale: 1 }}
+               transition={{ delay: 0.8 }}
+               className="absolute -right-4 -bottom-4 bg-white rounded-full py-2 px-4 shadow-lg border border-gray-100 flex items-center gap-2 rotate-[-5deg]"
+             >
+                <span className="text-xs font-medium text-gray-600">Yes, we timed it.</span>
+                <CheckCircle className="w-4 h-4 text-black fill-current" />
+             </motion.div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// --- Plans Section (New) ---
+const Plans = () => {
+  return (
+    <section id="pricing" className="bg-[#111111] text-white py-32 rounded-t-[3rem] -mt-12 relative z-10">
+      <div className="container mx-auto px-6 max-w-[800px] text-center">
+         <motion.div
+           initial={{ opacity: 0, y: 30 }}
+           whileInView={{ opacity: 1, y: 0 }}
+           viewport={{ once: true }}
+           transition={{ duration: 0.8 }}
+           className="space-y-8"
+         >
+            <h2 className="text-5xl md:text-7xl font-primary leading-tight">
+              Um plano.<br/>
+              Um valor.
+            </h2>
+            
+            <div className="py-8">
+              <span className="text-8xl md:text-9xl font-primary font-light tracking-tighter block">R$79</span>
+              <span className="text-xl md:text-2xl text-gray-400 font-secondary mt-2 block">,90 / mês</span>
+            </div>
+            
+            <Button className="rounded-full bg-white text-black hover:bg-gray-200 h-16 px-12 text-lg font-bold w-full sm:w-auto min-w-[200px]">
+              Cadastrar
+            </Button>
+            
+            <p className="text-gray-500 text-sm mt-8">*Cancele quando quiser</p>
+         </motion.div>
+      </div>
+    </section>
+  );
+};
+
+
 // --- Testimonials Section (Masonry-ish) ---
 const Testimonials = () => {
   return (
@@ -611,27 +690,9 @@ export default function Home() {
       <Navbar />
       <Hero />
       <Features />
+      <HowItWorks />
+      <Plans />
       <Testimonials />
-      
-      {/* CTA Section */}
-      <section id="pricing" className="py-20 md:py-32 bg-white container mx-auto px-4 md:px-6">
-        <div className="bg-primary rounded-[2rem] md:rounded-[3rem] p-8 md:p-32 text-center relative overflow-hidden group">
-          <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20" />
-          <div className="absolute top-0 right-0 w-[300px] md:w-[500px] h-[300px] md:h-[500px] bg-white/10 rounded-full blur-[60px] md:blur-[100px] group-hover:bg-white/20 transition-colors duration-700" />
-          
-          <div className="relative z-10 max-w-3xl mx-auto space-y-8 md:space-y-10">
-            <h2 className="text-4xl md:text-7xl font-primary font-medium text-white leading-tight">
-              Comece a usar a Lisa hoje.
-            </h2>
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <Button size="lg" className="rounded-full bg-white text-primary hover:bg-white/90 px-10 h-14 md:h-16 text-lg font-bold w-full sm:w-auto shadow-xl hover:scale-105 transition-transform">
-                Criar Conta Grátis
-              </Button>
-            </div>
-          </div>
-        </div>
-      </section>
-      
       <Footer />
     </div>
   );
