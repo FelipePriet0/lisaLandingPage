@@ -21,33 +21,36 @@ const Navbar = () => {
 
   return (
     <nav className="fixed top-6 left-0 right-0 z-50 flex justify-center px-4">
-      <div className="bg-dark/95 backdrop-blur-md text-white rounded-full px-6 py-3 flex items-center justify-between shadow-lg w-full max-w-[1200px] border border-white/10">
+      <div className="bg-secondary/95 backdrop-blur-md text-secondary-foreground rounded-full px-6 py-3 flex items-center justify-between shadow-lg w-full max-w-[1200px] border border-white/10">
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white font-bold text-lg font-primary">
-            R
+          <div className="w-8 h-8 rounded-full bg-white flex items-center justify-center text-secondary font-bold text-lg font-primary">
+            L
           </div>
-          <span className="font-bold text-xl tracking-tight hidden sm:block">Replit Design</span>
+          <span className="font-bold text-xl tracking-tight hidden sm:block">Lisa</span>
         </div>
 
         {/* Desktop Nav */}
         <div className="hidden md:flex items-center gap-8">
-          {["Features", "Testimonials", "How it Works", "Pricing"].map((item) => (
+          {[
+            { label: "Funcionalidades", href: "#features" },
+            { label: "Como Usar", href: "#how-it-works" },
+            { label: "Preços", href: "#pricing" }
+          ].map((item) => (
             <a 
-              key={item} 
-              href={`#${item.toLowerCase().replace(/ /g, '-')}`}
-              className="text-sm font-medium text-gray-300 hover:text-white transition-colors"
+              key={item.label} 
+              href={item.href}
+              className="text-sm font-medium text-secondary-foreground/80 hover:text-secondary-foreground transition-colors"
             >
-              {item}
+              {item.label}
             </a>
           ))}
         </div>
 
         <div className="flex items-center gap-4">
-          <a href="#" className="hidden md:block text-sm font-medium hover:text-primary transition-colors">Log in</a>
-          <Button className="rounded-full bg-primary hover:bg-primary-hover text-white px-6">
-            Get Started
+          <Button className="rounded-full bg-white hover:bg-white/90 text-secondary font-bold px-6">
+            Cadastrar-se
           </Button>
-          <button className="md:hidden text-white" onClick={() => setIsOpen(!isOpen)}>
+          <button className="md:hidden text-secondary-foreground" onClick={() => setIsOpen(!isOpen)}>
             {isOpen ? <X /> : <Menu />}
           </button>
         </div>
@@ -55,19 +58,25 @@ const Navbar = () => {
 
       {/* Mobile Menu */}
       {isOpen && (
-        <div className="absolute top-20 left-4 right-4 bg-dark rounded-3xl p-6 flex flex-col gap-4 md:hidden shadow-2xl border border-white/10 animate-in slide-in-from-top-4">
-          {["Features", "Testimonials", "How it Works", "Pricing"].map((item) => (
+        <div className="absolute top-20 left-4 right-4 bg-secondary text-secondary-foreground rounded-3xl p-6 flex flex-col gap-4 md:hidden shadow-2xl border border-white/10 animate-in slide-in-from-top-4">
+          {[
+            { label: "Funcionalidades", href: "#features" },
+            { label: "Como Usar", href: "#how-it-works" },
+            { label: "Preços", href: "#pricing" }
+          ].map((item) => (
             <a 
-              key={item} 
-              href={`#${item.toLowerCase().replace(/ /g, '-')}`}
-              className="text-lg font-medium text-gray-300 hover:text-white py-2"
+              key={item.label} 
+              href={item.href}
+              className="text-lg font-medium hover:opacity-80 py-2"
               onClick={() => setIsOpen(false)}
             >
-              {item}
+              {item.label}
             </a>
           ))}
-          <div className="h-px bg-white/10 my-2" />
-          <a href="#" className="text-lg font-medium text-center py-2">Log in</a>
+          <div className="h-px bg-black/10 my-2" />
+          <Button className="rounded-full bg-white hover:bg-white/90 text-secondary font-bold w-full">
+            Cadastrar-se
+          </Button>
         </div>
       )}
     </nav>
