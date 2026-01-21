@@ -93,27 +93,35 @@ const Navbar = () => {
 
 // --- Workflow Components ---
 
-const Connector = ({ delay = 0 }: { delay?: number }) => (
-  <div className="flex flex-col items-center py-2">
+const Connector = ({ delay = 0, label = "" }: { delay?: number; label?: string }) => (
+  <div className="flex items-start gap-4 py-1 h-[48px]">
     <motion.div 
       initial={{ height: 0 }}
-      animate={{ height: 40 }}
+      animate={{ height: 48 }}
       transition={{ delay, duration: 0.8 }}
-      className="w-[2px] bg-gray-300 relative overflow-hidden"
+      className="w-[2px] relative overflow-hidden bg-gradient-to-b from-[rgba(216,154,255,0.6)] to-[rgba(216,154,255,0.2)] ml-6"
+      style={{ filter: "drop-shadow(0 0 4px rgba(216,154,255,0.4))" }}
     >
       <motion.div 
         animate={{ top: ["-100%", "100%"] }}
         transition={{ duration: 1.5, repeat: Infinity, ease: "linear" }}
-        className="absolute left-0 w-full h-4 bg-primary/40"
+        className="absolute left-0 w-full h-8 bg-primary"
       />
     </motion.div>
-    <motion.div
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      transition={{ delay: delay + 0.6 }}
-    >
-      <ChevronDown className="w-4 h-4 text-gray-300 -mt-1" />
-    </motion.div>
+    
+    {label && (
+      <motion.div
+        initial={{ opacity: 0, x: -10 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ delay: delay + 0.4 }}
+        className="mt-3 bg-white/80 backdrop-blur-sm px-3 py-1 rounded-full shadow-sm border border-white/20 text-[10px] font-medium text-gray-500 flex items-center gap-1.5"
+      >
+        {label === "Recebendo..." && <span className="animate-pulse">...</span>}
+        {label === "⚡ Processando" && <Zap className="w-3 h-3 text-green-500 fill-current" />}
+        {label === "✓ Confirmado" && <CheckCircle className="w-3 h-3 text-primary" />}
+        {label}
+      </motion.div>
+    )}
   </div>
 );
 
@@ -124,9 +132,9 @@ const Hero = () => {
   const [showBlock4, setShowBlock4] = useState(false);
 
   useEffect(() => {
-    const t1 = setTimeout(() => setShowBlock2(true), 1400);
-    const t2 = setTimeout(() => setShowBlock3(true), 2200);
-    const t3 = setTimeout(() => setShowBlock4(true), 4200);
+    const t1 = setTimeout(() => setShowBlock2(true), 1200);
+    const t2 = setTimeout(() => setShowBlock3(true), 2000);
+    const t3 = setTimeout(() => setShowBlock4(true), 4000);
     return () => {
       clearTimeout(t1);
       clearTimeout(t2);
@@ -197,121 +205,171 @@ const Hero = () => {
               transition={{ duration: 0.6, delay: 0.4 }}
               className="w-full flex flex-col items-center"
             >
-              <span className="text-[10px] font-medium text-gray-400 tracking-[0.05em] uppercase mb-3">
-                Clientes entram em contato
-              </span>
-              <div className="w-[320px] bg-dark rounded-2xl p-4 shadow-2xl relative z-10">
-                <div className="space-y-2">
+              <div className="w-[340px] bg-[#18181B] rounded-[20px] p-5 shadow-[0_25px_50px_rgba(0,0,0,0.25)] relative z-10 border border-white/5">
+                <div className="flex items-center gap-2 mb-4">
+                  <div className="w-1.5 h-1.5 rounded-full bg-green-500 animate-pulse" />
+                  <span className="text-[10px] font-medium text-white/50 tracking-[0.1em] uppercase">
+                    3 novas mensagens
+                  </span>
+                </div>
+                
+                <div className="space-y-2.5">
                   {[
-                    { icon: <div className="w-2 h-2 rounded-full bg-green-500" />, text: "Oi, quero agendar um ...", time: "Agora", color: "bg-green-500/10", opacity: 1 },
-                    { icon: <Instagram className="w-3 h-3 text-pink-500" />, text: "Oi, quero fazer minha unha 💅", opacity: 0.7 },
-                    { icon: <MessageCircle className="w-3 h-3 text-blue-500" />, text: "Você tem horário essa semana?", opacity: 0.6 },
+                    { 
+                      icon: <div className="w-full h-full bg-[#25D366] flex items-center justify-center"><MessageCircle className="w-4 h-4 text-white fill-current" /></div>, 
+                      text: "Oi, quero agendar um ...", 
+                      time: "Agora",
+                      status: true 
+                    },
+                    { 
+                      icon: <div className="w-full h-full bg-gradient-to-tr from-[#f09433] to-[#bc1888] flex items-center justify-center"><Instagram className="w-4 h-4 text-white" /></div>, 
+                      text: "Oi, quero fazer minha unha 💅", 
+                      time: "2min",
+                      status: false
+                    },
+                    { 
+                      icon: <div className="w-full h-full bg-[#0084FF] flex items-center justify-center"><MessageCircle className="w-4 h-4 text-white fill-current" /></div>, 
+                      text: "Você tem horário essa semana?", 
+                      time: "5min",
+                      status: false
+                    },
                   ].map((msg, i) => (
                     <motion.div
                       key={i}
                       initial={{ opacity: 0, x: -10 }}
-                      animate={{ opacity: msg.opacity, x: 0 }}
-                      transition={{ delay: 0.6 + (i * 0.1) }}
-                      className="flex items-center gap-3 p-2.5 bg-white/5 rounded-xl border border-white/5"
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.6 + (i * 0.08) }}
+                      className="flex items-center gap-3 p-3 bg-white/[0.03] rounded-xl border border-white/[0.06] hover:bg-white/[0.06] hover:translate-x-1 transition-all duration-200"
                     >
-                      <div className="w-6 h-6 rounded-full flex items-center justify-center bg-white/10">
+                      <div className="w-8 h-8 rounded-full overflow-hidden flex-shrink-0">
                         {msg.icon}
                       </div>
                       <div className="flex-1 min-w-0">
-                        <p className="text-white text-xs truncate">{msg.text}</p>
-                        {msg.time && <p className="text-[10px] text-gray-400 mt-0.5">{msg.time}</p>}
+                        <p className="text-white/90 text-sm truncate font-secondary leading-snug">{msg.text}</p>
                       </div>
-                      {i === 0 && (
-                        <motion.div 
-                          animate={{ opacity: [1, 0.5, 1] }} 
-                          transition={{ duration: 2, repeat: Infinity }}
-                          className="w-1.5 h-1.5 rounded-full bg-green-500" 
-                        />
-                      )}
+                      <div className="flex flex-col items-end gap-1">
+                        <span className="text-[10px] text-white/40">{msg.time}</span>
+                        {msg.status && (
+                          <motion.div 
+                            initial={{ scale: 0 }}
+                            animate={{ scale: 1 }}
+                            className="w-1.5 h-1.5 rounded-full bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.6)]" 
+                          />
+                        )}
+                      </div>
                     </motion.div>
                   ))}
                 </div>
               </div>
             </motion.div>
 
-            <Connector delay={1} />
+            <Connector delay={1} label="Recebendo..." />
 
             {/* BLOCK 2 - Lisa Hub */}
             <AnimatePresence>
               {showBlock2 && (
                 <motion.div 
-                  initial={{ scale: 0.8, opacity: 0 }}
+                  initial={{ scale: 0.9, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
                   transition={{ type: "spring", damping: 12, stiffness: 100 }}
-                  className="w-full flex flex-col items-center relative"
+                  className="w-full flex flex-col items-center relative py-2"
                 >
-                  <motion.div 
-                    animate={{ boxShadow: ["0 15px 35px rgba(216,154,255,0.35)", "0 15px 45px rgba(216,154,255,0.5)", "0 15px 35px rgba(216,154,255,0.35)"] }}
-                    transition={{ duration: 3, repeat: Infinity }}
-                    className="bg-gradient-to-br from-[#D89AFF] to-[#FFB8D0] rounded-[20px] p-5 md:p-6 flex items-center gap-4 shadow-2xl relative z-10"
-                  >
-                    <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-md">
-                      <User className="w-6 h-6 text-primary" />
-                    </div>
-                    <div>
-                      <h3 className="text-white font-semibold text-lg leading-tight">Lisa</h3>
-                      <p className="text-white/80 text-xs">Assistente Virtual</p>
-                    </div>
-                  </motion.div>
+                  <div className="relative">
+                    {/* Ambient Glow */}
+                    <motion.div 
+                      animate={{ scale: [1, 1.1, 1], opacity: [0.5, 0.8, 0.5] }}
+                      transition={{ duration: 3, repeat: Infinity }}
+                      className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[150%] h-[150%] bg-[radial-gradient(circle,rgba(216,154,255,0.25)_0%,transparent_70%)] blur-[40px] -z-10"
+                    />
+                    
+                    <motion.div 
+                      className="bg-gradient-to-br from-[#D89AFF] via-[#F0B8FF] to-[#FFD0E8] rounded-[24px] p-6 px-8 flex items-center gap-4 shadow-[0_20px_40px_rgba(216,154,255,0.3),0_0_0_1px_rgba(255,255,255,0.2)_inset,0_0_80px_rgba(216,154,255,0.15)] relative z-10"
+                    >
+                      <div className="w-14 h-14 bg-white rounded-full flex items-center justify-center shadow-lg border-[3px] border-white/50">
+                        <User className="w-7 h-7 text-primary" />
+                      </div>
+                      <div>
+                        <h3 className="text-white font-primary font-bold text-xl leading-tight drop-shadow-sm">Lisa</h3>
+                        <p className="text-white/85 text-sm">Assistente Virtual</p>
+                      </div>
+                    </motion.div>
+                  </div>
                   
-                  <div className="mt-3 px-3 py-1 bg-white/40 backdrop-blur text-[10px] font-bold text-primary rounded-full border border-primary/20 flex items-center gap-1.5 uppercase tracking-wider">
-                    <motion.span animate={{ opacity: [1, 0.4, 1] }} transition={{ duration: 1.5, repeat: Infinity }} className="w-1.5 h-1.5 rounded-full bg-primary" />
-                    Processando
+                  <div className="mt-3 px-3.5 py-1.5 bg-white rounded-full shadow-sm flex items-center gap-2">
+                    <motion.span 
+                      animate={{ opacity: [1, 0.4, 1] }} 
+                      transition={{ duration: 1.5, repeat: Infinity }} 
+                      className="w-1.5 h-1.5 rounded-full bg-green-500" 
+                    />
+                    <span className="text-[10px] font-semibold text-green-600 uppercase tracking-wider">Processando</span>
                   </div>
                 </motion.div>
               )}
             </AnimatePresence>
 
             <AnimatePresence>
-              {showBlock2 && <Connector delay={1.8} />}
+              {showBlock2 && <Connector delay={1.8} label="⚡ Processando" />}
             </AnimatePresence>
 
-            {/* BLOCK 3 - Lisa in Action */}
+            {/* BLOCK 3 - Chat Simulation */}
             <AnimatePresence>
               {showBlock3 && (
                 <motion.div 
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6 }}
-                  className="w-[300px] bg-white rounded-2xl p-4 shadow-xl border border-gray-100 flex flex-col gap-3 relative z-10"
+                  className="w-[320px] bg-white rounded-[20px] p-5 shadow-[0_15px_35px_rgba(0,0,0,0.08),0_0_0_1px_rgba(0,0,0,0.04)] relative z-10"
                 >
-                  <motion.div 
-                    initial={{ opacity: 0, x: -10 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 2.6 }}
-                    className="bg-gray-100 p-2.5 px-3.5 rounded-2xl rounded-tl-none text-xs text-dark max-w-[85%]"
-                  >
-                    Temos um horário amanhã às 14:00.
-                  </motion.div>
+                  <div className="flex items-center gap-2 pb-3 mb-4 border-b border-gray-100">
+                    <MessageCircle className="w-3 h-3 text-gray-400" />
+                    <span className="text-[10px] font-medium text-gray-400 uppercase tracking-wider">Conversa em andamento</span>
+                  </div>
                   
-                  <motion.div 
-                    initial={{ opacity: 0, x: 10 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 3.2 }}
-                    className="bg-primary p-2.5 px-3.5 rounded-2xl rounded-tr-none text-xs text-white max-w-[85%] self-flex-end ml-auto"
-                  >
-                    Sim, pode agendar 😊
-                  </motion.div>
+                  <div className="flex flex-col gap-3">
+                    {/* Message 1 */}
+                    <motion.div 
+                      initial={{ opacity: 0, x: -10 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 2.6 }}
+                      className="bg-[#F4F4F5] p-3 px-4 rounded-2xl rounded-tl-none text-sm text-dark max-w-[85%] leading-relaxed"
+                    >
+                      Temos um horário amanhã às 14:00. Posso agendar para você?
+                    </motion.div>
+                    
+                    {/* Message 2 */}
+                    <motion.div 
+                      initial={{ opacity: 0, x: 10 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 3.2 }}
+                      className="bg-gradient-to-br from-primary to-[#C77EF5] p-3 px-4 rounded-2xl rounded-tr-none text-sm text-white max-w-[85%] self-end shadow-[0_4px_12px_rgba(216,154,255,0.25)]"
+                    >
+                      Sim, pode agendar 😊
+                    </motion.div>
 
-                  <motion.div 
-                    initial={{ opacity: 0, x: -10 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 3.8 }}
-                    className="bg-gray-100 p-2.5 px-3.5 rounded-2xl rounded-tl-none text-xs text-dark max-w-[85%] flex items-center gap-2"
-                  >
-                    Perfeito! Confirmado <span className="text-green-500 font-bold">✓</span>
-                  </motion.div>
+                    {/* Message 3 */}
+                    <motion.div 
+                      initial={{ opacity: 0, x: -10 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 3.8 }}
+                      className="bg-[#F4F4F5] p-3 px-4 rounded-2xl rounded-tl-none text-sm text-dark max-w-[85%] flex items-center gap-2 group"
+                    >
+                      Perfeito! Horário confirmado para amanhã às 14h.
+                      <motion.div 
+                        initial={{ scale: 0 }}
+                        animate={{ scale: [1, 1.2, 1] }}
+                        transition={{ delay: 4.2 }}
+                        className="bg-green-100 p-0.5 rounded-full"
+                      >
+                        <CheckCircle className="w-3.5 h-3.5 text-green-500" />
+                      </motion.div>
+                    </motion.div>
+                  </div>
                 </motion.div>
               )}
             </AnimatePresence>
 
             <AnimatePresence>
-              {showBlock3 && <Connector delay={4} />}
+              {showBlock3 && <Connector delay={4} label="✓ Confirmado" />}
             </AnimatePresence>
 
             {/* BLOCK 4 - Agenda Card */}
@@ -321,23 +379,23 @@ const Hero = () => {
                   initial={{ opacity: 0, y: 30 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ type: "spring", damping: 15, stiffness: 100 }}
-                  className="w-[320px] bg-white rounded-2xl p-5 shadow-2xl border-l-[4px] border-secondary relative z-10"
+                  className="w-[340px] bg-white rounded-[20px] p-6 shadow-[0_25px_50px_rgba(0,0,0,0.1),0_0_0_1px_rgba(0,0,0,0.03)] border-l-[5px] border-secondary relative z-10 mt-2"
                 >
                   <motion.div 
-                    initial={{ scale: 0 }}
-                    animate={{ scale: 1 }}
-                    transition={{ type: "spring", delay: 4.8 }}
-                    className="absolute -top-2 -right-2 w-5 h-5 bg-secondary text-white rounded-full flex items-center justify-center text-[10px] font-bold shadow-lg"
+                    initial={{ scale: 0, rotate: -20 }}
+                    animate={{ scale: 1, rotate: 0 }}
+                    transition={{ type: "spring", delay: 4.2 }}
+                    className="absolute -top-2.5 -right-2.5 w-6 h-6 bg-secondary text-white rounded-full flex items-center justify-center text-[10px] font-bold shadow-[0_4px_12px_rgba(255,153,100,0.4)]"
                   >
                     3
                   </motion.div>
 
-                  <h4 className="font-semibold text-dark text-base flex items-center gap-1.5 mb-1">
-                    Ei! 😊
+                  <h4 className="font-semibold text-dark text-lg flex items-center gap-2 mb-1">
+                    Ei! <span className="text-xl">😊</span>
                   </h4>
-                  <p className="text-gray-500 text-[11px] mb-5">Segue sua agenda de amanhã:</p>
+                  <p className="text-gray-500 text-sm mb-5">Segue sua agenda de amanhã:</p>
                   
-                  <div className="space-y-4">
+                  <div className="space-y-2.5">
                     {[
                       { time: "14:00", title: "Design de unhas", sub: "Mariana S. (****1234)", active: true },
                       { time: "14:30", title: "Horário livre", sub: "", active: false },
@@ -348,14 +406,14 @@ const Hero = () => {
                         initial={{ opacity: 0, x: 10 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: 4.4 + (i * 0.15) }}
-                        className={`flex gap-3 items-center ${!item.active ? "bg-gray-50 border border-dashed border-gray-200 p-2 rounded-lg" : ""}`}
+                        className={`flex gap-4 items-center p-3.5 rounded-xl ${!item.active ? "bg-gray-100 border border-dashed border-gray-300" : "bg-[rgba(216,154,255,0.06)] border border-[rgba(216,154,255,0.15)]"}`}
                       >
-                        <span className={`text-xs font-bold ${item.active ? "text-primary" : "text-gray-400"} w-10`}>
+                        <span className={`text-base font-semibold ${item.active ? "text-primary" : "text-gray-400"}`}>
                           {item.time}
                         </span>
                         <div>
-                          <p className={`text-[13px] ${item.active ? "text-dark font-medium" : "text-gray-400 italic"}`}>{item.title}</p>
-                          {item.sub && <p className="text-[10px] text-gray-400">{item.sub}</p>}
+                          <p className={`text-sm ${item.active ? "text-dark font-medium" : "text-gray-400 italic"}`}>{item.title}</p>
+                          {item.sub && <p className="text-[11px] text-gray-400 mt-0.5">{item.sub}</p>}
                         </div>
                       </motion.div>
                     ))}

@@ -1,0 +1,433 @@
+DIAGNÓSTICO HONESTO
+O que está funcionando:
+
+Estrutura de fluxo vertical está correta
+Hierarquia de blocos faz sentido
+Cores da marca presentes
+
+O que está abaixo do padrão Sequoia:
+
+Bloco 1 (Mensagens): Cards parecem "flat" demais, sem profundidade. Falta peso visual, parecem fantasmas flutuando.
+Conectores: Linhas muito finas e sem presença. Não comunicam "fluxo de dados" ou "processo happening".
+Bloco 2 (Lisa): O gradiente está bom, mas o card parece "sozinho". Falta contexto visual de que ela é o cérebro central.
+Bloco 3 (Chat): Layout de chat genérico. Parece qualquer chatbot. Não transmite "AI inteligente trabalhando".
+Bloco 4 (Agenda): Funcional mas sem "wow factor". Parece uma lista simples, não um "resultado mágico".
+Geral: Falta tensão visual, contraste, e momentos de respiração. Tudo tem o mesmo peso.
+
+
+O QUE SEPARARIA ISSO DE UM DESIGN TIER-1
+Vou gerar um prompt APENAS para os blocos do workflow com refinamentos cirúrgicos:
+
+# WORKFLOW BLOCKS - DESIGN REFINEMENT PROMPT
+
+Refine ONLY the workflow visualization (Blocks 1-4 + connectors) to Silicon Valley presentation-grade quality. Keep the current structure but elevate every detail.
+
+---
+
+## DESIGN PHILOSOPHY
+
+Before building, internalize these principles:
+
+1. **Contrast creates hierarchy** - Not everything can be important
+2. **Negative space is a feature** - Let elements breathe
+3. **Motion implies intelligence** - Subtle animations suggest "thinking"
+4. **Details compound** - 20 small improvements = 1 massive upgrade
+5. **Dark + Light tension** - Use contrast between blocks strategically
+
+---
+
+## BLOCK 1 - INCOMING MESSAGES (Refined)
+
+**The problem:** Current cards look flat and disconnected.
+**The fix:** Create a "command center" feeling - multiple signals arriving.
+
+### Container
+- Background: var(--color-dark) #18181B (slightly blue-black, not pure black)
+- Border-radius: 20px
+- Padding: 20px
+- Width: 340px
+- Box-shadow: 
+  - 0 25px 50px rgba(0,0,0,0.25),
+  - 0 0 0 1px rgba(255,255,255,0.05) inset
+- Position: relative
+
+### Header inside card
+- Text: "3 novas mensagens"
+- Font: var(--text-xs), var(--font-medium), uppercase, letter-spacing: 0.1em
+- Color: rgba(255,255,255,0.5)
+- Margin-bottom: 16px
+- Left side: small animated pulse dot (green)
+
+### Message rows (3 messages)
+Each message is a row with MORE presence:
+
+**Structure per row:**
+[Channel Icon] [Message Preview] [Time] [Status Dot]
+
+**Row styling:**
+- Display: flex
+- Align-items: center
+- Padding: 12px 14px
+- Background: rgba(255,255,255,0.03)
+- Border: 1px solid rgba(255,255,255,0.06)
+- Border-radius: 12px
+- Margin-bottom: 10px
+- Transition: all 200ms ease
+- Hover: background rgba(255,255,255,0.06), translateX(4px)
+
+**Channel icons (IMPORTANT - make them recognizable):**
+- Size: 32px circular container
+- WhatsApp: #25D366 background, white icon
+- Instagram: gradient background (standard IG gradient), white icon
+- Messenger: #0084FF background, white icon
+- Icons should be actual logos or simplified versions (not generic)
+
+**Message text:**
+- Font: var(--text-sm), var(--font-secondary)
+- Color: rgba(255,255,255,0.9)
+- Truncate with ellipsis after ~25 chars
+- Line-height: 1.3
+
+**Timestamp:**
+- Text: "Agora", "2min", "5min"
+- Font: var(--text-xs)
+- Color: rgba(255,255,255,0.4)
+
+**Status indicator:**
+- Small dot (6px)
+- Color: #22C55E (green) for unread
+- Pulse animation on newest message
+
+### Animation refinements:
+- Card entrance: fade + slide from top + slight scale (0.95 → 1)
+- Messages stagger in: 80ms delay each
+- Newest message has subtle "glow" entrance (box-shadow pulse once)
+- Ambient: top message dot pulses every 3s
+
+---
+
+## CONNECTOR LINES (Refined)
+
+**The problem:** Current lines are forgettable.
+**The fix:** Make them feel like "data is flowing."
+
+### Visual design:
+- Width: 2px
+- Height: 48px
+- Color: linear-gradient(180deg, rgba(216,154,255,0.6) 0%, rgba(216,154,255,0.2) 100%)
+- Add a "glow" effect: filter: drop-shadow(0 0 4px rgba(216,154,255,0.4))
+
+### Arrow head:
+- Small chevron or triangle at bottom
+- Size: 8px
+- Color: var(--color-primary) at 60% opacity
+- Or: replace with a small dot that "drops" down
+
+### Animation (CRITICAL):
+Option A - Flowing dots:
+- 3 small dots (3px each) travel down the line
+- Staggered by 200ms
+- Duration: 1.5s
+- Infinite loop
+- Easing: linear
+- Color: var(--color-primary)
+
+Option B - Gradient sweep:
+- A bright "pulse" travels down the line
+- Like a loading bar but vertical
+- Duration: 1s
+- Repeats every 3s
+
+### Status labels beside connectors:
+Position a small label to the right of each connector:
+
+**Connector 1→2:**
+- Text: "Recebendo..."
+- Color: var(--color-gray-400)
+- Animated ellipsis (...) 
+
+**Connector 2→3:**
+- Text: "⚡ Processando"
+- Color: #22C55E
+- Lightning icon subtle pulse
+
+**Connector 3→4:**
+- Text: "✓ Confirmado"
+- Color: var(--color-primary)
+
+Label styling:
+- Font: var(--text-xs), var(--font-medium)
+- Background: rgba(255,255,255,0.8)
+- Padding: 4px 10px
+- Border-radius: 20px
+- Box-shadow: 0 2px 8px rgba(0,0,0,0.06)
+
+---
+
+## BLOCK 2 - LISA HUB (Refined)
+
+**The problem:** Feels isolated, not like the "brain" of the operation.
+**The fix:** Add visual weight and "processing" indicators.
+
+### Card:
+- Background: linear-gradient(135deg, #D89AFF 0%, #F0B8FF 50%, #FFD0E8 100%)
+- Border-radius: 24px
+- Padding: 24px 32px
+- Box-shadow:
+  - 0 20px 40px rgba(216,154,255,0.3),
+  - 0 0 0 1px rgba(255,255,255,0.2) inset,
+  - 0 0 80px rgba(216,154,255,0.15)
+- Position: relative
+- Overflow: visible
+
+### Ambient glow (behind card):
+- Pseudo-element or separate div
+- Position: absolute, centered, z-index: -1
+- Size: 150% of card
+- Background: radial-gradient(circle, rgba(216,154,255,0.25) 0%, transparent 70%)
+- Animation: pulse scale (1 → 1.1 → 1) over 3s, infinite
+- Filter: blur(40px)
+
+### Content layout:
+- Flex row, align-items: center, gap: 16px
+
+**Avatar:**
+- Size: 56px
+- Background: white
+- Border-radius: 50%
+- Box-shadow: 0 4px 12px rgba(0,0,0,0.1)
+- Icon inside: User silhouette in var(--color-primary)
+- Border: 3px solid rgba(255,255,255,0.5)
+
+**Text:**
+- Name: "Lisa"
+  - Font: var(--font-primary) or var(--font-semibold), var(--text-xl)
+  - Color: white
+  - Text-shadow: 0 2px 10px rgba(0,0,0,0.1)
+- Subtitle: "Assistente Virtual"
+  - Font: var(--text-sm)
+  - Color: rgba(255,255,255,0.85)
+
+### Status pill (below card, centered):
+- Background: white
+- Padding: 6px 14px
+- Border-radius: 20px
+- Box-shadow: 0 4px 12px rgba(0,0,0,0.08)
+- Margin-top: 12px
+
+Content:
+- Animated dot (green, pulsing) + "PROCESSANDO"
+- Font: var(--text-xs), var(--font-semibold), uppercase, letter-spacing: 0.08em
+- Color: #22C55E
+
+### Animation:
+- Entrance: scale from 0.9 + fade, with bounce easing
+- Ambient: glow behind pulses slowly
+- Status dot: continuous pulse
+
+---
+
+## BLOCK 3 - CHAT SIMULATION (Refined)
+
+**The problem:** Looks like generic chat UI.
+**The fix:** Make it feel like you're watching AI work in real-time.
+
+### Card container:
+- Background: white
+- Border-radius: 20px
+- Padding: 20px
+- Width: 320px
+- Box-shadow: 
+  - 0 15px 35px rgba(0,0,0,0.08),
+  - 0 0 0 1px rgba(0,0,0,0.04)
+- Position: relative
+
+### Header (NEW - adds context):
+- Small bar at top
+- Text: "Conversa em andamento"
+- Font: var(--text-xs), uppercase, letter-spacing: 0.05em
+- Color: var(--color-gray-400)
+- Icon: small chat bubble icon
+- Border-bottom: 1px solid var(--color-gray-200)
+- Padding-bottom: 12px
+- Margin-bottom: 16px
+
+### Chat bubbles:
+
+**Lisa's messages (left-aligned):**
+- Background: var(--color-gray-100) #F4F4F5
+- Border-radius: 16px 16px 16px 4px
+- Padding: 12px 16px
+- Max-width: 85%
+- Font: var(--text-sm), line-height: 1.5
+- Color: var(--color-dark)
+
+**Client's message (right-aligned):**
+- Background: linear-gradient(135deg, var(--color-primary) 0%, #C77EF5 100%)
+- Border-radius: 16px 16px 4px 16px
+- Padding: 12px 16px
+- Color: white
+- Align-self: flex-end
+- Box-shadow: 0 4px 12px rgba(216,154,255,0.25)
+
+### Message content:
+Lisa: "Temos um horário amanhã às 14:00. Posso agendar para você?"
+Cliente: "Sim, pode agendar 😊"
+Lisa: "Perfeito! Horário confirmado para amanhã às 14h. ✓"
+
+### Typing indicator (shows before each Lisa message):
+- 3 dots in a small bubble
+- Background: var(--color-gray-100)
+- Dots: var(--color-gray-400), 6px each
+- Animation: each dot bounces up with 150ms stagger
+- Duration: 1s loop while "typing"
+
+### Confirmation flourish (on last message):
+- The checkmark (✓) should be green (#22C55E)
+- When it appears, add a subtle "success" micro-animation:
+  - Small scale bounce (1 → 1.2 → 1)
+  - Brief green glow on the bubble
+
+### Animation sequence:
+0ms    - Card fades in
+200ms  - Header visible
+400ms  - Typing indicator appears
+1000ms - Lisa message 1 fades in (typing indicator disappears)
+1600ms - Client message slides in from right
+2200ms - Typing indicator appears again
+2800ms - Lisa confirmation appears with success animation
+
+Then loop or hold final state.
+
+---
+
+## BLOCK 4 - AGENDA OUTPUT (Refined)
+
+**The problem:** Looks like a simple list.
+**The fix:** Make it feel like a "delivered result" - the payoff of the whole flow.
+
+### Card container:
+- Background: white
+- Border-radius: 20px
+- Padding: 24px
+- Width: 340px
+- Box-shadow:
+  - 0 25px 50px rgba(0,0,0,0.1),
+  - 0 0 0 1px rgba(0,0,0,0.03)
+- Border-left: 5px solid var(--color-secondary) #FF9964
+- Position: relative
+
+### Notification badge (top-right):
+- Position: absolute, top: -10px, right: -10px
+- Size: 24px circle
+- Background: var(--color-secondary) #FF9964
+- Color: white
+- Font: var(--text-xs), var(--font-bold)
+- Content: "3" (number of appointments)
+- Box-shadow: 0 4px 12px rgba(255,153,100,0.4)
+- Animation: entrance bounce + settle
+
+### Header:
+- Emoji: "Ei! 😊" 
+  - Font: var(--text-lg), var(--font-semibold)
+  - Emoji should be slightly larger
+- Subtext: "Segue sua agenda de amanhã:"
+  - Font: var(--text-sm)
+  - Color: var(--color-gray-500)
+  - Margin-top: 4px
+  - Margin-bottom: 20px
+
+### Agenda items:
+
+**Item container styling:**
+- Padding: 14px 16px
+- Border-radius: 12px
+- Margin-bottom: 10px
+- Display: grid
+- Grid: [time] [details]
+- Gap: 16px
+
+**Appointment (has booking):**
+- Background: rgba(216,154,255,0.06) - very subtle purple tint
+- Border: 1px solid rgba(216,154,255,0.15)
+
+Time column:
+- Text: "14:00"
+- Font: var(--font-semibold), var(--text-base)
+- Color: var(--color-primary)
+
+Details column:
+- Service: "Design de unhas"
+  - Font: var(--font-medium), var(--text-sm)
+  - Color: var(--color-dark)
+- Client: "Mariana S. (****1234)"
+  - Font: var(--text-xs)
+  - Color: var(--color-gray-400)
+  - Margin-top: 2px
+
+**Free slot:**
+- Background: var(--color-gray-100)
+- Border: 1px dashed var(--color-gray-300)
+
+Time:
+- Text: "14:30"
+- Color: var(--color-gray-400)
+
+Details:
+- Text: "Horário livre"
+- Font-style: italic
+- Color: var(--color-gray-400)
+
+**Third appointment:**
+Same structure as first, with:
+- Time: "15:30"
+- Service: "Design de sobrancelha"
+- Client: "Ana C. (****5678)"
+
+### Visual polish:
+- Add small icons next to services (nail polish icon, eyebrow icon) in var(--color-gray-300)
+- Or: small colored dot before each booked slot
+
+### Animation:
+- Card entrance: slide up from 30px + fade
+- Stagger: each agenda row fades in with 100ms delay
+- Notification badge: bounces in separately, 200ms after card
+- Free slot: has a subtle "available" pulse (border opacity oscillation)
+
+---
+
+## FINAL POLISH CHECKLIST
+
+Before considering this complete:
+
+### Visual hierarchy:
+- [ ] Block 1 (dark) contrasts with Block 3-4 (light)
+- [ ] Lisa (Block 2) is clearly the focal point (most colorful, has glow)
+- [ ] Connectors guide the eye smoothly
+
+### Typography:
+- [ ] No more than 3 font sizes per block
+- [ ] Consistent use of font weights
+- [ ] Proper line-height for readability
+
+### Spacing:
+- [ ] Consistent padding inside cards (20-24px)
+- [ ] Breathing room between blocks (48px + connector)
+- [ ] Internal elements have consistent gaps
+
+### Animation:
+- [ ] Everything has entrance animation
+- [ ] Nothing moves jarringly
+- [ ] Ambient animations are subtle (opacity, not position)
+- [ ] Total sequence completes in ~5 seconds
+
+### Color:
+- [ ] Purple (#D89AFF) used for: Lisa, confirmations, booked times
+- [ ] Orange (#FF9964) used for: notification badge, left border on final card
+- [ ] Green (#22C55E) used for: online dots, success states
+- [ ] Dark (#18181B) used for: Block 1, strong contrast
+
+### Shadows:
+- [ ] Layered shadows (2-3 per card)
+- [ ] Colored shadows under brand elements
+- [ ] No harsh edges anywhere
