@@ -25,71 +25,213 @@ import {
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
+// --- MarcaTexto (Highlighter) Component ---
+interface MarcaTextoProps {
+  children: React.ReactNode;
+  color?: string;
+  className?: string;
+}
+
+const MarcaTexto = ({ children, color = "#F5B8B8", className = "" }: MarcaTextoProps) => (
+  <span className={`relative inline-block ${className}`}>
+    <span
+      className="absolute inset-y-0 -left-[2px] -right-[2px] -skew-x-1"
+      style={{ backgroundColor: color }}
+    />
+    <span className="relative z-10">{children}</span>
+  </span>
+);
+
 // --- Navbar Component ---
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 50);
+    };
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 flex justify-center pt-4 md:pt-6 px-4">
-      <div className="bg-white/80 backdrop-blur-xl border border-white/20 rounded-full px-4 md:px-6 py-3 flex items-center justify-between shadow-sm w-full max-w-[1200px]">
-        <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-white font-bold text-xl font-primary italic">
-            L
-          </div>
-          <span className="font-primary font-bold text-2xl tracking-tight text-foreground">Lisa</span>
-        </div>
+    <nav className="fixed top-[23px] left-1/2 -translate-x-1/2 z-[1000] w-auto max-w-[calc(100%-40px)]">
+      <motion.div
+        initial={{ y: -20, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
+        className={`
+          bg-white/92 backdrop-blur-[12px]
+          border border-black/[0.04]
+          rounded-md
+          pl-6 pr-2 py-2
+          flex items-center justify-between gap-8
+          transition-all duration-200
+          ${scrolled
+            ? 'shadow-[0_4px_24px_rgba(0,0,0,0.08),0_2px_8px_rgba(0,0,0,0.04)]'
+            : 'shadow-[0_2px_16px_rgba(0,0,0,0.06),0_1px_4px_rgba(0,0,0,0.04)]'
+          }
+        `}
+      >
+        {/* Logo */}
+        <a href="#" className="flex items-center gap-2 flex-shrink-0">
+          <span className="font-primary font-bold text-[18px] tracking-[-0.02em] text-[#1A1A1A] lowercase">lisa</span>
+        </a>
+        {/* Divider between Lisa and Item 1 */}
+        <div className="hidden md:block w-px h-5 bg-black/[0.08]" />
 
-        {/* Desktop Nav */}
-        <div className="hidden md:flex items-center gap-8">
+        {/* Desktop Nav Links */}
+        <div className="hidden md:flex items-center gap-1">
           {[
             { label: "Funcionalidades", href: "#features" },
             { label: "Como Usar", href: "#how-it-works" },
             { label: "Preços", href: "#pricing" }
           ].map((item) => (
-            <a 
-              key={item.label} 
+            <a
+              key={item.label}
               href={item.href}
-              className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors"
+              className="text-[14px] font-medium text-[#4A4A4A] hover:text-[#1A1A1A] transition-colors duration-200 px-4 py-2"
             >
               {item.label}
             </a>
           ))}
         </div>
 
-        <div className="flex items-center gap-4">
-          <Button className="hidden md:flex rounded-full bg-foreground text-background hover:bg-foreground/90 font-medium px-6 transition-transform active:scale-95">
-            Começar Agora
-          </Button>
-          <button className="md:hidden text-foreground p-2" onClick={() => setIsOpen(!isOpen)}>
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
-        </div>
-      </div>
+        {/* Divider */}
+        <div className="hidden md:block w-px h-5 bg-black/[0.08]" />
+
+        {/* CTA Button */}
+        <button className="hidden md:flex items-center gap-2 bg-foreground text-background text-[14px] font-semibold px-5 py-2.5 rounded-md hover:bg-secondary transition-all duration-200 shadow-[0_1px_2px_rgba(0,0,0,0.05)] hover:shadow-[0_4px_12px_rgba(0,0,0,0.1)]">
+          Começar Agora -&gt;
+        </button>
+
+        {/* Mobile Menu Button */}
+        <button
+          className="md:hidden text-[#1A1A1A] p-2 rounded-full hover:bg-black/5 transition-colors"
+          onClick={() => setIsOpen(!isOpen)}
+        >
+          {isOpen ? <X size={22} /> : <Menu size={22} />}
+        </button>
+      </motion.div>
 
       {/* Mobile Menu */}
-      {isOpen && (
-        <div className="absolute top-20 left-4 right-4 bg-background border border-border rounded-3xl p-6 flex flex-col gap-4 md:hidden shadow-2xl animate-in slide-in-from-top-4 z-50">
-          {[
-            { label: "Funcionalidades", href: "#features" },
-            { label: "Como Usar", href: "#how-it-works" },
-            { label: "Preços", href: "#pricing" }
-          ].map((item) => (
-            <a 
-              key={item.label} 
-              href={item.href}
-              className="text-lg font-medium hover:text-primary py-2"
-              onClick={() => setIsOpen(false)}
-            >
-              {item.label}
-            </a>
-          ))}
-          <div className="h-px bg-border my-2" />
-          <Button className="rounded-full bg-foreground text-background hover:bg-foreground/90 w-full h-12 text-lg">
-            Começar Agora
-          </Button>
-        </div>
-      )}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -10, scale: 0.95 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -10, scale: 0.95 }}
+            transition={{ duration: 0.2 }}
+            className="absolute top-16 left-0 right-0 bg-white/95 backdrop-blur-[12px] border border-black/[0.04] rounded-3xl p-6 flex flex-col gap-2 md:hidden shadow-[0_4px_24px_rgba(0,0,0,0.08)]"
+          >
+            {[
+              { label: "Funcionalidades", href: "#features" },
+              { label: "Como Usar", href: "#how-it-works" },
+              { label: "Preços", href: "#pricing" }
+            ].map((item) => (
+              <a
+                key={item.label}
+                href={item.href}
+                className="text-[16px] font-medium text-[#4A4A4A] hover:text-[#1A1A1A] py-3 px-4 rounded-xl hover:bg-black/[0.03] transition-colors"
+                onClick={() => setIsOpen(false)}
+              >
+                {item.label}
+              </a>
+            ))}
+            <div className="h-px bg-black/[0.06] my-2" />
+            <button className="flex items-center justify-center gap-2 bg-[#1A1A1A] text-white text-[14px] font-semibold px-5 py-3 rounded-full hover:bg-[#333333] transition-all w-full">
+              Começar Agora
+              <ArrowRight className="w-4 h-4" />
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </nav>
+  );
+};
+
+// --- Animated Cloud Components ---
+
+interface CloudProps {
+  size: 'sm' | 'md' | 'lg' | 'xl';
+  opacity?: number;
+  blur?: number;
+  top: string;
+  direction: 'left' | 'right';
+  duration: number;
+  delay?: number;
+}
+
+const Cloud = ({ size, opacity = 0.6, blur = 0, top, direction, duration, delay = 0 }: CloudProps) => {
+  const sizeMap = {
+    sm: { width: 120, height: 50 },
+    md: { width: 180, height: 70 },
+    lg: { width: 280, height: 100 },
+    xl: { width: 400, height: 150 },
+  };
+
+  const { width, height } = sizeMap[size];
+
+  return (
+    <div
+      className={`cloud absolute pointer-events-none ${direction === 'right' ? 'cloud-drift-right' : 'cloud-drift-left'}`}
+      style={{
+        top,
+        opacity,
+        filter: blur > 0 ? `blur(${blur}px)` : undefined,
+        '--cloud-duration': `${duration}s`,
+        '--cloud-delay': `${delay}s`,
+      } as React.CSSProperties}
+    >
+      <svg
+        width={width}
+        height={height}
+        viewBox={`0 0 ${width} ${height}`}
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <defs>
+          <filter id={`cloud-glow-${size}-${delay}`} x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="4" />
+          </filter>
+        </defs>
+        {/* Main cloud body - organic overlapping ellipses */}
+        <g style={{ filter: 'drop-shadow(0 8px 32px rgba(255, 255, 255, 0.4))' }}>
+          <ellipse cx={width * 0.3} cy={height * 0.6} rx={width * 0.25} ry={height * 0.35} fill="white" fillOpacity="0.9" />
+          <ellipse cx={width * 0.5} cy={height * 0.5} rx={width * 0.3} ry={height * 0.4} fill="white" fillOpacity="0.95" />
+          <ellipse cx={width * 0.7} cy={height * 0.55} rx={width * 0.25} ry={height * 0.38} fill="white" fillOpacity="0.9" />
+          <ellipse cx={width * 0.4} cy={height * 0.35} rx={width * 0.2} ry={height * 0.28} fill="white" fillOpacity="0.85" />
+          <ellipse cx={width * 0.6} cy={height * 0.32} rx={width * 0.18} ry={height * 0.25} fill="white" fillOpacity="0.8" />
+        </g>
+      </svg>
+    </div>
+  );
+};
+
+const AnimatedClouds = () => {
+  return (
+    <div className="absolute inset-0 overflow-hidden pointer-events-none" style={{ zIndex: 1 }}>
+      {/* MIDDLE LAYER - Medium speed */}
+      <div className="absolute inset-0" style={{ zIndex: 2 }}>
+        <Cloud size="md" opacity={0.45} blur={1} top="35%" direction="right" duration={85} delay={5} />
+        <Cloud size="lg" opacity={0.4} blur={1} top="42%" direction="left" duration={95} delay={15} />
+        <Cloud size="sm" opacity={0.38} blur={2} top="50%" direction="right" duration={78} delay={30} />
+      </div>
+
+      {/* BOTTOM LAYER - Fastest, closest, sharpest - Hidden on mobile for performance */}
+      <div className="absolute inset-0 hidden sm:block" style={{ zIndex: 3 }}>
+        <Cloud size="xl" opacity={0.65} blur={0} top="70%" direction="right" duration={55} delay={0} />
+        <Cloud size="xl" opacity={0.7} blur={0} top="78%" direction="left" duration={62} delay={10} />
+        <Cloud size="lg" opacity={0.6} blur={0} top="85%" direction="right" duration={48} delay={25} />
+      </div>
+
+      {/* Mobile-only simplified bottom layer */}
+      <div className="absolute inset-0 sm:hidden" style={{ zIndex: 3 }}>
+        <Cloud size="lg" opacity={0.6} blur={0} top="75%" direction="right" duration={60} delay={0} />
+        <Cloud size="lg" opacity={0.55} blur={0} top="85%" direction="left" duration={70} delay={15} />
+      </div>
+    </div>
   );
 };
 
@@ -144,187 +286,146 @@ const Hero = () => {
   }, []);
 
   return (
-    <section className="relative pt-32 pb-12 lg:pt-48 lg:pb-32 overflow-hidden min-h-screen flex items-center bg-background bg-noise">
-      {/* Decorative Gradient Orbs */}
-      <div className="absolute top-[-20%] left-[-10%] w-[300px] md:w-[600px] h-[300px] md:h-[600px] bg-primary/10 rounded-full blur-[80px] md:blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-[-10%] right-[-10%] w-[250px] md:w-[500px] h-[250px] md:h-[500px] bg-secondary/10 rounded-full blur-[60px] md:blur-[100px] pointer-events-none" />
+    <section className="relative bg-white px-2 sm:px-3 md:px-4 pt-2 sm:pt-3 md:pt-4 pb-2 sm:pb-3 md:pb-4">
+      {/* Floating Hero Card Container */}
+      <div
+        className="relative pt-[120px] pb-20 lg:pt-[140px] lg:pb-[80px] overflow-hidden min-h-[calc(100vh-2rem)] flex items-center rounded-[14px] sm:rounded-[18px] md:rounded-[22px] shadow-[0_25px_70px_rgba(0,0,0,0.18),0_10px_30px_rgba(0,0,0,0.12)]"
+        style={{
+          background: 'linear-gradient(180deg, #FFA364 0%, #FFB87D 30%, #FFD4AC 60%, #FFF0E5 85%, #FFFFFF 100%)'
+        }}
+      >
+        {/* Animated Cloud System */}
+        <AnimatedClouds />
 
       <div className="container mx-auto max-w-[1400px] px-6 lg:px-20 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-[50%_50%] gap-12 lg:gap-24 items-center">
+        <div className="flex flex-col gap-12 lg:gap-16">
           
           {/* COLUMN 1 - Editorial Content */}
-          <div className="relative order-2 lg:order-1 text-center lg:text-left">
+          <div className="relative text-center">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
             >
-              <div className="flex justify-center lg:justify-start">
-                <Badge variant="outline" className="mb-6 px-4 py-1.5 rounded-full border-primary/20 bg-primary/5 text-primary text-sm font-medium tracking-wide">
+              <div className="flex justify-center">
+                <Badge variant="outline" className="mb-6 px-4 py-1.5 rounded-full border-white/30 bg-white/20 backdrop-blur-sm text-[#1A1A1A] text-sm font-medium tracking-wide">
                   <Sparkles className="w-3.5 h-3.5 mr-2 inline-block" />
-                  Inteligência Artificial para Profissionais
+                  A assistente dos profissionais autônomos
                 </Badge>
               </div>
-              
-              <h1 className="text-5xl sm:text-6xl md:text-8xl font-primary font-normal leading-[0.95] tracking-tight text-foreground mb-6 md:mb-8">
-                Sua agenda,<br />
-                <span className="italic text-primary">automatizada</span><br />
-                com classe.
-              </h1>
-              
-              <p className="text-lg md:text-xl text-muted-foreground font-secondary leading-relaxed max-w-[520px] mb-8 md:mb-10 text-balance mx-auto lg:mx-0">
-                A Lisa atende seus clientes no WhatsApp e Instagram 24/7, garantindo que você nunca perca um agendamento.
-              </p>
-              
-              <div className="flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start">
-                <Button size="lg" className="rounded-full bg-primary hover:bg-primary-hover text-white px-10 h-14 md:h-16 text-lg font-medium shadow-lg hover:shadow-primary/25 transition-all hover:-translate-y-1 w-full sm:w-auto">
-                  Começar Grátis
-                </Button>
-                <Button variant="ghost" size="lg" className="rounded-full text-foreground hover:bg-muted px-8 h-14 md:h-16 text-lg font-medium group w-full sm:w-auto">
-                  Ver Demonstração <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                </Button>
-              </div>
 
-              <div className="mt-8 md:mt-12 flex items-center justify-center lg:justify-start gap-4 text-sm text-muted-foreground">
+              <h1 className="font-primary font-normal tracking-tight text-[#1A1A1A] mb-6 md:mb-8 max-w-4xl mx-auto">
+                <span className="block text-[32px] sm:text-[48px] md:text-[72px] leading-[1.05] mb-1">Enquanto você atende.</span>
+                <span className="block text-[32px] sm:text-[48px] md:text-[72px] leading-[1.05]"><MarcaTexto color="#0A0A0B"><span className="text-[#FFA364]">A Lisa responde, tira</span></MarcaTexto> <MarcaTexto color="#FFA364"><span className="text-[#0A0A0B]">dúvidas e fecha o</span></MarcaTexto> <MarcaTexto color="#0A0A0B"><span className="text-[#FFA364]">agendamento.</span></MarcaTexto></span>
+              </h1>
+
+              {/* Icons moved above CTA - Centered */}
+              <div className="mb-8 md:mb-10 flex items-center justify-center gap-4 text-sm text-[#4A4A4A]">
                 <div className="flex -space-x-3">
-                  {[1,2,3,4].map(i => (
-                    <div key={i} className="w-10 h-10 rounded-full border-2 border-background bg-gray-200 overflow-hidden">
-                      <img src={`https://i.pravatar.cc/100?img=${i+10}`} alt="User" />
+                  {[12, 47, 25, 68].map((imgId, i) => (
+                    <div key={i} className="w-10 h-10 rounded-full border-2 border-white bg-gray-200 overflow-hidden shadow-sm">
+                      <img src={`https://i.pravatar.cc/100?img=${imgId}`} alt="User" />
                     </div>
                   ))}
                 </div>
-                <p>Usado por <strong className="text-foreground">2,000+</strong> profissionais.</p>
+                <p>Usado por <strong className="text-[#1A1A1A]">2,000+</strong> profissionais.</p>
+              </div>
+
+              {/* CTA Button */}
+              <div className="flex justify-center">
+                <button className="inline-flex items-center gap-2 bg-foreground text-background text-[14px] font-semibold px-[30px] py-[18px] rounded-md hover:bg-secondary transition-all duration-200 shadow-[0_1px_2px_rgba(0,0,0,0.05)] hover:shadow-[0_4px_12px_rgba(0,0,0,0.1)]">
+                  Começar Agora -&gt;
+                </button>
               </div>
             </motion.div>
           </div>
 
-          {/* COLUMN 2 - Interactive Visual */}
-          <div className="relative flex flex-col items-center order-1 lg:order-2 scale-90 sm:scale-100">
+          {/* WORKFLOW - Horizontal Layout */}
+          <div className="relative flex flex-row items-center justify-center gap-4 lg:gap-8 scale-90 sm:scale-100 overflow-x-auto pb-4">
             
-            {/* Scattered Messages */}
-            <div className="w-full h-[240px] md:h-[280px] relative mb-2 flex justify-center">
-              {/* Dynamic Curved SVG Lines - Visible on desktop/tablet, simplified or hidden on smallest mobile if cluttered */}
-              <svg className="absolute inset-0 w-full h-full pointer-events-none z-0 overflow-visible hidden sm:block" viewBox="0 0 400 280" preserveAspectRatio="none">
-                <defs>
-                  <linearGradient id="lineGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stopColor="var(--primary)" stopOpacity="0.1" />
-                    <stop offset="100%" stopColor="var(--primary)" stopOpacity="0.6" />
-                  </linearGradient>
-                </defs>
-                
-                {/* Paths with animated stroke dasharray */}
-                <motion.path 
-                  d="M200,60 C200,120 200,180 200,280"
-                  fill="none"
-                  stroke="url(#lineGradient)"
-                  strokeWidth="2"
-                  strokeDasharray="5 5"
-                  initial={{ pathLength: 0, opacity: 0 }}
-                  animate={{ pathLength: 1, opacity: 1 }}
-                  transition={{ duration: 1.5, ease: "easeInOut" }}
-                />
-                <motion.path 
-                  d="M60,120 C100,120 180,180 200,280"
-                  fill="none"
-                  stroke="url(#lineGradient)"
-                  strokeWidth="2"
-                  strokeDasharray="5 5"
-                  initial={{ pathLength: 0, opacity: 0 }}
-                  animate={{ pathLength: 1, opacity: 1 }}
-                  transition={{ duration: 1.5, delay: 0.3, ease: "easeInOut" }}
-                />
-                <motion.path 
-                  d="M340,120 C300,120 220,180 200,280"
-                  fill="none"
-                  stroke="url(#lineGradient)"
-                  strokeWidth="2"
-                  strokeDasharray="5 5"
-                  initial={{ pathLength: 0, opacity: 0 }}
-                  animate={{ pathLength: 1, opacity: 1 }}
-                  transition={{ duration: 1.5, delay: 0.6, ease: "easeInOut" }}
-                />
-
-                {/* Flowing Dots */}
+            {/* BLOCK 1 - Scattered Messages (Horizontal) */}
+            <div className="flex-shrink-0 flex flex-col items-center gap-2">
+              <div className="w-[180px] sm:w-[220px] relative">
                 {[
-                  { path: "M200,60 C200,120 200,180 200,280", delay: 0, dur: 3 },
-                  { path: "M60,120 C100,120 180,180 200,280", delay: 1, dur: 3.5 },
-                  { path: "M340,120 C300,120 220,180 200,280", delay: 2, dur: 3.2 }
-                ].map((p, i) => (
-                  <circle key={i} r="4" fill="var(--primary)">
-                    <animateMotion 
-                      dur={`${p.dur}s`}
-                      repeatCount="indefinite"
-                      path={p.path}
-                      begin={`${p.delay}s`}
-                    />
-                  </circle>
+                  { 
+                    icon: <MessageCircle className="w-5 h-5 text-white fill-current" />,
+                    bgIcon: "bg-[#25D366]",
+                    text: "Quero agendar...", 
+                    time: "Agora",
+                    status: true,
+                    delay: 0,
+                    connectorLabel: "Recebendo..."
+                  },
+                  { 
+                    icon: <Instagram className="w-5 h-5 text-white" />,
+                    bgIcon: "bg-gradient-to-tr from-[#f09433] to-[#bc1888]",
+                    text: "Valor da unha? 💅", 
+                    time: "2min",
+                    status: false,
+                    delay: 0.2,
+                    connectorLabel: "Aguardando"
+                  },
+                  { 
+                    icon: <MessageCircle className="w-5 h-5 text-white fill-current" />,
+                    bgIcon: "bg-[#0084FF]",
+                    text: "Tem horário livre?", 
+                    time: "5min",
+                    status: false,
+                    delay: 0.4,
+                    connectorLabel: "Processando"
+                  },
+                ].map((msg, i) => (
+                  <div key={i} className="mb-2 last:mb-0">
+                    <motion.div
+                      initial={{ opacity: 0, x: -20, scale: 0.9 }}
+                      animate={{ opacity: 1, x: 0, scale: 1 }}
+                      transition={{ delay: 0.2 + msg.delay, type: "spring" }}
+                      whileHover={{ scale: 1.05, y: -5 }}
+                      className="w-full flex items-center gap-2 sm:gap-3 p-3 sm:p-4 bg-[#111111] rounded-2xl border border-white/10 shadow-2xl relative overflow-hidden group cursor-pointer"
+                    >
+                      <div className="absolute inset-0 bg-white/5 opacity-0 group-hover:opacity-100 transition-opacity" />
+                      <div className={`w-8 h-8 sm:w-10 sm:h-10 rounded-full ${msg.bgIcon} flex items-center justify-center shadow-lg flex-shrink-0`}>
+                        {msg.icon}
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <p className="text-white text-xs sm:text-sm font-medium truncate">{msg.text}</p>
+                        <p className="text-white/40 text-[9px] sm:text-[10px] mt-0.5">{msg.time}</p>
+                      </div>
+                      {msg.status && <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse shadow-[0_0_10px_rgba(34,197,94,0.5)] flex-shrink-0" />}
+                    </motion.div>
+                    
+                    <motion.div
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{ delay: 1 + msg.delay }}
+                      className="mt-2 bg-white/80 backdrop-blur text-[9px] sm:text-[10px] font-bold px-2 py-0.5 rounded border border-gray-200 uppercase tracking-widest text-gray-500 text-center"
+                    >
+                      {msg.connectorLabel}
+                    </motion.div>
+                  </div>
                 ))}
-              </svg>
-
-              {[
-                { 
-                  icon: <MessageCircle className="w-5 h-5 text-white fill-current" />,
-                  bgIcon: "bg-[#25D366]",
-                  text: "Quero agendar...", 
-                  time: "Agora",
-                  status: true,
-                  pos: "left-[50%] -translate-x-1/2 top-0",
-                  delay: 0,
-                  connectorLabel: "Recebendo..."
-                },
-                { 
-                  icon: <Instagram className="w-5 h-5 text-white" />,
-                  bgIcon: "bg-gradient-to-tr from-[#f09433] to-[#bc1888]",
-                  text: "Valor da unha? 💅", 
-                  time: "2min",
-                  status: false,
-                  pos: "left-0 sm:left-0 top-[80px]",
-                  mobilePos: "left-[5%] top-[80px]",
-                  delay: 0.2,
-                  connectorLabel: "Aguardando"
-                },
-                { 
-                  icon: <MessageCircle className="w-5 h-5 text-white fill-current" />,
-                  bgIcon: "bg-[#0084FF]",
-                  text: "Tem horário livre?", 
-                  time: "5min",
-                  status: false,
-                  pos: "right-0 sm:right-0 top-[80px]",
-                  mobilePos: "right-[5%] top-[80px]",
-                  delay: 0.4,
-                  connectorLabel: "Processando"
-                },
-              ].map((msg, i) => (
-                <div key={i} className={`absolute ${i === 0 ? msg.pos : i === 1 ? 'left-[-10px] sm:left-0 top-[80px]' : 'right-[-10px] sm:right-0 top-[80px]'} z-20 flex flex-col items-center w-[180px] sm:w-[220px]`}>
-                  <motion.div
-                    initial={{ opacity: 0, y: 20, scale: 0.9 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    transition={{ delay: 0.2 + msg.delay, type: "spring" }}
-                    whileHover={{ scale: 1.05, y: -5 }}
-                    className="w-full flex items-center gap-2 sm:gap-3 p-3 sm:p-4 bg-[#111111] rounded-2xl border border-white/10 shadow-2xl relative overflow-hidden group cursor-pointer"
-                  >
-                    <div className="absolute inset-0 bg-white/5 opacity-0 group-hover:opacity-100 transition-opacity" />
-                    <div className={`w-8 h-8 sm:w-10 sm:h-10 rounded-full ${msg.bgIcon} flex items-center justify-center shadow-lg flex-shrink-0`}>
-                      {msg.icon}
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <p className="text-white text-xs sm:text-sm font-medium truncate">{msg.text}</p>
-                      <p className="text-white/40 text-[9px] sm:text-[10px] mt-0.5">{msg.time}</p>
-                    </div>
-                    {msg.status && <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse shadow-[0_0_10px_rgba(34,197,94,0.5)] flex-shrink-0" />}
-                  </motion.div>
-                  
-                  <motion.div
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: 1 + msg.delay }}
-                    className="mt-2 bg-white/80 backdrop-blur text-[9px] sm:text-[10px] font-bold px-2 py-0.5 rounded border border-gray-200 uppercase tracking-widest text-gray-500"
-                  >
-                    {msg.connectorLabel}
-                  </motion.div>
-                </div>
-              ))}
+              </div>
             </div>
+
+            {/* Horizontal Arrow/Connector */}
+            <AnimatePresence>
+              {showBlock2 && (
+                <motion.div 
+                  initial={{ width: 0, opacity: 0 }}
+                  animate={{ width: 'auto', opacity: 1 }}
+                  transition={{ delay: 0.5 }}
+                  className="flex-shrink-0"
+                >
+                  <div className="w-12 sm:w-16 h-[2px] bg-gradient-to-r from-primary/50 to-transparent relative overflow-hidden">
+                    <motion.div 
+                      className="h-full w-1/2 bg-primary absolute left-0"
+                      animate={{ left: ['-100%', '100%'] }}
+                      transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
+                    />
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
 
             {/* BLOCK 2 - Lisa Hub (Central Intelligence) */}
             <AnimatePresence>
@@ -333,7 +434,7 @@ const Hero = () => {
                   initial={{ scale: 0.5, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
                   transition={{ type: "spring", bounce: 0.5 }}
-                  className="relative z-30 mb-8"
+                  className="relative z-30 flex-shrink-0"
                 >
                   <div className="relative">
                     <div className="absolute inset-0 bg-primary/30 blur-[60px] animate-pulse" />
@@ -348,26 +449,34 @@ const Hero = () => {
               )}
             </AnimatePresence>
 
+            {/* Horizontal Arrow/Connector */}
             <AnimatePresence>
               {showBlock2 && (
-                 <div className="h-12 sm:h-16 w-[2px] bg-gradient-to-b from-primary/50 to-transparent relative overflow-hidden mb-2">
+                <motion.div 
+                  initial={{ width: 0, opacity: 0 }}
+                  animate={{ width: 'auto', opacity: 1 }}
+                  transition={{ delay: 0.5 }}
+                  className="flex-shrink-0"
+                >
+                  <div className="w-12 sm:w-16 h-[2px] bg-gradient-to-r from-primary/50 to-transparent relative overflow-hidden">
                     <motion.div 
-                      className="w-full h-1/2 bg-primary absolute top-0"
-                      animate={{ top: ['-100%', '100%'] }}
+                      className="h-full w-1/2 bg-primary absolute left-0"
+                      animate={{ left: ['-100%', '100%'] }}
                       transition={{ duration: 1, repeat: Infinity, ease: 'linear' }}
                     />
-                 </div>
+                  </div>
+                </motion.div>
               )}
             </AnimatePresence>
 
-            {/* BLOCK 3 - Chat & Agenda (Combined into a sleek Stack) */}
+            {/* BLOCK 3 - Chat & Agenda */}
             <AnimatePresence>
               {showBlock3 && (
                 <motion.div 
-                  initial={{ opacity: 0, y: 40 }}
-                  animate={{ opacity: 1, y: 0 }}
+                  initial={{ opacity: 0, x: 40 }}
+                  animate={{ opacity: 1, x: 0 }}
                   transition={{ type: "spring", damping: 20 }}
-                  className="w-full max-w-[380px] bg-white rounded-3xl p-1 shadow-2xl border border-gray-100 relative z-20"
+                  className="w-full max-w-[380px] bg-white rounded-3xl p-1 shadow-2xl border border-gray-100 relative z-20 flex-shrink-0"
                 >
                   <div className="bg-muted/50 rounded-[20px] p-4 sm:p-6 space-y-4 sm:space-y-6">
                     {/* Chat Header */}
@@ -435,6 +544,128 @@ const Hero = () => {
           </div>
         </div>
       </div>
+      </div>
+    </section>
+  );
+};
+
+// --- Target Audience Carousel Section ---
+const TargetAudienceCarousel = () => {
+  const professions = [
+    {
+      name: "Manicure / Nail Designer",
+      icon: Sparkles,
+      color: "#FF6B9D",
+      description: "Design de unhas, nail art, alongamentos"
+    },
+    {
+      name: "Designer de Sobrancelhas",
+      icon: Star,
+      color: "#4ECDC4",
+      description: "Design, micropigmentação, henna"
+    },
+    {
+      name: "Lash Designer",
+      icon: Sparkles,
+      color: "#DDA0DD",
+      description: "Extensão de cílios, lifting, volume"
+    },
+    {
+      name: "Esteticista",
+      icon: Shield,
+      color: "#96CEB4",
+      description: "Limpeza de pele, massagens, tratamentos faciais e corporais"
+    },
+  ];
+
+  return (
+    <section className="py-20 md:py-28 bg-white overflow-hidden">
+      <div className="container mx-auto px-6 max-w-[1200px] mb-12">
+        <motion.h2
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="text-4xl sm:text-5xl md:text-6xl font-primary font-medium text-center text-foreground"
+        >
+          <MarcaTexto color="#0A0A0B"><span className="text-[#FFA364]">Se você é</span></MarcaTexto>
+        </motion.h2>
+      </div>
+
+      {/* Carousel Container */}
+      <div className="relative w-full">
+        {/* Left fade mask */}
+        <div className="absolute left-0 top-0 bottom-0 w-20 md:w-32 bg-gradient-to-r from-white to-transparent z-10 pointer-events-none" />
+        {/* Right fade mask */}
+        <div className="absolute right-0 top-0 bottom-0 w-20 md:w-32 bg-gradient-to-l from-white to-transparent z-10 pointer-events-none" />
+
+        {/* Scrolling Track */}
+        <div className="flex gap-6 animate-carousel-scroll w-fit py-8">
+          {/* Duplicate array for seamless loop */}
+          {[...professions, ...professions].map((profession, index) => (
+            <motion.div
+              key={index}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: (index % professions.length) * 0.1 }}
+              className="flex-shrink-0 w-[260px] sm:w-[280px] h-[340px] sm:h-[360px] rounded-2xl overflow-hidden bg-white shadow-[0_4px_20px_rgba(0,0,0,0.08)] hover:shadow-[0_8px_30px_rgba(0,0,0,0.12)] transition-shadow duration-300"
+            >
+              {/* Card Header */}
+              <div
+                className="h-[35%] p-5 flex justify-between items-start"
+                style={{ backgroundColor: profession.color }}
+              >
+                <span className="text-xl font-primary font-semibold text-[#1A1A1A]">
+                  {profession.name}
+                </span>
+                <profession.icon className="w-6 h-6 text-[#1A1A1A]" />
+              </div>
+
+              {/* Card Content */}
+              <div className="h-[65%] p-5 bg-white flex flex-col justify-between">
+                <div className="space-y-4">
+                  <p className="text-muted-foreground text-sm leading-relaxed">
+                    {profession.description}
+                  </p>
+
+                  {/* Mock UI Preview */}
+                  <div className="bg-muted/50 rounded-xl p-4 space-y-3">
+                    <div className="flex items-center gap-3">
+                      <div className="w-8 h-8 rounded-full bg-muted" />
+                      <div className="space-y-1.5 flex-1">
+                        <div className="h-2.5 bg-muted rounded-full w-3/4" />
+                        <div className="h-2 bg-muted rounded-full w-1/2" />
+                      </div>
+                    </div>
+                    <div className="flex gap-2">
+                      <div className="h-8 bg-muted rounded-lg flex-1" />
+                      <div className="h-8 bg-muted rounded-lg flex-1" />
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                  <Calendar className="w-3.5 h-3.5" />
+                  <span>Agendamento automático</span>
+                </div>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+
+      {/* Bottom Text */}
+      <div className="container mx-auto px-6 max-w-[1200px] mt-12">
+        <motion.h3
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.3 }}
+          className="text-3xl sm:text-4xl md:text-5xl font-primary font-medium text-center text-secondary"
+        >
+          A lisa é para você
+        </motion.h3>
+      </div>
     </section>
   );
 };
@@ -445,63 +676,176 @@ const Features = () => {
     <section id="features" className="py-20 md:py-32 bg-muted/30">
       <div className="container mx-auto px-6 max-w-[1200px]">
         <div className="mb-12 md:mb-20">
-          <h2 className="text-4xl sm:text-5xl md:text-6xl font-primary font-medium mb-6">
-            Tudo que você precisa.<br/>
-            <span className="text-muted-foreground italic">Nada que você não precise.</span>
+          <h2 className="text-4xl sm:text-5xl md:text-6xl font-primary font-medium mb-6 text-center">
+            Tudo resolvido. <span className="text-secondary">Todo mundo agendado.</span><br />
+            Você mais livre
           </h2>
         </div>
         
-        <div className="grid grid-cols-1 md:grid-cols-3 md:grid-rows-2 gap-6 h-auto md:h-[600px]">
+        <div className="grid grid-cols-1 md:grid-cols-2 md:grid-rows-2 gap-6 h-auto md:h-[600px]">
           
-          {/* Bento Item 1: Large Feature */}
+          {/* Bento Item 1: Large Feature - Respostas Instantâneas */}
           <Card className="md:col-span-2 md:row-span-2 border-none shadow-none bg-white overflow-hidden relative group min-h-[400px]">
             <CardContent className="p-6 md:p-10 h-full flex flex-col justify-between relative z-10">
-              <div className="space-y-4 max-w-md">
-                <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary mb-4">
-                  <Zap className="w-6 h-6" />
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 h-full">
+                {/* Left Side - Respostas Instantâneas */}
+                <div className="space-y-4">
+                  <div className="flex items-center gap-4 mb-4">
+                    <div className="w-12 h-12 rounded-xl flex items-center justify-center text-primary" style={{ backgroundColor: '#FFA364' }}>
+                      <Zap className="w-6 h-6" />
+                    </div>
+                    <h3 className="text-2xl md:text-3xl font-primary font-bold">Respostas Instantâneas</h3>
+                  </div>
+                  <p className="text-base md:text-lg text-muted-foreground leading-relaxed font-semibold">
+                    Não deixe seu cliente esperando.
+                  </p>
+                  
+                  {/* Interactive Map Visual - Based on JSON Design */}
+                  <div className="relative w-full h-[200px] md:h-[250px] bg-secondary/10 rounded-2xl overflow-hidden mt-4">
+                {/* Grid Overlay SVG */}
+                <svg className="absolute inset-0 w-full h-full opacity-50 pointer-events-none" viewBox="0 0 400 500">
+                  <defs>
+                    <pattern id="grid-map" width="40" height="40" patternUnits="userSpaceOnUse">
+                      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.6)" strokeWidth="1"/>
+                    </pattern>
+                  </defs>
+                  <rect width="100%" height="100%" fill="url(#grid-map)" />
+                  {/* Curved meridian lines */}
+                  <path d="M 80 0 Q 100 125 80 250 Q 100 375 80 500" fill="none" stroke="rgba(255,255,255,0.6)" strokeWidth="1"/>
+                  <path d="M 160 0 Q 180 125 160 250 Q 180 375 160 500" fill="none" stroke="rgba(255,255,255,0.6)" strokeWidth="1"/>
+                  <path d="M 240 0 Q 260 125 240 250 Q 260 375 240 500" fill="none" stroke="rgba(255,255,255,0.6)" strokeWidth="1"/>
+                  <path d="M 320 0 Q 340 125 320 250 Q 340 375 320 500" fill="none" stroke="rgba(255,255,255,0.6)" strokeWidth="1"/>
+                  {/* Latitude lines */}
+                  <line x1="0" y1="125" x2="400" y2="125" stroke="rgba(255,255,255,0.6)" strokeWidth="1"/>
+                  <line x1="0" y1="250" x2="400" y2="250" stroke="rgba(255,255,255,0.6)" strokeWidth="1"/>
+                  <line x1="0" y1="375" x2="400" y2="375" stroke="rgba(255,255,255,0.6)" strokeWidth="1"/>
+                </svg>
+                
+                {/* Floating Avatars */}
+                {[
+                  { id: 1, top: "35%", left: "25%", ringColor: "#F97316", imgId: 12 },
+                  { id: 2, top: "55%", left: "60%", ringColor: "#22C55E", imgId: 47 },
+                  { id: 3, bottom: "25%", left: "15%", ringColor: "#F97316", imgId: 25 },
+                  { id: 4, bottom: "10%", left: "50%", ringColor: "#A855F7", imgId: 68 }
+                ].map((avatar, i) => (
+                  <motion.div
+                    key={avatar.id}
+                    className="absolute w-12 h-12 rounded-full border-[3px] shadow-lg bg-white overflow-hidden"
+                    style={{
+                      top: avatar.top || 'auto',
+                      bottom: avatar.bottom || 'auto',
+                      left: avatar.left,
+                      borderColor: avatar.ringColor,
+                      animationDelay: `${i * 0.3}s`
+                    }}
+                    animate={{ y: [0, -4, 0] }}
+                    transition={{ duration: 3, repeat: Infinity, ease: "easeInOut", delay: i * 0.3 }}
+                  >
+                    <img src={`https://i.pravatar.cc/100?img=${avatar.imgId}`} alt="User" className="w-full h-full object-cover" />
+                  </motion.div>
+                ))}
+                
+                {/* Floating Info Cards */}
+                <motion.div
+                  className="absolute bg-white rounded-xl p-3 shadow-lg border border-black/5"
+                  style={{ top: "20%", right: "10%", minWidth: "160px" }}
+                  animate={{ y: [0, -4, 0] }}
+                  transition={{ duration: 3, repeat: Infinity, ease: "easeInOut", delay: 0.2 }}
+                >
+                  <div className="inline-block text-xs font-semibold px-2 py-1 rounded-md bg-secondary/20 text-secondary mb-2">
+                    Agendamento confirmado
+                  </div>
+                  <div className="space-y-1">
+                    <p className="text-xs text-gray-400">Cliente</p>
+                    <p className="text-sm font-semibold text-gray-900">Mariana S.</p>
+                    <div className="flex justify-between items-center pt-2 border-t border-gray-100 mt-2">
+                      <span className="text-xs text-gray-500">Total</span>
+                      <span className="text-base font-bold text-orange-500">R$ 150</span>
+                    </div>
+                  </div>
+                </motion.div>
+                  </div>
                 </div>
-                <h3 className="text-2xl md:text-3xl font-primary font-bold">Respostas Instantâneas</h3>
-                <p className="text-base md:text-lg text-muted-foreground leading-relaxed">
-                  Não deixe seu cliente esperando. A Lisa responde em segundos, tira dúvidas e fecha o agendamento enquanto você trabalha.
-                </p>
-              </div>
-              
-              {/* Abstract UI Mockup */}
-              <div className="absolute right-[-40px] md:right-[-20px] bottom-[-40px] md:bottom-[-20px] w-[80%] md:w-[60%] h-[70%] bg-muted rounded-tl-3xl border-t border-l border-gray-100 shadow-2xl p-6 transition-transform group-hover:translate-x-2 group-hover:translate-y-2">
-                <div className="space-y-3">
-                  <div className="flex gap-2">
-                    <div className="w-8 h-8 rounded-full bg-gray-200" />
-                    <div className="flex-1 h-8 rounded-lg bg-white shadow-sm" />
+                
+                {/* Right Side - Controle Total */}
+                <div className="space-y-4">
+                  <div className="flex items-center gap-4 mb-4">
+                    <div className="w-12 h-12 rounded-xl flex items-center justify-center text-primary" style={{ backgroundColor: '#FFA364' }}>
+                      <Shield className="w-6 h-6" />
+                    </div>
+                    <h3 className="text-xl md:text-2xl font-primary font-bold">Controle Total</h3>
                   </div>
-                  <div className="flex gap-2">
-                     <div className="flex-1 h-16 rounded-lg bg-primary/5 border border-primary/10 ml-10" />
+                  <p className="text-base text-muted-foreground leading-relaxed font-semibold">
+                    Sua agenda organizada e em suas mãos, com UM PEDIDO.
+                  </p>
+                  
+                  {/* Interactive Map Visual - Same as Card 1 but smaller */}
+                  <div className="relative w-full h-[200px] md:h-[250px] bg-secondary/10 rounded-2xl overflow-hidden mt-4">
+                {/* Grid Overlay SVG */}
+                <svg className="absolute inset-0 w-full h-full opacity-50 pointer-events-none" viewBox="0 0 400 500">
+                  <defs>
+                    <pattern id="grid-map-2" width="40" height="40" patternUnits="userSpaceOnUse">
+                      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.6)" strokeWidth="1"/>
+                    </pattern>
+                  </defs>
+                  <rect width="100%" height="100%" fill="url(#grid-map-2)" />
+                  {/* Curved meridian lines */}
+                  <path d="M 80 0 Q 100 125 80 250 Q 100 375 80 500" fill="none" stroke="rgba(255,255,255,0.6)" strokeWidth="1"/>
+                  <path d="M 160 0 Q 180 125 160 250 Q 180 375 160 500" fill="none" stroke="rgba(255,255,255,0.6)" strokeWidth="1"/>
+                  <path d="M 240 0 Q 260 125 240 250 Q 260 375 240 500" fill="none" stroke="rgba(255,255,255,0.6)" strokeWidth="1"/>
+                  <path d="M 320 0 Q 340 125 320 250 Q 340 375 320 500" fill="none" stroke="rgba(255,255,255,0.6)" strokeWidth="1"/>
+                  {/* Latitude lines */}
+                  <line x1="0" y1="125" x2="400" y2="125" stroke="rgba(255,255,255,0.6)" strokeWidth="1"/>
+                  <line x1="0" y1="250" x2="400" y2="250" stroke="rgba(255,255,255,0.6)" strokeWidth="1"/>
+                  <line x1="0" y1="375" x2="400" y2="375" stroke="rgba(255,255,255,0.6)" strokeWidth="1"/>
+                </svg>
+                
+                {/* Floating Avatars */}
+                {[
+                  { id: 1, top: "35%", left: "25%", ringColor: "#F97316", imgId: 12 },
+                  { id: 2, top: "55%", left: "60%", ringColor: "#22C55E", imgId: 47 },
+                  { id: 3, bottom: "25%", left: "15%", ringColor: "#F97316", imgId: 25 },
+                  { id: 4, bottom: "10%", left: "50%", ringColor: "#A855F7", imgId: 68 }
+                ].map((avatar, i) => (
+                  <motion.div
+                    key={avatar.id}
+                    className="absolute w-10 h-10 rounded-full border-[3px] shadow-lg bg-white overflow-hidden"
+                    style={{
+                      top: avatar.top || 'auto',
+                      bottom: avatar.bottom || 'auto',
+                      left: avatar.left,
+                      borderColor: avatar.ringColor,
+                      animationDelay: `${i * 0.3}s`
+                    }}
+                    animate={{ y: [0, -4, 0] }}
+                    transition={{ duration: 3, repeat: Infinity, ease: "easeInOut", delay: i * 0.3 }}
+                  >
+                    <img src={`https://i.pravatar.cc/100?img=${avatar.imgId}`} alt="User" className="w-full h-full object-cover" />
+                  </motion.div>
+                ))}
+                
+                {/* Floating Info Cards */}
+                <motion.div
+                  className="absolute bg-white rounded-xl p-3 shadow-lg border border-black/5"
+                  style={{ top: "20%", right: "10%", minWidth: "140px" }}
+                  animate={{ y: [0, -4, 0] }}
+                  transition={{ duration: 3, repeat: Infinity, ease: "easeInOut", delay: 0.2 }}
+                >
+                  <div className="inline-block text-xs font-semibold px-2 py-1 rounded-md bg-secondary/20 text-secondary mb-2">
+                    Confirmado
                   </div>
-                  <div className="flex gap-2">
-                    <div className="w-8 h-8 rounded-full bg-primary/20" />
-                    <div className="flex-1 h-8 rounded-lg bg-primary text-white flex items-center px-3 text-xs font-medium">Agendado com sucesso!</div>
+                  <div className="space-y-1">
+                    <p className="text-xs text-gray-400">Cliente</p>
+                    <p className="text-sm font-semibold text-gray-900">Mariana S.</p>
+                    <div className="flex justify-between items-center pt-2 border-t border-gray-100 mt-2">
+                      <span className="text-xs text-gray-500">Total</span>
+                      <span className="text-base font-bold text-orange-500">R$ 150</span>
+                    </div>
+                  </div>
+                </motion.div>
                   </div>
                 </div>
               </div>
-            </CardContent>
-          </Card>
-
-          {/* Bento Item 2: Secondary Feature */}
-          <Card className="bg-[#111] text-white border-none shadow-none md:col-span-1 md:row-span-1 overflow-hidden relative min-h-[250px]">
-            <CardContent className="p-8 relative z-10">
-              <Shield className="w-8 h-8 text-secondary mb-4" />
-              <h3 className="text-xl font-bold font-primary mb-2">Dados Seguros</h3>
-              <p className="text-white/60 text-sm">Criptografia de ponta a ponta para proteger você e seus clientes.</p>
-            </CardContent>
-            <div className="absolute top-0 right-0 w-32 h-32 bg-secondary/20 rounded-full blur-[40px]" />
-          </Card>
-
-          {/* Bento Item 3: Secondary Feature */}
-          <Card className="bg-secondary text-white border-none shadow-none md:col-span-1 md:row-span-1 relative overflow-hidden group min-h-[250px]">
-            <CardContent className="p-8">
-              <Globe className="w-8 h-8 text-white mb-4" />
-              <h3 className="text-xl font-bold font-primary mb-2">Omnichannel</h3>
-              <p className="text-white/80 text-sm">WhatsApp, Instagram e Facebook. Uma única central de controle.</p>
-              <ArrowRight className="absolute bottom-8 right-8 w-6 h-6 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
             </CardContent>
           </Card>
         </div>
@@ -513,7 +857,9 @@ const Features = () => {
 // --- How It Works Section (New) ---
 const HowItWorks = () => {
   return (
-    <section id="how-it-works" className="py-24 bg-gradient-to-b from-white to-[#EBF3FF] overflow-hidden">
+    <section id="how-it-works" className="py-24 overflow-hidden" style={{
+      background: 'linear-gradient(180deg, #FFA364 0%, #FFB87D 30%, #FFD4AC 60%, #FFF0E5 85%, #FFFFFF 100%)'
+    }}>
       <div className="container mx-auto px-6 max-w-[600px] text-center">
         <h2 className="text-4xl md:text-5xl font-primary mb-12 text-foreground leading-tight">
           Quão fácil é para usar
@@ -523,8 +869,9 @@ const HowItWorks = () => {
           <div className="space-y-3">
              {[
                { num: 1, text: "Cadastre-se" },
-               { num: 2, text: "Selecione seus serviços e valores" },
-               { num: 3, text: "Deixe a Lisa trabalhar por você" },
+               { num: 2, text: "Conecte seu Whatsapp, Instagram, entre outros" },
+               { num: 3, text: "Selecione sua área de atuação" },
+               { num: 4, text: "Deixe a Lisa trabalhar por você" },
              ].map((item, i) => (
                 <motion.div 
                   key={i}
@@ -558,8 +905,13 @@ const HowItWorks = () => {
 // --- Plans Section (New) ---
 const Plans = () => {
   return (
-    <section id="pricing" className="bg-[#111111] text-white py-32 rounded-t-[3rem] -mt-12 relative z-10">
-      <div className="container mx-auto px-6 max-w-[800px] text-center">
+    <section id="pricing" className="relative bg-white px-2 sm:px-3 md:px-4 py-2 sm:py-3 md:py-4 -mt-12 z-10">
+      <div className="relative pt-[120px] pb-20 lg:pt-[140px] lg:pb-[80px] rounded-[14px] sm:rounded-[18px] md:rounded-[22px] shadow-[0_25px_70px_rgba(0,0,0,0.18),0_10px_30px_rgba(0,0,0,0.12)] overflow-hidden" style={{
+        background: 'linear-gradient(180deg, #FFA364 0%, #FFB87D 30%, #FFD4AC 60%, #FFF0E5 85%, #FFFFFF 100%)'
+      }}>
+          {/* Overlay preto */}
+          <div className="absolute inset-0 bg-[#111111] opacity-95"></div>
+          <div className="relative z-10 text-white py-16 px-8 text-center">
          <motion.div
            initial={{ opacity: 0, y: 30 }}
            whileInView={{ opacity: 1, y: 0 }}
@@ -581,9 +933,10 @@ const Plans = () => {
               Cadastrar
             </Button>
             
-            <p className="text-gray-500 text-sm mt-8">*Cancele quando quiser</p>
+            <p className="text-gray-400 text-sm mt-8">*Cancele quando quiser</p>
          </motion.div>
-      </div>
+          </div>
+        </div>
     </section>
   );
 };
@@ -592,43 +945,50 @@ const Plans = () => {
 // --- Testimonials Section (Masonry-ish) ---
 const Testimonials = () => {
   return (
-    <section id="testimonials" className="py-20 md:py-32 bg-background">
+    <section id="testimonials" className="py-20 md:py-32 bg-muted/30">
       <div className="container mx-auto px-6 max-w-[1200px]">
         <h2 className="text-4xl md:text-5xl font-primary text-center mb-12 md:mb-16">
-          Quem usa, <span className="italic text-primary">não larga.</span>
+          Quem usa, <MarcaTexto color="#FFA364"><span className="text-[#0A0A0B] not-italic">não larga.</span></MarcaTexto>
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {[
             {
-              quote: "Eu passava 2 horas por dia respondendo mensagens. Agora a Lisa faz tudo.",
-              author: "Dra. Ana Paula",
-              role: "Dermatologista",
-              bg: "bg-muted"
-            },
-            {
-              quote: "Meus clientes amam a rapidez. A agenda nunca esteve tão cheia.",
-              author: "Carlos M.",
-              role: "Barbearia Vintage",
-              bg: "bg-[#111] text-white"
-            },
-            {
-              quote: "Simplesmente funciona. Configurei em 10 minutos e pronto.",
+              quote: "Simplesmente funciona.",
               author: "Marina S.",
               role: "Esteticista",
-              bg: "bg-primary/10"
+              img: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=100&h=100&fit=crop&crop=face",
+              bg: "bg-[#0A0A0B]",
+              style: { background: 'linear-gradient(180deg, #0A0A0B 0%, #1C1C1C 30%, #3A3A3A 60%, #5A5A5A 85%, #8A8A8A 100%)' }
+            },
+            {
+              quote: "Eu passava 2 horas por dia respondendo mensagens. Agora a Lisa faz tudo.",
+              author: "Julia M.",
+              role: "Nail Designer",
+              img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop&crop=face",
+              bg: "",
+              style: { background: 'linear-gradient(180deg, #FFA364 0%, #FFB87D 30%, #FFD4AC 60%, #FFF0E5 85%, #FFFFFF 100%)' },
+              textDark: true
+            },
+            {
+              quote: "Configurei em 10 minutos e nunca mais precisei responder ninguém.",
+              author: "Ana Paula",
+              role: "Lash Designer",
+              img: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&h=100&fit=crop&crop=face",
+              bg: "bg-[#0A0A0B]",
+              style: { background: 'linear-gradient(180deg, #0A0A0B 0%, #1C1C1C 30%, #3A3A3A 60%, #5A5A5A 85%, #8A8A8A 100%)' }
             }
           ].map((t, i) => (
-            <div key={i} className={`p-8 rounded-[2rem] ${t.bg} flex flex-col justify-between min-h-[240px] hover:-translate-y-2 transition-transform duration-300`}>
+            <div key={i} className={`p-8 rounded-[2rem] ${t.bg} flex flex-col justify-between min-h-[240px] hover:-translate-y-2 transition-transform duration-300`} style={t.style}>
               <div className="mb-6">
-                {[1,2,3,4,5].map(s => <Star key={s} className="w-4 h-4 inline-block mr-1 fill-current opacity-60" />)}
+                {[1,2,3,4,5].map(s => <Star key={s} className="w-4 h-4 inline-block mr-1 fill-yellow-400 text-yellow-400" />)}
               </div>
-              <p className="text-lg md:text-xl font-medium leading-relaxed font-primary mb-6">"{t.quote}"</p>
+              <p className={`text-lg md:text-xl font-medium leading-relaxed font-primary mb-6 ${t.textDark ? 'text-[#0A0A0B]' : 'text-white'}`}>"{t.quote}"</p>
               <div className="flex items-center gap-3">
-                <div className="w-10 h-10 rounded-full bg-current opacity-20" />
+                <img src={t.img} alt={t.author} className="w-10 h-10 rounded-full object-cover" />
                 <div>
-                  <p className="font-bold text-sm">{t.author}</p>
-                  <p className="text-xs opacity-60">{t.role}</p>
+                  <p className={`font-bold text-sm ${t.textDark ? 'text-[#0A0A0B]' : 'text-white'}`}>{t.author}</p>
+                  <p className={`text-xs ${t.textDark ? 'text-[#0A0A0B]/70' : 'text-white/70'}`}>{t.role}</p>
                 </div>
               </div>
             </div>
@@ -689,10 +1049,11 @@ export default function Home() {
     <div className="min-h-screen bg-background text-foreground font-secondary selection:bg-primary/20 overflow-x-hidden">
       <Navbar />
       <Hero />
-      <Features />
+      <TargetAudienceCarousel />
+      {/* <Features /> */}
+      <Testimonials />
       <HowItWorks />
       <Plans />
-      <Testimonials />
       <Footer />
     </div>
   );

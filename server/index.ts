@@ -90,14 +90,40 @@ app.use((req, res, next) => {
   // this serves both the API and the client.
   // It is the only port that is not firewalled.
   const port = parseInt(process.env.PORT || "5000", 10);
-  httpServer.listen(
-    {
-      port,
-      host: "0.0.0.0",
-      reusePort: true,
-    },
-    () => {
-      log(`serving on port ${port}`);
-    },
-  );
+  const listenOptions: { port: number; host: string; reusePort?: boolean } = {
+    port,
+    host: "0.0.0.0",
+  };
+  // Avoid reusePort on platforms that don't support it (e.g., Windows)
+  if (process.platform !== "win32") {
+    listenOptions.reusePort = true;
+  }
+
+  httpServer.listen(listenOptions, async () => {
+    log(`serving on port ${port}`);
+    
+    // Display network access URLs
+    const os = await import("os");
+    const networkInterfaces = os.networkInterfaces();
+    const addresses: string[] = [];
+    
+    Object.keys(networkInterfaces).forEach((interfaceName) => {
+      const interfaces = networkInterfaces[interfaceName];
+      if (interfaces) {
+        interfaces.forEach((iface) => {
+          if (iface.family === "IPv4" && !iface.internal) {
+            addresses.push(iface.address);
+          }
+        });
+      }
+    });
+    
+    if (addresses.length > 0) {
+      log("Access the app from other devices on your network:");
+      addresses.forEach((addr) => {
+        log(`  → http://${addr}:${port}`);
+      });
+    }
+    log(`  → http://localhost:${port}`);
+  });
 })();
