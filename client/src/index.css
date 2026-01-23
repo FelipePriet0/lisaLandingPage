@@ -252,9 +252,5 @@
 }
 
 .animate-carousel-scroll {
-  animation: carousel-scroll 40s linear infinite;
-}
-
-.animate-carousel-scroll:hover {
-  animation-play-state: paused;
+  animation: carousel-scroll 30s linear infinite;
 }
