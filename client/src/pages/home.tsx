@@ -25,20 +25,33 @@ import {
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
-// --- MarcaTexto (Highlighter) Component ---
+// --- MarcaTexto (Double Highlight) Component ---
+// Two highlighter strokes - one on top, one on bottom
+// Like someone passed a highlighter twice over the text
 interface MarcaTextoProps {
   children: React.ReactNode;
   color?: string;
   className?: string;
 }
 
-const MarcaTexto = ({ children, color = "#F5B8B8", className = "" }: MarcaTextoProps) => (
+const MarcaTexto = ({
+  children,
+  color = "#B8DCF0",
+  className = ""
+}: MarcaTextoProps) => (
   <span className={`relative inline-block ${className}`}>
+    {/* Top stroke */}
     <span
-      className="absolute inset-y-0 -left-[2px] -right-[2px] -skew-x-1"
+      className="absolute left-[-6px] right-[-6px] h-[40%] top-0 rounded-sm"
       style={{ backgroundColor: color }}
     />
-    <span className="relative z-10">{children}</span>
+    {/* Bottom stroke */}
+    <span
+      className="absolute left-[-6px] right-[-6px] h-[40%] bottom-0 rounded-sm"
+      style={{ backgroundColor: color }}
+    />
+    {/* Text */}
+    <span className="relative z-10 font-bold">{children}</span>
   </span>
 );
 
@@ -316,7 +329,9 @@ const Hero = () => {
 
               <h1 className="font-primary font-normal tracking-tight text-[#1A1A1A] mb-6 md:mb-8 max-w-4xl mx-auto">
                 <span className="block text-[32px] sm:text-[48px] md:text-[72px] leading-[1.05] mb-1">Enquanto você atende.</span>
-                <span className="block text-[32px] sm:text-[48px] md:text-[72px] leading-[1.05]"><MarcaTexto color="#0A0A0B"><span className="text-[#FFA364]">A Lisa responde, tira</span></MarcaTexto> <MarcaTexto color="#FFA364"><span className="text-[#0A0A0B]">dúvidas e fecha o</span></MarcaTexto> <MarcaTexto color="#0A0A0B"><span className="text-[#FFA364]">agendamento.</span></MarcaTexto></span>
+                <span className="block text-[32px] sm:text-[48px] md:text-[72px] leading-[1.05]">
+                  <MarcaTexto>A Lisa responde,</MarcaTexto> tira dúvidas e fecha o agendamento.
+                </span>
               </h1>
 
               {/* Icons moved above CTA - Centered */}
@@ -587,7 +602,7 @@ const TargetAudienceCarousel = () => {
           viewport={{ once: true }}
           className="text-4xl sm:text-5xl md:text-6xl font-primary font-medium text-center text-foreground"
         >
-          <MarcaTexto color="#0A0A0B"><span className="text-[#FFA364]">Se você é</span></MarcaTexto>
+          <MarcaTexto>Se você é</MarcaTexto>
         </motion.h2>
       </div>
 
@@ -948,7 +963,7 @@ const Testimonials = () => {
     <section id="testimonials" className="py-20 md:py-32 bg-muted/30">
       <div className="container mx-auto px-6 max-w-[1200px]">
         <h2 className="text-4xl md:text-5xl font-primary text-center mb-12 md:mb-16">
-          Quem usa, <MarcaTexto color="#FFA364"><span className="text-[#0A0A0B] not-italic">não larga.</span></MarcaTexto>
+          Quem usa, <MarcaTexto>não larga.</MarcaTexto>
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

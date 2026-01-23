@@ -67,22 +67,33 @@ const SectionHeader = ({ title, description }: { title: string; description?: st
   </div>
 );
 
-// MarcaTexto (Highlighter) Component
+// MarcaTexto (Double Highlight) Component
+// Two highlighter strokes - one on top, one on bottom
+// Like someone passed a highlighter twice over the text
 interface MarcaTextoProps {
   children: React.ReactNode;
   color?: string;
   className?: string;
 }
 
-const MarcaTexto = ({ children, color = "#F5B8B8", className = "" }: MarcaTextoProps) => (
-  <span
-    className={`relative inline-block ${className}`}
-  >
+const MarcaTexto = ({
+  children,
+  color = "#B8DCF0",
+  className = ""
+}: MarcaTextoProps) => (
+  <span className={`relative inline-block ${className}`}>
+    {/* Top stroke */}
     <span
-      className="absolute inset-0 -skew-x-1"
+      className="absolute left-[-6px] right-[-6px] h-[40%] top-0 rounded-sm"
       style={{ backgroundColor: color }}
     />
-    <span className="relative z-10">{children}</span>
+    {/* Bottom stroke */}
+    <span
+      className="absolute left-[-6px] right-[-6px] h-[40%] bottom-0 rounded-sm"
+      style={{ backgroundColor: color }}
+    />
+    {/* Text */}
+    <span className="relative z-10 font-bold">{children}</span>
   </span>
 );
 
@@ -120,79 +131,86 @@ export default function DesignSystem() {
         <section className="mb-20" id="marca-texto">
           <SectionHeader
             title="Marca Texto"
-            description="Componente de destaque com fundo colorido atrás do texto"
+            description="Text Background Badge - fundo sólido com bordas arredondadas atrás do texto"
           />
 
           <div className="space-y-8">
-            {/* Default - Rosa */}
+            {/* Default - Sky Blue */}
             <ComponentLabel id="MarcaTexto-Default">
-              <div className="p-8 bg-[#FFA364] rounded-xl">
-                <p className="text-4xl md:text-5xl font-primary font-bold text-[#1A1A1A]">
-                  <MarcaTexto>A lisa responde,</MarcaTexto>
+              <Card className="p-8">
+                <p className="text-xs text-muted-foreground mb-6 font-mono">Default - Sky Blue (#B8DCF0)</p>
+                <p className="text-4xl md:text-5xl font-primary text-[#1A1A1A]">
+                  <MarcaTexto>Do seu jeito.</MarcaTexto>
                 </p>
-              </div>
+              </Card>
+            </ComponentLabel>
+
+            {/* Em contexto - Hero */}
+            <ComponentLabel id="MarcaTexto-Hero-Context">
+              <Card className="p-10">
+                <p className="text-xs text-muted-foreground mb-4 font-mono">Contexto: Hero Section</p>
+                <h1 className="text-4xl md:text-6xl font-primary text-[#1A1A1A] leading-tight">
+                  <span className="block mb-2">Sonhe. Mapeie. Construa. Compartilhe.</span>
+                  <MarcaTexto>Do seu jeito.</MarcaTexto>
+                </h1>
+              </Card>
             </ComponentLabel>
 
             {/* Variações de Cor */}
             <ComponentLabel id="MarcaTexto-Colors">
               <Card className="p-8">
                 <p className="text-xs text-muted-foreground mb-6 font-mono">Variações de Cor</p>
-                <div className="space-y-4">
-                  <p className="text-3xl font-primary font-bold">
-                    <MarcaTexto color="#F5B8B8">Rosa Suave</MarcaTexto>
+                <div className="space-y-6">
+                  <p className="text-3xl font-primary">
+                    <MarcaTexto color="#B8DCF0">Sky Blue (Default)</MarcaTexto>
                   </p>
-                  <p className="text-3xl font-primary font-bold">
-                    <MarcaTexto color="#B8E0D2">Verde Menta</MarcaTexto>
+                  <p className="text-3xl font-primary">
+                    <MarcaTexto color="#FFDAB8">Light Orange</MarcaTexto>
                   </p>
-                  <p className="text-3xl font-primary font-bold">
-                    <MarcaTexto color="#FFE5B4">Pêssego</MarcaTexto>
+                  <p className="text-3xl font-primary">
+                    <MarcaTexto color="#B8E8DC">Light Teal</MarcaTexto>
                   </p>
-                  <p className="text-3xl font-primary font-bold">
-                    <MarcaTexto color="#D4B8F5">Lilás</MarcaTexto>
+                  <p className="text-3xl font-primary">
+                    <MarcaTexto color="#FBCFE8">Pink</MarcaTexto>
                   </p>
-                  <p className="text-3xl font-primary font-bold">
-                    <MarcaTexto color="#B8D4F5">Azul Claro</MarcaTexto>
+                  <p className="text-3xl font-primary">
+                    <MarcaTexto color="#FEF08A">Yellow</MarcaTexto>
                   </p>
                 </div>
               </Card>
             </ComponentLabel>
 
-            {/* Em contexto - Hero */}
-            <ComponentLabel id="MarcaTexto-Hero-Context">
-              <div className="p-10 rounded-xl" style={{
-                background: 'linear-gradient(180deg, #FFA364 0%, #FFB87D 50%, #FFD4AC 100%)'
-              }}>
-                <p className="text-xs text-white/70 mb-4 font-mono">Contexto: Hero Section</p>
-                <h1 className="text-4xl md:text-6xl font-primary font-bold text-[#1A1A1A] leading-tight">
-                  <span className="block mb-2">Enquanto você atende.</span>
-                  <MarcaTexto color="#F5B8B8">A lisa responde,</MarcaTexto>
-                  <span className="block">tira dúvidas e fecha</span>
-                  <span className="block">o agendamento.</span>
-                </h1>
-              </div>
-            </ComponentLabel>
-
-            {/* Múltiplas palavras destacadas */}
-            <ComponentLabel id="MarcaTexto-Multiple">
-              <Card className="p-8">
-                <p className="text-xs text-muted-foreground mb-6 font-mono">Múltiplos destaques</p>
-                <p className="text-2xl md:text-3xl font-primary font-bold leading-relaxed">
-                  A Lisa <MarcaTexto color="#B8E0D2">responde</MarcaTexto>, <MarcaTexto color="#FFE5B4">tira dúvidas</MarcaTexto> e <MarcaTexto color="#D4B8F5">fecha o agendamento</MarcaTexto>.
+            {/* Em fundo colorido */}
+            <ComponentLabel id="MarcaTexto-Orange-BG">
+              <div className="p-8 bg-[#FFA364] rounded-xl">
+                <p className="text-xs text-white/70 mb-4 font-mono">Em fundo laranja</p>
+                <p className="text-4xl md:text-5xl font-primary text-[#1A1A1A]">
+                  <MarcaTexto color="#FBCFE8">A lisa responde,</MarcaTexto>
                 </p>
-              </Card>
+              </div>
             </ComponentLabel>
 
             {/* Código de uso */}
             <Card className="p-6 bg-[#1A1A1A] text-white">
               <p className="text-xs text-gray-400 mb-4 font-mono">Como usar:</p>
               <pre className="text-sm text-green-400 overflow-x-auto">
-{`<MarcaTexto color="#F5B8B8">
+{`// Uso básico (cor padrão: Sky Blue)
+<MarcaTexto>Do seu jeito.</MarcaTexto>
+
+// Com cor customizada
+<MarcaTexto color="#FFDAB8">
   Texto destacado
 </MarcaTexto>
 
 // Props:
-// - color: string (default: "#F5B8B8")
-// - className: string (classes adicionais)`}
+// - color: string (default: "#B8DCF0")
+// - className: string (classes adicionais)
+
+// Estilos aplicados:
+// - padding: 4px 10px
+// - borderRadius: 4px
+// - fontWeight: bold
+// - boxDecorationBreak: clone (multi-line)`}
               </pre>
             </Card>
           </div>
