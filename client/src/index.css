@@ -254,3 +254,27 @@
 .animate-carousel-scroll {
   animation: carousel-scroll 30s linear infinite;
 }
+
+/* Vertical Scroll Animation for Conversation Cards */
+@keyframes scroll-up {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-50%);
+  }
+}
+
+.animate-scroll-up {
+  animation: scroll-up 25s linear infinite;
+}
+
+.animate-scroll-up:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-scroll-up {
+    animation: none !important;
+  }
+}

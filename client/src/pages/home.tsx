@@ -564,6 +564,106 @@ const Hero = () => {
   );
 };
 
+// --- Chat Bubble Component ---
+interface ChatBubbleProps {
+  message: string;
+  align: 'left' | 'right';
+  isTyping?: boolean;
+}
+
+const ChatBubble: React.FC<ChatBubbleProps> = ({ message, align, isTyping = false }) => {
+  return (
+    <div className={`flex w-full ${align === 'right' ? 'justify-end' : 'justify-start'}`}>
+      <div className="relative">
+        {/* Bubble */}
+        <div className="bg-white rounded-lg px-4 py-2.5 shadow-md text-sm sm:text-base font-semibold text-gray-900 max-w-[320px]">
+          {isTyping ? (
+            <span className="flex gap-1 items-center px-2">
+              <span className="w-2 h-2 bg-gray-400 rounded-full animate-pulse" style={{ animationDelay: '0ms' }} />
+              <span className="w-2 h-2 bg-gray-400 rounded-full animate-pulse" style={{ animationDelay: '150ms' }} />
+              <span className="w-2 h-2 bg-gray-400 rounded-full animate-pulse" style={{ animationDelay: '300ms' }} />
+            </span>
+          ) : (
+            message
+          )}
+        </div>
+        {/* Tail/Pointer */}
+        <div
+          className={`absolute top-0 w-0 h-0 ${
+            align === 'right'
+              ? 'right-0 translate-x-1/2 border-l-[8px] border-l-white border-t-[8px] border-t-transparent border-b-[8px] border-b-transparent'
+              : 'left-0 -translate-x-1/2 border-r-[8px] border-r-white border-t-[8px] border-t-transparent border-b-[8px] border-b-transparent'
+          }`}
+          style={{ top: '10px' }}
+        />
+      </div>
+    </div>
+  );
+};
+
+// --- Conversation Cards Section ---
+const ConversationCardsSection = () => {
+  const conversations = [
+    { message: 'Agendado para amanhã às 09:00 😊', align: 'right' as const },
+    { message: 'Prontinho! Seu horário ficou para amanhã às 14:00.', align: 'left' as const },
+    { message: 'Tudo certo. Te espero amanhã às 10:30 🙂', align: 'right' as const },
+    { message: 'Horário confirmado para amanhã às 16:00.', align: 'left' as const },
+    { message: 'Já deixei agendado para amanhã às 08:30 👍', align: 'right' as const },
+    { message: 'Agendamento feito! Amanhã às 11:00.', align: 'left' as const },
+    { message: 'Perfeito, ficou marcado para amanhã às 15:30 😊', align: 'right' as const },
+    { message: 'Confirmado: amanhã às 13:00.', align: 'left' as const },
+    { message: 'Seu horário está reservado para amanhã às 09:30.', align: 'right' as const },
+    { message: 'Tudo organizado! Amanhã às 17:00.', align: 'left' as const },
+    { message: 'Já cuidei disso. Amanhã às 14:30 🙂', align: 'right' as const },
+    { message: 'Agendamento concluído para amanhã às 10:00.', align: 'left' as const },
+    { message: 'Pode ficar tranquila, amanhã às 16:30 está confirmado 😊', align: 'right' as const },
+    { message: 'Certo! Te aguardo amanhã às 12:30.', align: 'left' as const },
+    { message: 'Agenda atualizada. Amanhã às 18:00.', align: 'right' as const },
+  ];
+
+  return (
+    <section className="py-12 md:py-20 bg-background">
+      <div className="container mx-auto px-4 sm:px-6 max-w-[1200px]">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="bg-[#FFA364] rounded-3xl p-8 sm:p-10 lg:p-16 flex flex-col items-center overflow-hidden"
+        >
+          {/* Title */}
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-primary font-bold text-foreground leading-tight text-center max-w-[800px]">
+            Sua secretária que não cansa, não dorme, não para
+          </h2>
+
+          {/* Scrolling Cards */}
+          <div
+            className="relative w-full max-w-[500px] h-[280px] sm:h-[320px] mt-10 sm:mt-12 overflow-hidden"
+            style={{
+              maskImage: 'linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%)',
+              WebkitMaskImage: 'linear-gradient(to bottom, transparent 0%, black 15%, black 85%, transparent 100%)'
+            }}
+            aria-label="Exemplos de mensagens automáticas da Lisa"
+          >
+            <div className="flex flex-col gap-4 animate-scroll-up">
+              {/* Duplicate array for seamless loop */}
+              {[...conversations, ...conversations].map((conv, index) => (
+                <ChatBubble
+                  key={index}
+                  message={conv.message}
+                  align={conv.align}
+                />
+              ))}
+              {/* Typing indicator at the end */}
+              <ChatBubble message="" align="left" isTyping />
+            </div>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+};
+
 // --- Icon Components for Feature Cards ---
 const ManicureIcon = () => (
   <svg width="24" height="24" viewBox="0 0 401 402" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1108,6 +1208,7 @@ export default function Home() {
     <div className="min-h-screen bg-background text-foreground font-secondary selection:bg-primary/20 overflow-x-hidden">
       <Navbar />
       <Hero />
+      <ConversationCardsSection />
       <TargetAudienceCarousel />
       {/* <Features /> */}
       <Testimonials />
