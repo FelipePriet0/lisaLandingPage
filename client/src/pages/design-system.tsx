@@ -131,7 +131,7 @@ export default function DesignSystem() {
         <section className="mb-20" id="marca-texto">
           <SectionHeader
             title="Marca Texto"
-            description="Text Background Badge - fundo sólido com bordas arredondadas atrás do texto"
+            description="Efeito de duas passadas de marca-texto - uma em cima e outra embaixo do texto"
           />
 
           <div className="space-y-8">
@@ -173,9 +173,6 @@ export default function DesignSystem() {
                   <p className="text-3xl font-primary">
                     <MarcaTexto color="#FBCFE8">Pink</MarcaTexto>
                   </p>
-                  <p className="text-3xl font-primary">
-                    <MarcaTexto color="#FEF08A">Yellow</MarcaTexto>
-                  </p>
                 </div>
               </Card>
             </ComponentLabel>
@@ -206,11 +203,10 @@ export default function DesignSystem() {
 // - color: string (default: "#B8DCF0")
 // - className: string (classes adicionais)
 
-// Estilos aplicados:
-// - padding: 4px 10px
-// - borderRadius: 4px
-// - fontWeight: bold
-// - boxDecorationBreak: clone (multi-line)`}
+// Efeito: duas faixas de cor
+// - Faixa superior: 40% altura, topo
+// - Faixa inferior: 40% altura, base
+// - Overflow: 6px nos lados`}
               </pre>
             </Card>
           </div>
